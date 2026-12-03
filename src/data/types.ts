@@ -6,6 +6,8 @@ type Image = { src: string; alt: string; caption?: string };
 export type Service = {
   name: string;
   sub?: string;
+  /** Shown beside the name, e.g. "$150" or "$350/mo". */
+  price?: string;
   bestFor: string;
   items?: string[];
   note?: string;
