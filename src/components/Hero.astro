@@ -23,9 +23,6 @@
   across. To nudge a tile, change its numbers; to keep the gutters even, leave
   about 3 units between neighbouring tiles.
 
-  Tiles marked `under: true` leave the mosaic and sit in a pair under the hero
-  copy on lg+ (Brian, 2026-12-03). They are left out on phones.
-
   Below lg the grid is dropped: every tile sits under the copy in a 3-column
   grid of equal, small tiles. `mobile: "none"` leaves a tile out on phones.
 */
@@ -35,7 +32,6 @@ const collage: {
   alt: string;
   area?: string;
   mobile?: string;
-  under?: boolean;
   hoverSrc?: string;
   href?: string;
   linkLabel?: string;
@@ -43,7 +39,7 @@ const collage: {
   {
     src: "/echostation-2.jpg",
     alt: "The bar at Echo Station, lit by a neon Drinks sign",
-    area: "lg:[grid-area:4/5/49/39]", // tall landscape, fills the space the under-copy tiles left
+    area: "lg:[grid-area:4/13/21/39]", // wide landscape
     mobile: "top",
     href: "/work/echo-station",
     linkLabel: "Read the Echo Station case study",
@@ -59,14 +55,16 @@ const collage: {
   {
     src: "/rebel-fork-tile-2.jpg",
     alt: "A loaded pizza fresh out of the oven at Rebel Fork Kitchen",
-    under: true,
+    area: "lg:[grid-area:1/74/18/101]", // landscape
+    mobile: "none",
     href: "/work/rebel-fork-kitchen",
     linkLabel: "Read the Rebel Fork Kitchen case study",
   },
   {
     src: "/rebel-fork-pizza.jpg",
     alt: "A fresh pizza at Rebel Fork, a Greene County restaurant",
-    under: true,
+    area: "lg:[grid-area:24/1/49/39]", // wide landscape
+    mobile: "none",
     // Optional extras, available on any tile:
     //   hoverSrc  — crossfades in on hover
     //   href      — makes the whole tile clickable
@@ -78,7 +76,7 @@ const collage: {
   {
     src: "/brian-made-in-greene-tile.jpg",
     alt: "Brian holding the Greene County Partnership membership plaque",
-    area: "lg:[grid-area:1/71/76/101]", // tall portrait, full height on the right
+    area: "lg:[grid-area:22/71/76/101]", // tall portrait
     mobile: "bottom",
     href: "/blog/we-joined-the-greene-county-partnership",
     linkLabel: "Read our blog post about joining the Greene County Partnership",
@@ -116,8 +114,6 @@ const collage: {
     linkLabel: "Read more about Made in Greene",
   },
 ];
-const mosaic = collage.filter((t) => !t.under);
-const underCopy = collage.filter((t) => t.under);
 ---
 
 <!-- White hero: message left, photo collage right -->
@@ -153,13 +149,6 @@ const underCopy = collage.filter((t) => t.under);
             Free Google Profile Audit
           </a>
         </div>
-
-        <!-- Two tiles under the copy (lg+ only; phones get the grid below) -->
-        <div class="hidden lg:grid mt-9 grid-cols-2 gap-3">
-          {underCopy.map((tile, i) => (
-            <HeroTile tile={tile} index={mosaic.length + i} class="hero-tile--under h-36" mobile="none" />
-          ))}
-        </div>
       </div>
 
       <!--
@@ -175,7 +164,7 @@ const underCopy = collage.filter((t) => t.under);
       <div
         class="hero-collage contents lg:grid lg:gap-0 lg:h-[clamp(32rem,calc(100svh-11rem),52rem)] lg:[grid-template-columns:repeat(100,1fr)] lg:[grid-template-rows:repeat(100,1fr)]"
       >
-        {mosaic.map((tile, index) => (
+        {collage.map((tile, index) => (
           <HeroTile tile={tile} index={index} class:list={["lg:h-auto", tile.area]} mobile={tile.mobile ?? "bottom"} />
         ))}
       </div>
