@@ -1,0 +1,68 @@
+---
+/*
+  One photo tile in the homepage hero (Hero.astro): a rounded image, an
+  optional hover image, and a full-tile link. Used for the collage tiles and
+  for the pair that sits under the hero copy.
+*/
+interface Tile {
+  src: string;
+  alt: string;
+  hoverSrc?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+interface Props {
+  tile: Tile;
+  index: number;
+  class?: string;
+  mobile?: string;
+}
+
+const { tile, index, class: className, mobile = "bottom" } = Astro.props;
+---
+
+<figure
+  class:list={["hero-tile group relative", className]}
+  data-mobile={mobile}
+  style={`--tile-delay:${index * 70}ms`}
+>
+  {/*
+    The tile's own box. The hover glow lives here rather than on the
+    <figure> because the figure's entrance animation is fill-forwards, and an
+    animated transform beats a hovered one on the same element.
+  */}
+  <div class="hero-tile__inner absolute inset-0 overflow-hidden rounded-2xl bg-warm-100 shadow-[0_10px_28px_-14px_rgba(12,12,12,0.20)]">
+    <img
+      src={tile.src}
+      alt={tile.alt}
+      class:list={[
+        "absolute inset-0 w-full h-full object-cover",
+        tile.hoverSrc && "transition-opacity duration-500 ease-out group-hover:opacity-0 group-focus-within:opacity-0",
+      ]}
+      loading={index < 4 ? "eager" : "lazy"}
+      decoding="async"
+    />
+
+    {tile.hoverSrc && (
+      <img
+        src={tile.hoverSrc}
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+
+    {/* Full-bleed overlay link, so the whole tile is clickable and reachable by keyboard. */}
+    {tile.href && (
+      <a
+        href={tile.href}
+        class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <span class="sr-only">{tile.linkLabel}</span>
+      </a>
+    )}
+  </div>
+</figure>

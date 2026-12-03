@@ -37,16 +37,34 @@ export const intro = {
   body:
     "Every package includes website copy written for search, 30 days of post-launch support and a 1-year bug-free guarantee. Business and up add a local photo session, and Starter, Business and Growth include a Google Business Profile audit.",
   monthly:
-    "Monthly plans are 24-month agreements that cover the build and ongoing website management. Setup is due at signing and monthly payments start at launch. Once every payment is made, the website is yours to keep or move.",
+    "Monthly plans are 12-month agreements that cover the build and ongoing website management. Setup is due at signing and monthly payments start at launch. Once every payment is made, the website is yours to keep or move.",
 };
 
-export const packages = [
+export const packages: {
+  name: string;
+  price: string;
+  monthly: string;
+  monthlyPrice: string;
+  setup: string;
+  timeline?: string;
+  badge?: string;
+  bestFor: string;
+  bestForTags: { icon: "sprout" | "dish" | "farm" | "hardhat" | "store" | "practice" | "heart"; label: string }[];
+  highlights: string[];
+  items: string[];
+  note: string;
+}[] = [
   {
     name: "Starter Website",
     price: "$1,950",
     monthly: "$299 setup + $179/mo",
+    monthlyPrice: "$179/mo",
+    setup: "$299 setup",
     timeline: "About 4 weeks",
     bestFor: "Brand-new businesses, one-person operators, pop-ups, tiny farms and side businesses.",
+    /* Order screen (homepage): who it suits and its top three points. */
+    bestForTags: [{ icon: "sprout", label: "Getting started" }],
+    highlights: ["Up to 3 pages: Home, Services and Contact", "Contact form or click-to-call button", "Basic local SEO setup"],
     items: [
       "Up to 3 custom pages: Home, Services and Contact",
       "Website copy written for SEO",
@@ -64,8 +82,13 @@ export const packages = [
     name: "Business Website",
     price: "$4,000",
     monthly: "$499 setup + $369/mo",
+    monthlyPrice: "$369/mo",
+    setup: "$499 setup",
     timeline: "About 6 weeks",
     bestFor: "Small local businesses that need a clean, professional presence.",
+    /* Order screen (homepage): who it suits and its top three points. */
+    bestForTags: [{ icon: "dish", label: "Restaurants" }, { icon: "farm", label: "Farms" }, { icon: "hardhat", label: "Trades" }, { icon: "heart", label: "Nonprofits" }],
+    highlights: ["Up to 8 pages, including 3 service pages and a service area page", "Local photo or video session, up to 60 minutes", "Content management system for what you'll edit"],
     items: [
       "Custom design and development",
       "Up to 8 pages, with website copy written for SEO",
@@ -84,8 +107,13 @@ export const packages = [
     name: "Growth Website",
     price: "$6,000",
     monthly: "$750 setup + $449/mo",
+    monthlyPrice: "$449/mo",
+    setup: "$750 setup",
     badge: "Most popular",
     bestFor: "Growing businesses that want more content and tools to attract and convert customers.",
+    /* Order screen (homepage): who it suits and its top three points. */
+    bestForTags: [{ icon: "practice", label: "Practices" }, { icon: "hardhat", label: "Growing trades" }],
+    highlights: ["Everything in Business, plus up to 15 pages", "Lead generation landing page and a Blog, News or Projects section", "2-hour photo session with up to 20 edited images"],
     items: [
       "Everything in the Business Website",
       "Up to 15 pages, with website copy written for SEO",
@@ -104,7 +132,12 @@ export const packages = [
     name: "Ecommerce Website",
     price: "From $6,500",
     monthly: "From $1,000 setup + $499/mo",
+    monthlyPrice: "From $499/mo",
+    setup: "From $1,000 setup",
     bestFor: "Shops, farms, makers and service businesses selling online.",
+    /* Order screen (homepage): who it suits and its top three points. */
+    bestForTags: [{ icon: "store", label: "Shops & makers" }, { icon: "farm", label: "Farm stores" }],
+    highlights: ["Custom Shopify storefront design", "Setup with up to 10 products and categories", "Store training for managing orders"],
     items: [
       "Custom Shopify storefront design",
       "Shopify setup with up to 10 products",
@@ -117,6 +150,39 @@ export const packages = [
     note: "More products, subscriptions, bookings or advanced features add to the scope. Shopify subscription, payment fees and apps are billed by the provider. The monthly plan includes managed store support.",
   },
 ];
+
+/*
+  Homepage order screen (/#packages): pick a business type, get a suggested
+  package and page plan, choose a package, add extras, see the total.
+  `suggest` is an index into `packages`. Suggestions are Brian's call: edit freely.
+*/
+export const order = {
+  eyebrow: "Website Packages",
+  title: "Find the right website for your business.",
+  body: "Tell us what kind of business you run and we'll suggest a package and how many pages you'll need. Every site is custom built, and you can move up as you grow.",
+  businesses: [
+    { icon: "sprout", label: "Just getting started", suggest: 0, pages: "Up to 3 pages: Home, Services and Contact. Easy to grow into a Business Website later." },
+    { icon: "dish", label: "Restaurant or taproom", suggest: 1, pages: "About 6 to 8 pages: Home, Menu, About, Events, Private Events or Catering, and Contact." },
+    { icon: "farm", label: "Farm or agritourism", suggest: 1, pages: "About 6 to 8 pages: Home, About, What We Grow, Visit, Events and Contact." },
+    { icon: "hardhat", label: "Contractor or trade", suggest: 1, pages: "8 pages: Home, About, Services, 3 service pages, a service area page and Contact." },
+    { icon: "store", label: "Shop selling online", suggest: 3, pages: "A Shopify storefront with up to 10 products to start, plus About and Contact." },
+    { icon: "practice", label: "Health or professional practice", suggest: 2, pages: "Up to 15 pages: Home, About, Team, Services and service pages, Locations, a blog and Contact." },
+    { icon: "heart", label: "Nonprofit", suggest: 1, pages: "About 6 to 8 pages: Home, About, Programs, Events, Get Involved, Donate and Contact." },
+  ] as { icon: "sprout" | "dish" | "farm" | "hardhat" | "store" | "practice" | "heart"; label: string; suggest: number; pages: string }[],
+  monthlyNote:
+    "a 12-month agreement that covers the build and ongoing website management. Setup is due at signing and monthly payments start at launch. Once every payment is made, the website is yours to keep or move.",
+  /* Prices match `addons` below. */
+  addons: [
+    { name: "Photo session", sub: "30, 60 or 120 minutes", price: "From $199" },
+    { name: "Content management system", sub: "Already included with Business and up", price: "From $500" },
+    { name: "Extra pages", sub: "Beyond what your package includes", price: "$200 each" },
+    { name: "Logo and brand design", sub: "Brand Starter Package", price: "From $750" },
+  ],
+  images: [
+    { src: "/rebel-fork-pizza-2.jpg", alt: "Two kids in a booth at Rebel Fork Kitchen behind a pan of fresh-cut pizza" },
+    { src: "/the-funny-farm-tile.jpg", alt: "A Scottish Highland calf at The Funny Farm" },
+  ],
+};
 
 export const included = {
   eyebrow: "Included in Every Website",
@@ -139,7 +205,7 @@ export const terms = {
   rows: [
     { label: "Free demo", value: "Tell us about your business and we build a demo of your new homepage. You see it before you pay anything, and there's no obligation." },
     { label: "Timeline", value: "Most Business Websites launch in about six weeks and a Starter Website in about four. Growth, Ecommerce and add-ons may take longer." },
-    { label: "Pay once or monthly", value: "Pay once and own it, or choose a 24-month managed plan: setup at signing, monthly payments from launch, and the site is yours after the last payment." },
+    { label: "Pay once or monthly", value: "Pay once and own it, or choose a 12-month managed plan: setup at signing, monthly payments from launch, and the site is yours after the last payment." },
     { label: "After launch", value: "30 days of support. Then run it yourself or pick one of the care plans below. Monthly plans already include website management." },
     { label: "Basic SEO", value: "Page titles and descriptions, clean headings, image alt text, an XML sitemap and Google Search Console submission." },
     { label: "Not included", value: "Domain fees, hosting or platform subscriptions, business email, Shopify, payment processing and third-party apps, billed to you by the provider." },
@@ -227,7 +293,7 @@ export const faqs = [
   },
   {
     question: "Who owns the website?",
-    answer: "You do. Pay once and the site is yours at launch. On a monthly plan, it's yours once all 24 payments are made. Your domain and content stay in your name either way.",
+    answer: "You do. Pay once and the site is yours at launch. On a monthly plan, it's yours once all 12 payments are made. Your domain and content stay in your name either way.",
   },
   {
     question: "Can we meet in person?",

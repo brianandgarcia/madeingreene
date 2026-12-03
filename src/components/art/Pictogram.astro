@@ -6,7 +6,7 @@
 type PictogramName =
   | "factory" | "farm" | "truck" | "hardhat" | "practice" | "locations"
   | "gear" | "belt" | "arm"
-  | "dish" | "store" | "heart";
+  | "dish" | "store" | "heart" | "sprout";
 
 interface Props {
   name: PictogramName;
@@ -40,6 +40,7 @@ const paths: Record<PictogramName, string> = {
   dish: "M2 42 H46 M6 34 H42 M9 34 A15 15 0 0 1 39 34 M24 19 V15 M21 15 H27 M15 27 A10 10 0 0 1 20 23",
   store: "M2 42 H46 M7 42 V22 M41 42 V22 M5 14 L9 7 H39 L43 14 Z M5 14 V18 A4 4 0 0 0 13 18 A4 4 0 0 0 21 18 A4 4 0 0 0 27 18 A4 4 0 0 0 35 18 A4 4 0 0 0 43 18 V14 M12 42 V30 H21 V42 M26 30 H36 V37 H26 Z",
   heart: "M2 42 H46 M24 36 C15 29 8 24 8 17 A7.5 7.5 0 0 1 24 13 A7.5 7.5 0 0 1 40 17 C40 24 33 29 24 36 Z",
+  sprout: "M2 42 H46 M24 42 V24 M24 28 C24 20 18 15 9 15 C9 23 15 28 24 28 Z M24 24 C24 17 29 12 37 12 C37 19 32 24 24 24 Z",
   arm: "M6 42 H26 M10 42 V38 H22 V42 M16 38 V35 M16 32 A3 3 0 1 1 15.9 32 Z M18 33 L27 21 M29 17 A3 3 0 1 1 28.9 17 Z M31 21 L39 27 M39 27 L44 23 M39 27 L43 32",
 };
 ---

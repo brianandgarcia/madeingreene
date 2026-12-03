@@ -108,6 +108,21 @@ h1, h2, h3 {
   }
 }
 
+/* Homepage scroll color wash (see src/pages/index.astro). */
+body.wash-on {
+  transition: background-color 0.8s ease;
+}
+
+body.wash-on [data-wash] {
+  background-color: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.wash-on {
+    transition-duration: 0.01s;
+  }
+}
+
 /* Visible tag for content still waiting on a decision. See src/lib/placeholder.ts. */
 .ph-tag {
   display: inline;
