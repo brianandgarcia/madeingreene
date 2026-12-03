@@ -2,9 +2,10 @@
   WEBSITE CONTENT, shared by the homepage packages section (/#packages) and
   the Custom Websites page (/custom-websites).
 
-  Package prices and inclusions follow Brian's Official Service List (updated
-  2026-11-25). Hosting and add-ons are described without prices on purpose
-  (Brian, 2026-11-25): pricing comes with the pricing sheet, not the website.
+  Prices and inclusions follow Brian's Official Service List (updated
+  2026-12-02). Packages, monthly plans, add-ons and care plans all show their
+  prices (Brian, 2026-12-02). The list's "How We Work" terms (deposit and
+  hourly rates) stay off the site.
 */
 
 export const seo = {
@@ -32,34 +33,37 @@ export const header = {
 /* Packages section on the homepage. */
 export const intro = {
   eyebrow: "Website Packages",
-  title: "Four packages, one fixed price each.",
+  title: "Four packages. Pay once or monthly.",
   body:
-    "Every package includes Google SEO groundwork (website copy written for search, local keyword research and a Google Business Profile audit), a local photo session, 30 days of post-launch support and a 1-year bug-free guarantee.",
+    "Every package includes website copy written for search, 30 days of post-launch support and a 1-year bug-free guarantee. Business and up add a local photo session, and Starter, Business and Growth include a Google Business Profile audit.",
+  monthly:
+    "Monthly plans are 24-month agreements that cover the build and ongoing website management. Setup is due at signing and monthly payments start at launch. Once every payment is made, the website is yours to keep or move.",
 };
 
 export const packages = [
   {
     name: "Starter Website",
     price: "$1,950",
+    monthly: "$299 setup + $179/mo",
     timeline: "About 4 weeks",
     bestFor: "Brand-new businesses, one-person operators, pop-ups, tiny farms and side businesses.",
     items: [
-      "Up to 5 custom pages: Home, Services and 3 individual service pages",
+      "Up to 3 custom pages: Home, Services and Contact",
       "Website copy written for SEO",
       "Business info and services or products sections",
       "Contact form or click-to-call button",
       "Mobile-friendly design",
-      "One photography session, 30 minutes",
       "Social media links, plus Google Maps and address if it applies",
-      "Basic local SEO setup and local keyword research",
+      "Basic local SEO setup",
       "Google Business Profile audit",
       "30-minute handoff call",
     ],
-    note: "Can be expanded into a full Business Website later.",
+    note: "Built with your own photos. Photography and a content management system are available as add-ons. Can be expanded into a full Business Website later.",
   },
   {
     name: "Business Website",
     price: "$4,000",
+    monthly: "$499 setup + $369/mo",
     timeline: "About 6 weeks",
     bestFor: "Small local businesses that need a clean, professional presence.",
     items: [
@@ -68,8 +72,10 @@ export const packages = [
       "Home, About, Services overview, 3 service pages, 1 service area page and Contact with a form",
       "One local photo or video session, up to 60 minutes",
       "In-person meetings and a 1-hour in-person training",
+      "Content management system for the content you'll edit",
       "Accessibility-friendly, mobile-friendly build",
-      "Basic SEO and local keyword research",
+      "Basic SEO, local keyword research and local competitor analysis",
+      "Google Analytics and basic lead conversion tracking",
       "Google Business Profile audit",
     ],
     note: "Additional pages $200 each.",
@@ -77,33 +83,38 @@ export const packages = [
   {
     name: "Growth Website",
     price: "$6,000",
+    monthly: "$750 setup + $449/mo",
     badge: "Most popular",
     bestFor: "Growing businesses that want more content and tools to attract and convert customers.",
     items: [
       "Everything in the Business Website",
       "Up to 15 pages, with website copy written for SEO",
       "Room for more service and location pages",
+      "One dedicated lead generation landing page, within the 15 pages",
       "Blog, News or Projects section",
       "Enhanced on-page SEO built around your keyword research",
       "Google Business Profile optimization based on your audit",
       "Lead-focused calls to action, forms and inquiry pages",
-      "Extended photo session, up to 2 hours, with up to 20 edited images",
+      "Extended photo session, up to 2 hours, with up to 20 edited images (in place of the Business session)",
       "Priority project scheduling",
     ],
     note: "Additional pages $200 each.",
   },
   {
     name: "Ecommerce Website",
-    price: "From $7,500",
+    price: "From $6,500",
+    monthly: "From $1,000 setup + $499/mo",
     bestFor: "Shops, farms, makers and service businesses selling online.",
     items: [
-      "Everything in the Growth Website",
+      "Custom Shopify storefront design",
       "Shopify setup with up to 10 products",
       "Product and category setup",
       "Payment, shipping and tax configuration guidance",
+      "Basic ecommerce SEO and analytics",
+      "One local photo session, up to 60 minutes",
       "Store training so you can manage orders confidently",
     ],
-    note: "Shopify subscription, payment fees and apps are billed by the provider.",
+    note: "More products, subscriptions, bookings or advanced features add to the scope. Shopify subscription, payment fees and apps are billed by the provider. The monthly plan includes managed store support.",
   },
 ];
 
@@ -113,12 +124,12 @@ export const included = {
   items: [
     { name: "Custom design", text: "Designed for your business from a blank page. No templates." },
     { name: "Copy written for you", text: "We interview you and write the words. You review and approve." },
-    { name: "Real local photos", text: "Photos of your people, place and work, shot on location by us." },
+    { name: "Real local photos", text: "Photos of your people, place and work, shot on location by us. Starter sites use your photos, or add a session." },
     { name: "Built for phones", text: "Most of your visitors are on a phone, so that's where we design first." },
     { name: "Search foundations", text: "Page titles and descriptions, clean headings, structured data, a sitemap and Search Console." },
     { name: "Fast and accessible", text: "Lightweight builds that load fast and work with a keyboard and screen reader." },
     { name: "Training", text: "A handoff call or in-person training, depending on your package." },
-    { name: "You own it", text: "Your domain, content and site files stay in your name." },
+    { name: "You own it", text: "Your domain and content stay in your name. Pay once and the site is yours at launch; on a monthly plan, once the payments are done." },
   ],
 };
 
@@ -128,24 +139,68 @@ export const terms = {
   rows: [
     { label: "Free demo", value: "Tell us about your business and we build a demo of your new homepage. You see it before you pay anything, and there's no obligation." },
     { label: "Timeline", value: "Most Business Websites launch in about six weeks and a Starter Website in about four. Growth, Ecommerce and add-ons may take longer." },
-    { label: "After launch", value: "30 days of support, then you can run it yourself or add our hosting plan." },
+    { label: "Pay once or monthly", value: "Pay once and own it, or choose a 24-month managed plan: setup at signing, monthly payments from launch, and the site is yours after the last payment." },
+    { label: "After launch", value: "30 days of support. Then run it yourself or pick one of the care plans below. Monthly plans already include website management." },
     { label: "Basic SEO", value: "Page titles and descriptions, clean headings, image alt text, an XML sitemap and Google Search Console submission." },
     { label: "Not included", value: "Domain fees, hosting or platform subscriptions, business email, Shopify, payment processing and third-party apps, billed to you by the provider." },
   ],
 };
 
+export const care = {
+  eyebrow: "Care Plans",
+  title: "Keep your website secure and current.",
+  body: "Optional with a pay-once website. Standalone plans can be cancelled with 30 days' notice. On a monthly website plan, management is already bundled in.",
+  plans: [
+    {
+      name: "Hosting",
+      price: "$25/mo",
+      sub: "or $300 a year",
+      items: [
+        "Hosting and technical monitoring, so the site stays up",
+        "Platform, plugin and security updates as they apply",
+      ],
+      note: "Content updates and changes are billed hourly.",
+    },
+    {
+      name: "Website Management",
+      price: "$99/mo",
+      items: [
+        "Everything in Hosting",
+        "Up to 30 minutes of routine content edits each month",
+        "Seasonal updates and photo or portfolio refreshes using your available images",
+        "A quarterly website review, plus contact form and broken link checks",
+        "A 30-minute local photo session after every 12 months of paid service",
+      ],
+    },
+    {
+      name: "Website Management Plus",
+      price: "$199/mo",
+      items: [
+        "Everything in Website Management, with up to 60 minutes of edits each month",
+        "Two 60-minute local photo sessions a year, at months 6 and 12 (in place of the annual session)",
+        "A monthly performance review, basic on-page SEO and Google Business Profile health checks",
+        "Conversion recommendations and priority support",
+      ],
+    },
+  ] as { name: string; price: string; sub?: string; items: string[]; note?: string }[],
+  note: "Routine edits and proactive work share the monthly allowance. Unused time and photo sessions don't roll over. New pages, redesigns, advanced development and travel outside our local area are separate.",
+};
+
 export const addons = {
   eyebrow: "Add-ons",
   title: "Add what your business needs.",
-  body: "Any of these can be added to a package. Ask and we'll include them in your quote.",
+  body: "Any of these can be added to a package.",
   list: [
-    { label: "Additional pages" },
-    { label: "Blog, news or projects section" },
-    { label: "Online store (Shopify)" },
-    { label: "Integrations: MLS, Google Calendar, booking tools and more", href: "/integrations" },
-    { label: "Extra photography session" },
+    { label: "Additional pages", price: "$200/page" },
+    { label: "Blog, news or projects section, with 2 starter posts", price: "$500" },
+    { label: "Lead generation landing page", price: "From $500" },
+    { label: "Content management system, so you can edit your own content", price: "From $500" },
+    { label: "Online store (Shopify), up to 10 products", price: "$1,500" },
+    { label: "Integrations: MLS, Google Calendar, booking tools and more", href: "/integrations", price: "From $750" },
+    { label: "Photography session: 30, 60 or 120 minutes", price: "$199 / $350 / $600" },
+    { label: "Conversion tracking setup", price: "From $250" },
     { label: "Google SEO, social media, email and text sign-ups", href: "/digital-marketing" },
-    { label: "Logo and brand design", href: "/graphic-design" },
+    { label: "Logo and brand design", href: "/graphic-design", price: "From $750" },
   ],
 };
 
@@ -163,7 +218,7 @@ export const faqs = [
   {
     question: "Can I update the website myself?",
     answer:
-      "Yes, we train you when the site launches. If you'd rather not, send us a note and we'll make the change at our hourly rate. We can also set up a blog or news section you manage yourself.",
+      "Yes. Business, Growth and Ecommerce sites come with a content management system for the content you'll edit, and we train you at launch. Starter sites can add one. If you'd rather not, a care plan covers routine edits, or send us a note and we'll make the change at our hourly rate.",
   },
   {
     question: "Will my website show up on Google?",
@@ -172,7 +227,7 @@ export const faqs = [
   },
   {
     question: "Who owns the website?",
-    answer: "You do. Your domain, your content and your site files stay in your name.",
+    answer: "You do. Pay once and the site is yours at launch. On a monthly plan, it's yours once all 24 payments are made. Your domain and content stay in your name either way.",
   },
   {
     question: "Can we meet in person?",

@@ -67,7 +67,10 @@ const heroArt = Astro.slots.has("hero-art");
         <div class:list={["mt-12 grid gap-6", group.services.length > 1 ? "md:grid-cols-2" : "max-w-2xl"]}>
           {group.services.map((service) => (
             <article class="flex flex-col rounded-2xl bg-white border border-warm-200 p-7 md:p-8">
-              <h3 class="text-xl md:text-2xl font-bold text-dark">{service.name}</h3>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="text-xl md:text-2xl font-bold text-dark">{service.name}</h3>
+                {service.price && <span class="font-display text-xl md:text-2xl font-bold text-primary-dark whitespace-nowrap">{service.price}</span>}
+              </div>
               {service.sub && <p class="text-sm font-semibold text-primary">{service.sub}</p>}
               <p class="mt-2 text-warm-600 leading-relaxed">{service.bestFor}</p>
               {service.items && (

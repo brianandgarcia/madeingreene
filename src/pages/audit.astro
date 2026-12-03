@@ -82,23 +82,28 @@ const plan = [
   },
 ];
 
+// The free audit is the light version. The in-depth Local SEO Audit & Strategy
+// ($350, also on /digital-marketing) is the full seven-section report below.
 const whatsInside = [
   {
-    title: "Where you show up — and where you don't.",
-    body: "How your business appears when people nearby search for what you do, and the places you're missing from entirely.",
+    title: "Your local visibility score.",
+    body: "A score out of 100 and six areas graded at a glance, so you can see where you stand when people nearby search for what you do.",
   },
   {
-    title: "What's costing you calls.",
-    body: "The specific things holding you back, graded by how much they matter, so you know what's a real problem and what's noise.",
-  },
-  {
-    title: "How you stack up.",
-    body: "Who's winning those searches right now, and what they have that you don't. Some of it is closer than you'd think.",
+    title: "The top three things costing you calls.",
+    body: "The biggest problems we find, graded by how much they matter, so you know what's real and what's noise.",
   },
   {
     title: "What to fix first.",
-    body: "An order of operations in plain English. A lot of the first fixes don't need a developer, or us.",
+    body: "Plain-English next steps for those three. A lot of the first fixes don't need a developer, or us.",
   },
+];
+
+const inDepth = [
+  "Every finding, not just the top three",
+  "How you stack up against the businesses in your map results",
+  "A phased action plan for the next four months",
+  "Written for one business, start to finish",
 ];
 
 const steps = [
@@ -114,7 +119,7 @@ const steps = [
   },
   {
     n: "03",
-    title: "You get the report",
+    title: "You get your audit",
     body: "A few days later it's in your inbox. Read it, keep it, use it. If you'd like to talk it through, we'll get on a call.",
   },
 ];
@@ -123,6 +128,10 @@ const faqs = [
   {
     q: "Is it really free?",
     a: "Yes. No charge, nothing to cancel. It's the fastest way to show you what we'd actually do, and most of what we find you can start fixing that same week.",
+  },
+  {
+    q: "What's the difference between this and the $350 audit?",
+    a: "The free audit is the headline: your score, the six areas graded, and the top three fixes. The Local SEO Audit & Strategy is the full report, with every finding, a comparison with your competitors, and a phased plan. Start with the free one. If you want to go deeper, we'll tell you what the full one would cover for you.",
   },
   {
     q: "Do I need a website?",
@@ -138,14 +147,14 @@ const faqs = [
   },
   {
     q: "Are you going to try to sell me something?",
-    a: "We'll tell you what we found and what we'd do about it. If the fix is a website, we'll say so, because that's what we build. But the report is yours either way, and there's no follow-up you didn't ask for.",
+    a: "We'll tell you what we found and what we'd do about it. If the fix is a website, we'll say so, because that's what we build. But the audit is yours either way, and there's no follow-up you didn't ask for.",
   },
 ];
 ---
 
 <Layout
   title="Free Local Search Audit — Greene County"
-  description="See how your business shows up when people nearby search for what you do. A free report with a score, what's holding you back, and what to fix first."
+  description="See how your business shows up when people nearby search for what you do. A free audit with a score, the top three things holding you back, and what to fix first."
   headerOverlay="light"
 >
   <!-- Hero: white ground with the homepage's soft green/gold wash. -->
@@ -169,7 +178,7 @@ const faqs = [
         <p class="mt-6 text-lg md:text-xl text-warm-600 leading-relaxed max-w-xl">
           When someone nearby searches for what you do, Google decides who they see. We'll look at how
           your business shows up — your Google listing, your reviews, your website — and send you a
-          report with a score, what's holding you back, and what to fix first.
+          quick audit with a score, the top three things holding you back, and what to fix first.
         </p>
 
         <div class="mt-8 flex flex-col sm:flex-row gap-3">
@@ -246,17 +255,17 @@ const faqs = [
   <section id="what" class="py-20 md:py-28 bg-cream scroll-mt-20">
     <div class="max-w-6xl mx-auto px-6">
       <div class="max-w-2xl mb-12" data-reveal>
-        <span class="text-primary font-semibold text-sm uppercase tracking-wider">What's in the report</span>
+        <span class="text-primary font-semibold text-sm uppercase tracking-wider">What's in the free audit</span>
         <h2 class="text-3xl md:text-4xl font-bold text-dark mt-3 mb-4">
-          A score, a diagnosis, and a plan. Written for you, not a template.
+          A score and the top three fixes. Quick to read, yours to keep.
         </h2>
         <p class="text-warm-600 text-lg leading-relaxed">
-          Every audit is done for one business. You get a score out of 100, six areas graded, a short
-          summary you can read in two minutes, and a fix list in the order that actually matters.
+          Every audit is done by hand for one business. It's short on purpose: the few things that
+          matter most, in an order you can act on this week.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {whatsInside.map((item, i) => (
           <div class="bg-white rounded-2xl p-7 border border-warm-200 shadow-sm" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
             <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
@@ -272,16 +281,35 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Inside a real audit -->
-  <section class="py-20 md:py-28 bg-white border-t border-warm-200">
+  <!-- The in-depth audit (paid): Local SEO Audit & Strategy -->
+  <section id="in-depth" class="py-20 md:py-28 bg-white border-t border-warm-200 scroll-mt-20">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="max-w-2xl mb-12" data-reveal>
-        <span class="text-primary font-semibold text-sm uppercase tracking-wider">Inside a real audit</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-dark mt-3 mb-4">Here's what one looks like.</h2>
-        <p class="text-warm-600 text-lg leading-relaxed">
-          Every report follows the same seven sections. The findings on the right are real, from a
-          recent audit of a local contractor, with the name and town taken out.
-        </p>
+      <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-14 items-end mb-12" data-reveal>
+        <div>
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Want the whole picture?</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-dark mt-3 mb-4">The in-depth audit goes much further.</h2>
+          <p class="text-warm-600 text-lg leading-relaxed">
+            Our Local SEO Audit &amp; Strategy is the full report: seven sections, every finding, and a
+            plan for the months ahead. Here's what one looks like. The findings on the right are real,
+            from a recent audit of a local contractor, with the name and town taken out.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-warm-200 bg-cream p-6">
+          <div class="flex items-baseline justify-between gap-4">
+            <div class="font-semibold text-dark">Local SEO Audit &amp; Strategy</div>
+            <div class="font-display font-black text-2xl text-primary-dark">$350</div>
+          </div>
+          <ul class="mt-4 space-y-2">
+            {inDepth.map((item) => (
+              <li class="flex items-start gap-2.5 text-sm text-warm-700">
+                <span class="text-primary" aria-hidden="true">✓</span><span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/contact?interest=seo-audit#contact-form" class="mt-5 inline-block font-semibold text-primary hover:text-primary-dark underline underline-offset-4">
+            Ask about the in-depth audit <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
       <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
@@ -431,8 +459,8 @@ const faqs = [
             Get My Free Audit
           </button>
           <p class="text-xs text-warm-500 text-center leading-relaxed">
-            No charge, no obligation. You'll hear from us within a business day, and the full report
-            lands in your inbox a few days after.
+            No charge, no obligation. You'll hear from us within a business day, and your audit lands
+            in your inbox a few days after.
           </p>
         </div>
       </form>

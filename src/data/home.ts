@@ -50,7 +50,7 @@ export const photoBand = {
     { src: "/the-funny-farm-tile.jpg", alt: "A Scottish Highland calf at The Funny Farm in Chuckey", place: "The Funny Farm · Chuckey" },
     { src: "/echo-station-photo-shoot.jpg", alt: "The bar at Echo Station in Greeneville, under its neon Drinks sign", place: "Echo Station · Greeneville" },
   ],
-  caption: "We come to you. Every website includes real photos of your people, your place and your work.",
+  caption: "We come to you. Business, Growth and Ecommerce websites include real photos of your people, your place and your work.",
 };
 
 export const whyUs = {

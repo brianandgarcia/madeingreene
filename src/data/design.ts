@@ -1,8 +1,8 @@
 /*
   GRAPHIC DESIGN CONTENT (/graphic-design).
 
-  Services and inclusions follow Brian's Official Service List (updated
-  2026-11-25). No prices are published: they come with the pricing sheet.
+  Services, inclusions and prices follow Brian's Official Service List
+  (updated 2026-12-02). Prices shown since 2026-12-02.
 */
 import type { ServicePageContent } from "./types";
 
@@ -45,6 +45,7 @@ export const graphicDesign: ServicePageContent = {
       services: [
         {
           name: "Brand Starter Package",
+          price: "From $750",
           bestFor: "New businesses, side businesses, farms, makers and local organizations.",
           items: [
             "Primary logo design or refinement",
