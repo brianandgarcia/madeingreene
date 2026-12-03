@@ -2,21 +2,22 @@
 /*
   Homepage packages as an order screen (/#packages, redesign Dec 2026):
     1. Pick your kind of business: we suggest a package and a page plan.
-    2. Choose a package (pay once or monthly).
+    2. Choose a package.
     3. Add extras.
   A green summary bar shows the pick and sticks to the bottom of the screen
-  once something is chosen. Without JavaScript every package still shows,
-  with its one-time price.
+  once something is chosen. Prices are not shown (Brian, 2026-12-03); the
+  call to action is the free Google profile audit. Without JavaScript every
+  package still shows.
 
-  Copy, prices and the business-to-package suggestions are in
+  Copy and the business-to-package suggestions are in
   src/data/websites.ts (`packages` and `order`).
 */
 import { packages, order } from "../data/websites";
-import { bookingUrl } from "../data/home";
+import { auditOffer } from "../data/home";
 import Pictogram from "./art/Pictogram.astro";
 
 const state = {
-  packages: packages.map((p) => ({ name: p.name, once: p.price, monthly: p.monthlyPrice, setup: p.setup })),
+  packages: packages.map((p) => ({ name: p.name })),
   businesses: order.businesses.map((b) => ({ suggest: b.suggest, pages: b.pages })),
   addons: order.addons.map((a) => a.name),
 };
@@ -54,13 +55,7 @@ const state = {
 
     <!-- Right: steps 2 and 3, then the summary -->
     <div class="flex-[1_1_560px] min-w-0 flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <p class="step"><span aria-hidden="true">2</span>Choose your package</p>
-        <div role="group" aria-label="Payment option" class="inline-flex gap-1 rounded-full border border-warm-200 bg-white p-1">
-          <button type="button" class="pay-btn" aria-pressed="true" data-pay="once">Pay once</button>
-          <button type="button" class="pay-btn" aria-pressed="false" data-pay="monthly">Pay monthly</button>
-        </div>
-      </div>
+      <p class="step"><span aria-hidden="true">2</span>Choose your package</p>
 
       <div class="mt-2 flex flex-col gap-[1.125rem]">
         {packages.map((p, i) => (
@@ -89,15 +84,7 @@ const state = {
                 ))}
               </ul>
             </div>
-            <div class="flex-[0_0_10rem] flex flex-col gap-2">
-              <div class="price-once">
-                <p class="font-display text-[1.875rem] font-extrabold leading-none text-dark">{p.price}</p>
-                <p class="mt-1.5 text-sm text-warm-600">one-time</p>
-              </div>
-              <div class="price-monthly">
-                <p class="font-display text-[1.875rem] font-extrabold leading-none text-dark">{p.monthlyPrice}</p>
-                <p class="mt-1.5 text-sm text-warm-600">+ {p.setup.replace(/^From /, "from ")}</p>
-              </div>
+            <div class="flex-[0_0_10rem] flex flex-col gap-2 self-center">
               {p.timeline && <span class="text-[0.8125rem] font-bold text-primary">{p.timeline}</span>}
               <button type="button" class="choose-btn" aria-pressed="false" data-choose={i}>
                 <span class="when-off">Choose</span><span class="when-on">Selected ✓</span>
@@ -116,7 +103,6 @@ const state = {
             <span class="flex min-w-0 flex-col gap-0.5">
               <span class="text-sm font-bold text-dark">{a.name}</span>
               <span class="text-[0.8125rem] leading-snug text-warm-600">{a.sub}</span>
-              <span class="text-sm font-bold text-primary">{a.price}</span>
             </span>
           </label>
         ))}
@@ -132,15 +118,13 @@ const state = {
           <p class="mt-1.5 font-display text-2xl font-extrabold leading-tight" data-sum-title hidden></p>
           <p class="mt-1 text-sm text-white/80" data-sum-sub hidden></p>
           <p class="mt-1.5 text-sm text-white/90" data-sum-adds hidden></p>
-          <p class="mt-1.5 text-[1.0625rem] leading-relaxed text-white/90" data-sum-empty>Pick your business type or a package to see your total.</p>
+          <p class="mt-1.5 text-[1.0625rem] leading-relaxed text-white/90" data-sum-empty>Pick your business type or a package, then start with a free Google profile audit.</p>
         </div>
         <a
-          href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={auditOffer.href}
           class="inline-flex items-center justify-center rounded-xl bg-accent px-7 py-4 font-bold text-dark hover:bg-accent-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          Book a Free Discovery Call
+          {auditOffer.label}
         </a>
       </div>
 
@@ -192,18 +176,6 @@ const state = {
   .biz-btn:hover { border-color: var(--color-warm-300); }
   .biz-btn[aria-pressed="true"] { background: #eef5e8; border-color: var(--color-primary-dark); }
 
-  .pay-btn {
-    min-height: 2.75rem;
-    padding: 0 1.25rem;
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    color: var(--color-warm-700);
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-  }
-  .pay-btn[aria-pressed="true"] { background: var(--color-dark); color: #fff; }
-
   .pkg-row {
     position: relative;
     display: flex;
@@ -231,10 +203,6 @@ const state = {
     font-weight: 700;
   }
   .pkg-row.is-recommended .rec-badge { display: block; }
-
-  .price-monthly { display: none; }
-  [data-order].is-monthly .price-once { display: none; }
-  [data-order].is-monthly .price-monthly { display: block; }
 
   .choose-btn {
     margin-top: 0.5rem;
@@ -289,7 +257,7 @@ const state = {
 
 <script>
   type OrderState = {
-    packages: { name: string; once: string; monthly: string; setup: string }[];
+    packages: { name: string }[];
     businesses: { suggest: number; pages: string }[];
     addons: string[];
   };
@@ -297,7 +265,7 @@ const state = {
   const root = document.querySelector<HTMLElement>("[data-order]");
   if (root) {
     const data = JSON.parse(root.dataset.state || "{}") as OrderState;
-    const ui = { monthly: false, biz: -1, pkg: -1, adds: new Set<number>() };
+    const ui = { biz: -1, pkg: -1, adds: new Set<number>() };
 
     const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
     const $$ = <T extends HTMLElement>(sel: string) => Array.from(root.querySelectorAll<T>(sel));
@@ -308,9 +276,6 @@ const state = {
     };
 
     function render() {
-      root!.classList.toggle("is-monthly", ui.monthly);
-      $$<HTMLButtonElement>("[data-pay]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.pay === "monthly") === ui.monthly)));
-
       $$<HTMLButtonElement>("[data-biz]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.biz) === ui.biz)));
       const rec = ui.biz >= 0 ? data.businesses[ui.biz].suggest : -1;
       const suggestion = $("[data-suggestion]");
@@ -330,17 +295,16 @@ const state = {
       const summary = $("[data-summary]");
       const p = ui.pkg >= 0 ? data.packages[ui.pkg] : null;
       summary.classList.toggle("is-active", !!p);
-      show($("[data-sum-title]"), p ? `${p.name} · ${ui.monthly ? p.monthly : p.once}` : "");
-      show($("[data-sum-sub]"), p ? (ui.monthly ? `+ ${p.setup.replace(/^From /, "from ")} on a 12-month agreement` : "one-time") : "");
+      show($("[data-sum-title]"), p ? p.name : "");
+      show($("[data-sum-sub]"), p ? "Pay once or monthly. We'll walk you through pricing after your free audit." : "");
       const adds = [...ui.adds].sort().map((i) => data.addons[i]);
       show($("[data-sum-adds]"), adds.length ? `Plus: ${adds.join(", ")}` : "");
       $("[data-sum-empty]").hidden = !!p;
     }
 
     root.addEventListener("click", (e) => {
-      const t = (e.target as HTMLElement).closest<HTMLElement>("[data-pay],[data-biz],[data-choose]");
+      const t = (e.target as HTMLElement).closest<HTMLElement>("[data-biz],[data-choose]");
       if (!t) return;
-      if (t.dataset.pay) ui.monthly = t.dataset.pay === "monthly";
       if (t.dataset.biz) {
         ui.biz = Number(t.dataset.biz);
         ui.pkg = data.businesses[ui.biz].suggest;

@@ -11,10 +11,20 @@
 
 export const bookingUrl = "https://cal.com/made-in-greene/phone-call?overlayCalendar=true";
 
+/*
+  The site's main offer: a free Google profile audit (/audit), replacing the
+  free website demo and the discovery-call buttons (Brian, 2026-12-03).
+*/
+export const auditOffer = {
+  label: "Get a Free Google Profile Audit",
+  short: "Free Google Audit",
+  href: "/audit",
+};
+
 export const seo = {
   title: "Web Design in Greeneville, TN | Custom Websites",
   description:
-    "Custom web design in Greeneville, TN with real local photography. See a free demo of your new site before you pay. Serving Greene County and the Tri-Cities.",
+    "Custom web design in Greeneville, TN with real local photography. Start with a free Google profile audit. Serving Greene County and the Tri-Cities.",
 };
 
 /* "Why use us?" section: every service at a glance, each card linking to its page. */
@@ -34,7 +44,7 @@ export const why = {
     { icon: "practice", label: "Health & Professional Practices" },
     { icon: "heart", label: "Nonprofits" },
   ] as { icon: "dish" | "farm" | "hardhat" | "store" | "practice" | "heart"; label: string }[],
-  cta: { label: "Book a Free Discovery Call", href: bookingUrl },
+  cta: auditOffer,
   services: [
     { icon: "monitor", title: "A website that brings in customers", text: "Custom designed, mobile-friendly and written for search, so visitors can find what they need and get in touch.", link: { label: "Custom Websites", href: "/custom-websites" } },
     { icon: "search", title: "Found when people search nearby", text: "A stronger Google Business Profile, the right keywords and local Google Ads that bring in customers while your rankings grow.", link: { label: "Local SEO & Google Ads", href: "/digital-marketing" } },
@@ -69,7 +79,6 @@ export const moreThanWebsite = {
     tag: "Branding & Graphic Design",
     title: "A logo that finally fits",
     text: "For The Funny Farm in Chuckey, a busy logo became a clean Highland cow mark that carries across their website and marketing.",
-    price: "Brand Starter Package from $750",
     before: { src: "/funny-farm-logo-before.jpg", alt: "The Funny Farm's old logo: busy leopard print with red lettering" },
     after: { src: "/funny-farm-logo-after.jpg", alt: "The Funny Farm's refreshed logo: a clean Highland cow wearing sunflowers" },
     links: [{ label: "See branding", href: "/graphic-design" }],
@@ -78,7 +87,6 @@ export const moreThanWebsite = {
     tag: "Integrations",
     title: "A website that updates itself",
     text: "Echo Station's 40 taps sync live from Untappd and their events sync from Google Calendar. Nobody retypes anything.",
-    price: "Integrations from $750",
     image: { src: "/echo-station-tap-list.jpg", alt: "Echo Station's Pouring Now page, listing every beer on the wall, pulled live from Untappd" },
     links: [
       { label: "Read the case study", href: "/work/echo-station" },
@@ -127,9 +135,9 @@ export const integrationsNudge = {
 };
 
 export const closing = {
-  title: "See your new website before you pay a dime.",
+  title: "See how your business shows up on Google.",
   body:
-    "Tell us about your business and we'll build a free demo of your new homepage. No obligation, and we'll get back to you within one business day.",
-  primary: { label: "Get a Free Demo", href: "/free-demo" },
+    "Get a free Google profile audit: a score, the top three things holding you back and what to fix first. No obligation, and we'll get back to you within one business day.",
+  primary: auditOffer,
   secondary: { label: "Send Us a Note", href: "/contact" },
 };

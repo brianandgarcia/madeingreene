@@ -11,7 +11,7 @@
 export const seo = {
   title: "Custom Website Design in Greene County, TN",
   description:
-    "Custom website design for Greene County small businesses: designed from a blank page, written for you, with real local photos and a free demo before you pay.",
+    "Custom website design for Greene County small businesses: designed from a blank page, written for you, with real local photos. Start with a free Google profile audit.",
 };
 
 export const header = {
@@ -19,7 +19,7 @@ export const header = {
   title: "Custom website design for Greene County businesses.",
   subtitle:
     "Our websites are custom coded to be responsive, accessible and to perform well. We don't use DIY platforms or WordPress; we use modern tools.",
-  primary: { label: "Get a Free Demo", href: "/free-demo" },
+  primary: { label: "Get a Free Google Profile Audit", href: "/audit" },
   secondary: { label: "See Website Packages", href: "/#packages" },
   /* Real screenshots of a client site, framed in the hero. Real work only: no AI or stock images. */
   showcase: {
@@ -171,7 +171,7 @@ export const order = {
   ] as { icon: "sprout" | "dish" | "farm" | "hardhat" | "store" | "practice" | "heart"; label: string; suggest: number; pages: string }[],
   monthlyNote:
     "a 12-month agreement that covers the build and ongoing website management. Setup is due at signing and monthly payments start at launch. Once every payment is made, the website is yours to keep or move.",
-  /* Prices match `addons` below. */
+  /* Add-on prices are kept here for reference but not shown on the site. */
   addons: [
     { name: "Photo session", sub: "30, 60 or 120 minutes", price: "From $199" },
     { name: "Content management system", sub: "Already included with Business and up", price: "From $500" },
@@ -303,8 +303,8 @@ export const faqs = [
 ];
 
 export const closing = {
-  title: "See your new website before you pay a dime.",
-  body: "Tell us about your business and we'll build a free demo of your new homepage. No obligation, and we'll get back to you within one business day.",
-  primary: { label: "Get a Free Demo", href: "/free-demo" },
+  title: "See how your business shows up on Google.",
+  body: "Get a free Google profile audit: a score, the top three things holding you back and what to fix first. No obligation, and we'll get back to you within one business day.",
+  primary: { label: "Get a Free Google Profile Audit", href: "/audit" },
   secondary: { label: "Send Us a Note", href: "/contact" },
 };

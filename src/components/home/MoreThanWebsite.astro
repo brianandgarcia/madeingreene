@@ -40,7 +40,6 @@ const cardClass =
           <span class="text-[0.8125rem] font-bold uppercase tracking-wider text-primary">{m.branding.tag}</span>
           <h3 class="text-[1.625rem] font-extrabold leading-tight text-dark">{m.branding.title}</h3>
           <p class="leading-relaxed text-warm-700">{m.branding.text}</p>
-          <p class="mt-1 text-sm font-bold text-dark">{m.branding.price}</p>
           <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
             {m.branding.links.map((l) => (
               <a href={l.href} class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark">{l.label} <span aria-hidden="true">→</span></a>
@@ -56,7 +55,6 @@ const cardClass =
           <span class="text-[0.8125rem] font-bold uppercase tracking-wider text-primary">{m.integrations.tag}</span>
           <h3 class="text-[1.625rem] font-extrabold leading-tight text-dark">{m.integrations.title}</h3>
           <p class="leading-relaxed text-warm-700">{m.integrations.text}</p>
-          <p class="mt-1 text-sm font-bold text-dark">{m.integrations.price}</p>
           <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
             {m.integrations.links.map((l) => (
               <a href={l.href} class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark">{l.label} <span aria-hidden="true">→</span></a>
