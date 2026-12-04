@@ -28,6 +28,11 @@ import { seo, buildDetail, moreExamples, faqs, closing } from "../data/integrati
           <div class="rounded-2xl border border-warm-200 bg-cream p-7" data-reveal>
             <p class="font-display text-lg font-bold text-dark">{ex.client}</p>
             <p class="mt-2 text-warm-700 leading-relaxed">{ex.text}</p>
+            {ex.href && (
+              <a href={ex.href} class="mt-4 inline-block font-semibold text-primary hover:text-primary-dark underline underline-offset-4">
+                Read the case study<span class="sr-only">: {ex.client}</span> <span aria-hidden="true">→</span>
+              </a>
+            )}
           </div>
         ))}
       </div>
