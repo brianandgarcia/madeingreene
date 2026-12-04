@@ -137,12 +137,14 @@ export const moreExamples = {
   title: "More integrations we've built",
   items: [
     {
-      client: "Greeneville & Co",
+      client: "Greeneville & Co.",
       text: "Their MLS listings are built natively into the website, with no embedded widgets, so every listing looks and searches like the rest of the site.",
+      href: "/work/greeneville-and-co",
     },
     {
       client: "Hydra ThrIVe",
       text: "A drip finder tool that walks visitors to the right IV treatment for how they feel.",
+      href: "/work/hydra-thrive",
     },
   ],
 };

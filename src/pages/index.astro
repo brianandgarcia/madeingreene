@@ -6,9 +6,11 @@
 */
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import FitCheck from "../components/home/FitCheck.astro";
+import WhyChooseUs from "../components/home/WhyChooseUs.astro";
 import Packages from "../components/Packages.astro";
 import FeaturedWork from "../components/FeaturedWork.astro";
+import GetFound from "../components/home/GetFound.astro";
+import MoreThanWebsite from "../components/home/MoreThanWebsite.astro";
 import PhotoBand from "../components/home/PhotoBand.astro";
 import Testimonials from "../components/Testimonials.astro";
 import WhyLocal from "../components/home/WhyLocal.astro";
@@ -17,10 +19,35 @@ import { seo } from "../data/home";
 
 <Layout title={seo.title} description={seo.description} headerOverlay="light" headerWide>
   <Hero />
-  <FitCheck />
+  <WhyChooseUs />
   <Packages />
+  <GetFound />
+  <MoreThanWebsite />
   <FeaturedWork />
   <PhotoBand />
   <Testimonials />
   <WhyLocal />
 </Layout>
+
+<script>
+  /*
+    Scroll color wash: as each light section reaches the middle of the screen,
+    the page background eases to that section's tone (its `data-wash` color).
+    Those sections go transparent while this runs; without JavaScript they keep
+    their own backgrounds. Dark sections have no `data-wash` and stay as they are.
+  */
+  const washed = document.querySelectorAll<HTMLElement>("[data-wash]");
+  if (washed.length > 0 && "IntersectionObserver" in window) {
+    document.body.classList.add("wash-on");
+    document.body.style.backgroundColor = washed[0].dataset.wash ?? "";
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) document.body.style.backgroundColor = (entry.target as HTMLElement).dataset.wash ?? "";
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    washed.forEach((el) => io.observe(el));
+  }
+</script>

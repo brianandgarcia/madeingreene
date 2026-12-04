@@ -1,7 +1,8 @@
 ---
 /*
-  Free-demo pop-up. Asks for a name plus an email OR a phone number, nothing
-  more. Submissions land in Netlify Forms as "demo-popup".
+  Free Google profile audit pop-up (was the free-demo pop-up until
+  2026-12-03). Asks for a name plus an email OR a phone number, nothing more.
+  Submissions land in Netlify Forms as "audit-popup".
 
   When it shows:  after OPEN_AFTER_MS on the page, or once the visitor has
                   scrolled SCROLL_SHARE of it, whichever comes first.
@@ -46,17 +47,17 @@ const field =
 
       <div data-demo-form-view>
         <div class="h-1.5 w-16 rounded bg-accent" aria-hidden="true"></div>
-        <p class="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-primary">Free website demo</p>
+        <p class="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-primary">Free Google profile audit</p>
         <h2 id="demo-popup-title" class="mt-2 font-display text-3xl sm:text-4xl font-bold leading-[1.05] text-dark text-balance">
-          See your new website <span class="text-primary">before you pay a dime.</span>
+          See how your business <span class="text-primary">shows up on Google.</span>
         </h2>
         <p class="mt-4 text-warm-600 leading-relaxed">
-          Leave your name and the best way to reach you. We'll build a free demo of your website,
-          with your business on it. No charge, no catch.
+          Leave your name and the best way to reach you. We'll check your Google profile, reviews
+          and listings, and send you a score with the top three things to fix. No charge, no catch.
         </p>
 
         <form
-          name="demo-popup"
+          name="audit-popup"
           method="POST"
           data-netlify="true"
           data-netlify-honeypot="bot-field"
@@ -64,8 +65,8 @@ const field =
           class="mt-6 space-y-4"
           novalidate
         >
-          <input type="hidden" name="form-name" value="demo-popup" />
-          <input type="hidden" name="offer" value="Free Website Demo (pop-up)" />
+          <input type="hidden" name="form-name" value="audit-popup" />
+          <input type="hidden" name="offer" value="Free Google Profile Audit (pop-up)" />
           <input type="hidden" name="page" value={path} />
           <p class="hidden">
             <label>Don't fill this out if you're human: <input name="bot-field" /></label>
@@ -96,9 +97,9 @@ const field =
             type="submit"
             class="w-full px-6 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
           >
-            Get My Free Demo
+            Get My Free Audit
           </button>
-          <p class="text-xs text-warm-500 text-center">No obligation. We'll only use this to reach you about your demo.</p>
+          <p class="text-xs text-warm-500 text-center">No obligation. We'll only use this to reach you about your audit.</p>
         </form>
       </div>
 
@@ -110,7 +111,7 @@ const field =
         </span>
         <h2 class="mt-5 font-display text-3xl font-bold text-dark">Thanks, we've got it.</h2>
         <p class="mt-3 text-warm-600 leading-relaxed">
-          We'll reach out within 1 business day to hear about your business, then get to work on your demo.
+          We'll reach out within 1 business day to hear about your business, then send your audit.
         </p>
         <button
           type="button"
@@ -144,7 +145,7 @@ const field =
   const OPEN_AFTER_MS = 15000;
   const SCROLL_SHARE = 0.5;
   const SNOOZE_DAYS = 14;
-  const KEY = "mig-demo-popup";
+  const KEY = "mig-audit-popup";
 
   const dialog = document.getElementById("demo-popup") as HTMLDialogElement | null;
 
@@ -246,7 +247,7 @@ const field =
         doneView.classList.remove("hidden");
         doneView.focus();
         const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
-        gtag?.("event", "generate_lead", { form_name: "demo-popup" });
+        gtag?.("event", "generate_lead", { form_name: "audit-popup" });
       } catch {
         submit.disabled = false;
         showError("Something went wrong sending that. Please try again, or call or text 423-292-7294.", submit);

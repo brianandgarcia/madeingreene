@@ -1,9 +1,9 @@
 ---
 /*
   Custom Websites (/custom-websites), under Services in the nav. The main
-  service page: what's included, care plans, how it works and add-ons, with
-  their prices.
-  Package cards and prices live on the homepage.
+  service page: what's included, care plans, how it works and add-ons.
+  Package cards live on the homepage. Package and add-on prices are not shown
+  on the site (Brian, 2026-12-03); care plans still show theirs.
   Copy is in src/data/websites.ts.
 */
 import Layout from "../layouts/Layout.astro";
@@ -127,7 +127,6 @@ const showFaqs = false;
               <span class="text-primary" aria-hidden="true">✓</span><span class="flex-1">{a.href
                 ? <a href={a.href} class="underline underline-offset-4 decoration-warm-300 hover:text-primary hover:decoration-primary">{a.label}</a>
                 : a.label}</span>
-              {a.price && <span class="shrink-0 font-semibold text-dark whitespace-nowrap">{a.price}</span>}
             </li>
           ))}
         </ul>

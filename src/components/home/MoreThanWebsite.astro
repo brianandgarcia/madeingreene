@@ -1,0 +1,117 @@
+---
+/*
+  "More than a website": branding and integrations, each shown with real
+  proof. The Funny Farm card has a before/after logo slider; the Echo Station
+  card shows the live tap list. Copy is in src/data/home.ts (`moreThanWebsite`).
+*/
+import { moreThanWebsite as m } from "../../data/home";
+
+const cardClass =
+  "flex-[1_1_400px] min-w-0 flex flex-col overflow-hidden rounded-3xl border border-warm-200 bg-white shadow-[0_18px_40px_-28px_rgba(12,12,12,0.3)]";
+---
+
+<section class="py-24 md:py-28 px-6 bg-hay" data-wash="#f5e8d6">
+  <div class="max-w-[76rem] mx-auto">
+    <div class="max-w-[44rem]" data-reveal>
+      <span class="block text-primary font-semibold text-sm uppercase tracking-wider">{m.eyebrow}</span>
+      <h2 class="mt-3 text-[clamp(2.25rem,3.6vw,3rem)] font-extrabold leading-[1.05] text-dark text-balance">{m.title}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-warm-700">{m.body}</p>
+    </div>
+
+    <div class="mt-12 flex flex-wrap gap-6">
+      <!-- Branding: before/after logo slider -->
+      <article class={cardClass} data-reveal>
+        <div class="baf relative aspect-[16/10] overflow-hidden bg-[#f1eee7] select-none" style="--pos: 50%">
+          <img src={m.branding.before.src} alt={m.branding.before.alt} class="absolute inset-0 h-full w-full object-contain p-4" loading="lazy" decoding="async" />
+          <img src={m.branding.after.src} alt={m.branding.after.alt} class="baf__after absolute inset-0 h-full w-full object-contain p-4 bg-[#f1eee7]" loading="lazy" decoding="async" />
+          <span class="absolute left-3 top-3 rounded-full bg-dark/80 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">Before</span>
+          <span class="absolute right-3 top-3 rounded-full bg-primary-dark px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">After</span>
+          <div class="baf__line" aria-hidden="true"><span>⟷</span></div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            class="baf__range absolute inset-0 m-0 h-full w-full cursor-ew-resize opacity-0"
+            aria-label="Drag to compare The Funny Farm's old and new logo"
+          />
+        </div>
+        <div class="flex flex-1 flex-col gap-3 px-8 pt-7 pb-8">
+          <span class="text-[0.8125rem] font-bold uppercase tracking-wider text-primary">{m.branding.tag}</span>
+          <h3 class="text-[1.625rem] font-extrabold leading-tight text-dark">{m.branding.title}</h3>
+          <p class="leading-relaxed text-warm-700">{m.branding.text}</p>
+          <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+            {m.branding.links.map((l) => (
+              <a href={l.href} class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark">{l.label} <span aria-hidden="true">→</span></a>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <!-- Integrations: the live tap list -->
+      <article class={cardClass} data-reveal style="--reveal-delay: 100ms">
+        <img src={m.integrations.image.src} alt={m.integrations.image.alt} class="block aspect-[16/10] w-full object-cover object-top" loading="lazy" decoding="async" />
+        <div class="flex flex-1 flex-col gap-3 px-8 pt-7 pb-8">
+          <span class="text-[0.8125rem] font-bold uppercase tracking-wider text-primary">{m.integrations.tag}</span>
+          <h3 class="text-[1.625rem] font-extrabold leading-tight text-dark">{m.integrations.title}</h3>
+          <p class="leading-relaxed text-warm-700">{m.integrations.text}</p>
+          <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+            {m.integrations.links.map((l) => (
+              <a href={l.href} class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark">{l.label} <span aria-hidden="true">→</span></a>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .baf__after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+
+  .baf__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    margin-left: -1.5px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(12, 12, 12, 0.15);
+    pointer-events: none;
+  }
+
+  .baf__line span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem 0 0 -1.25rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(12, 12, 12, 0.25);
+  }
+
+  .baf:has(.baf__range:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".baf").forEach((box) => {
+    const range = box.querySelector<HTMLInputElement>(".baf__range");
+    if (!range) return;
+    const update = () => box.style.setProperty("--pos", `${range.value}%`);
+    range.addEventListener("input", update);
+    update();
+  });
+</script>

@@ -23,10 +23,20 @@
   across. To nudge a tile, change its numbers; to keep the gutters even, leave
   about 3 units between neighbouring tiles.
 
-  Below lg the grid is dropped for a 2-column masonry flow, where `ratio` (which
-  matches the tile's shape in the mosaic) decides each tile's height.
+  Below lg the grid is dropped: every tile sits under the copy in a 3-column
+  grid of equal, small tiles. `mobile: "none"` leaves a tile out on phones.
 */
-const collage = [
+import HeroTile from "./home/HeroTile.astro";
+const collage: {
+  src: string;
+  alt: string;
+  area?: string;
+  mobile?: string;
+  hoverSrc?: string;
+  href?: string;
+  linkLabel?: string;
+  fit?: "cover" | "contain";
+}[] = [
   {
     src: "/echostation-2.jpg",
     alt: "The bar at Echo Station, lit by a neon Drinks sign",
@@ -44,18 +54,18 @@ const collage = [
     linkLabel: "Read the Echo Station case study",
   },
   {
-    src: "/rebel-fork-tile-2.jpg",
-    alt: "A loaded pizza fresh out of the oven at Rebel Fork Kitchen",
+    src: "/hydra-thrive-tile.jpg",
+    alt: "A Hydra ThrIVe nurse starting an IV for a client at her kitchen table",
     area: "lg:[grid-area:1/74/18/101]", // landscape
-    mobile: "bottom",
-    href: "/work/rebel-fork-kitchen",
-    linkLabel: "Read the Rebel Fork Kitchen case study",
+    mobile: "none",
+    href: "/work/hydra-thrive",
+    linkLabel: "Read the Hydra ThrIVe case study",
   },
   {
     src: "/rebel-fork-pizza.jpg",
     alt: "A fresh pizza at Rebel Fork, a Greene County restaurant",
     area: "lg:[grid-area:24/1/49/39]", // wide landscape
-    mobile: "top",
+    mobile: "none",
     // Optional extras, available on any tile:
     //   hoverSrc  — crossfades in on hover
     //   href      — makes the whole tile clickable
@@ -84,7 +94,7 @@ const collage = [
     src: "/the-funny-farm-thumb.jpg",
     alt: "The Funny Farm, an agritourism farm in Chuckey, Tennessee",
     area: "lg:[grid-area:55/25/101/65]", // square — the anchor tile
-    mobile: "none",
+    mobile: "bottom",
     href: "/work/the-funny-farm",
     linkLabel: "Read the Funny Farm case study",
   },
@@ -100,7 +110,7 @@ const collage = [
     src: "/made-in-greene-thumb.jpg",
     alt: "Greeneville Town Hall, the seat of Greene County, Tennessee",
     area: "lg:[grid-area:79/68/101/101]", // wide landscape
-    mobile: "bottom",
+    mobile: "none",
     href: "/about",
     linkLabel: "Read more about Made in Greene",
   },
@@ -108,7 +118,7 @@ const collage = [
 ---
 
 <!-- White hero: message left, photo collage right -->
-<section class="relative bg-white text-dark overflow-hidden">
+<section class="relative bg-white text-dark overflow-hidden" data-wash="#ffffff">
   <div class="pointer-events-none absolute inset-0 hero-glow"></div>
 
   <div class="relative max-w-[120rem] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16 pt-28 lg:pt-32 pb-16 lg:pb-12">
@@ -134,10 +144,10 @@ const collage = [
             </svg>
           </a>
           <a
-            href="/free-demo"
+            href="/audit"
             class="inline-flex items-center justify-center whitespace-nowrap px-6 2xl:px-8 py-4 border border-warm-300 bg-warm-50 text-dark font-semibold rounded-xl hover:border-dark hover:bg-warm-100 transition-all"
           >
-            Get a Free Demo
+            Free Google Profile Audit
           </a>
         </div>
       </div>
@@ -156,51 +166,7 @@ const collage = [
         class="hero-collage contents lg:grid lg:gap-0 lg:h-[clamp(32rem,calc(100svh-11rem),52rem)] lg:[grid-template-columns:repeat(100,1fr)] lg:[grid-template-rows:repeat(100,1fr)]"
       >
         {collage.map((tile, index) => (
-          <figure
-            class:list={["hero-tile group relative lg:h-auto", tile.area]}
-            data-mobile={tile.mobile ?? "bottom"}
-            style={`--tile-delay:${index * 70}ms`}
-          >
-            {/*
-              The tile's own box. The hover scale lives here rather than on the
-              <figure> because the figure's entrance animation is fill-forwards,
-              and an animated transform beats a hovered one on the same element.
-              Keeping them on separate elements lets both run.
-            */}
-            <div class="hero-tile__inner absolute inset-0 overflow-hidden rounded-2xl bg-warm-100 shadow-[0_10px_28px_-14px_rgba(12,12,12,0.20)]">
-            <img
-              src={tile.src}
-              alt={tile.alt}
-              class:list={[
-                "absolute inset-0 w-full h-full object-cover",
-                tile.hoverSrc && "transition-opacity duration-500 ease-out group-hover:opacity-0 group-focus-within:opacity-0",
-              ]}
-              loading={index < 4 ? "eager" : "lazy"}
-              decoding="async"
-            />
-
-            {tile.hoverSrc && (
-              <img
-                src={tile.hoverSrc}
-                alt=""
-                aria-hidden="true"
-                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-
-            {/* Full-bleed overlay link, so the whole tile is clickable and reachable by keyboard. */}
-            {tile.href && (
-              <a
-                href={tile.href}
-                class="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                <span class="sr-only">{tile.linkLabel}</span>
-              </a>
-            )}
-            </div>
-          </figure>
+          <HeroTile tile={tile} index={index} class:list={["lg:h-auto", tile.area]} mobile={tile.mobile ?? "bottom"} />
         ))}
       </div>
     </div>
@@ -208,7 +174,8 @@ const collage = [
   </div>
 </section>
 
-<style>
+<!-- Global: the tiles render inside HeroTile.astro, outside this file's scope. -->
+<style is:global>
   /* Very soft green/gold wash so the white page still feels warm, not blank. */
   .hero-glow {
     background:
@@ -243,22 +210,14 @@ const collage = [
   }
 
   /*
-    Mobile: two strips of tiles with the copy between them. `mobile` on each
-    tile decides which strip it lands in, or "none" to sit the tile out — a
-    full mosaic is too much scrolling on a phone.
+    Mobile: every tile sits under the copy in a 3-column grid of small, equal
+    tiles. `mobile: "none"` leaves a tile out: a full mosaic is too much
+    scrolling on a phone.
   */
   @media (max-width: 63.99rem) {
     .hero-tile {
-      height: 7rem;
-    }
-
-    .hero-tile[data-mobile="top"] {
-      order: 1;
-    }
-
-    .hero-tile[data-mobile="bottom"] {
       order: 3;
-      height: 8rem;
+      height: 6.5rem;
     }
 
     .hero-tile[data-mobile="none"] {

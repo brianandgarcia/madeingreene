@@ -14,8 +14,10 @@ import { countyViewBox, countyOutline, greeneville, leads } from "../../data/gre
 
 interface Props {
   class?: string;
+  /** Hold the animation until the map scrolls into view (for maps further down a page). */
+  deferred?: boolean;
 }
-const { class: className } = Astro.props;
+const { class: className, deferred = false } = Astro.props;
 
 const { x: TX, y: TY } = greeneville;
 
@@ -45,7 +47,7 @@ const SIGNALS_START = LEADS_START + leads.length * LEAD_STEP + 0.2;
 const signalLeads = leads.filter((l) => l.signal);
 ---
 
-<figure class:list={["county-map relative w-full", className]} aria-labelledby="county-map-caption">
+<figure class:list={["county-map relative w-full", deferred && "is-deferred", className]} aria-labelledby="county-map-caption">
   <svg class="w-full h-auto overflow-visible" viewBox={countyViewBox} aria-hidden="true">
     <!-- County: fill fades in under an outline that draws itself -->
     <path d={countyOutline} class="cm-fill" />
@@ -93,7 +95,31 @@ const signalLeads = leads.filter((l) => l.signal);
   </figcaption>
 </figure>
 
+<script>
+  // Deferred maps start their animation the first time they scroll into view.
+  const maps = document.querySelectorAll<HTMLElement>(".county-map.is-deferred");
+  if (maps.length > 0) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-inview");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 },
+    );
+    maps.forEach((m) => io.observe(m));
+  }
+</script>
+
 <style>
+  /* Deferred: everything waits, paused, until the map is in view. */
+  .county-map.is-deferred:not(.is-inview) * {
+    animation-play-state: paused;
+  }
+
   /* ---- County shape ---- */
   .cm-fill {
     fill: rgba(142, 175, 62, 0.13);
