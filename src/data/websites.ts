@@ -178,10 +178,6 @@ export const order = {
     { name: "Extra pages", sub: "Beyond what your package includes", price: "$200 each" },
     { name: "Logo and brand design", sub: "Brand Starter Package", price: "From $750" },
   ],
-  images: [
-    { src: "/rebel-fork-pizza-2.jpg", alt: "Two kids in a booth at Rebel Fork Kitchen behind a pan of fresh-cut pizza" },
-    { src: "/the-funny-farm-tile.jpg", alt: "A Scottish Highland calf at The Funny Farm" },
-  ],
 };
 
 export const included = {

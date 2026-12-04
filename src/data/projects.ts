@@ -62,8 +62,6 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // Screenshots for the first two are placeholders in /placeholders until Brian
-  // sends the real captures. FeaturedWork skips them while they are.
   {
     name: "Greeneville & Co.",
     category: "Independent Real Estate Brokerage",
@@ -76,12 +74,12 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/placeholders/greeneville-and-co-hero.svg",
-        alt: "The Greeneville & Co. homepage — “Rooted in Greeneville. Serving East Tennessee.”",
+        src: "/greeneville-and-co-desktop.jpg",
+        alt: "The Greeneville & Co. homepage: “Rooted in Greeneville. Serving East Tennessee.” over an aerial photo of Greene County farmland, with featured listings below",
       },
     ],
     featured: true,
-    url: "https://greenevilleandco.com",
+    url: "https://www.greenevilleandco.com",
 
     slug: "greeneville-and-co",
     tagline:
@@ -103,27 +101,19 @@ export const projects: Project[] = [
         description:
           "Search runs directly against the Tennessee/Virginia Regional MLS through its RESO Web API. Filter by town, price, beds, baths, property type and acreage, and the results are their pages on their domain — shareable searches, real listing pages, and nothing copied into a database that can go stale.",
         image: {
-          src: "/placeholders/greeneville-and-co-search.svg",
-          alt: "The property search page, with filters above live MLS listing cards",
+          src: "/greeneville-and-co-search.jpg",
+          alt: "The Homes for Sale in Greeneville search page, with quick picks and filters above live MLS listing cards",
         },
       },
       {
         title: "Every town gets a real guide, with current homes underneath.",
         description:
           "Greeneville, Johnson City, Jonesborough, Kingsport and Morristown each have their own page: a local introduction written by people who live here, then the homes for sale in that town right now. It's the kind of page a search engine rewards and a widget can't produce.",
-        image: {
-          src: "/placeholders/greeneville-and-co-community.svg",
-          alt: "The Homes for Sale in Greeneville community guide, with local copy above a grid of current listings",
-        },
       },
       {
         title: "Don't let an algorithm price your house.",
         description:
           "Instead of an automated estimate, sellers request a real comparative market analysis. The form asks what a computer misses — the new roof, the finished basement, the road that floods — and a licensed agent prices it properly.",
-        image: {
-          src: "/placeholders/greeneville-and-co-home-value.svg",
-          alt: "The “What's your home worth?” page, a short step-by-step valuation request",
-        },
       },
       {
         title: "Their own listings come first.",
@@ -139,10 +129,6 @@ export const projects: Project[] = [
         title: "The team is on the site, in their own words.",
         description:
           "An agent page for each person, with a photo, a bio and a direct line — because at a small firm you're hiring the person, not the logo.",
-        image: {
-          src: "/placeholders/greeneville-and-co-team.svg",
-          alt: "The Meet the Team section, with Tom Willett and the Greeneville & Co. agents",
-        },
       },
       {
         title: "The office can edit it without calling us.",
@@ -157,11 +143,11 @@ export const projects: Project[] = [
     ],
     showcase: {
       desktop: {
-        src: "/placeholders/greeneville-and-co-desktop.svg",
+        src: "/greeneville-and-co-desktop.jpg",
         alt: "The Greeneville & Co. homepage on desktop",
       },
       mobile: {
-        src: "/placeholders/greeneville-and-co-mobile.svg",
+        src: "/greeneville-and-co-mobile.jpg",
         alt: "The Greeneville & Co. homepage on a phone",
       },
     },
@@ -184,8 +170,8 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/placeholders/hydra-thrive-hero.svg",
-        alt: "The Hydra ThrIVe homepage, with a photo of an IV drip and the Book a visit button",
+        src: "/hydra-thrive-desktop.jpg",
+        alt: "The Hydra ThrIVe homepage: “Feel better. Live better. ThrIVe.” beside a photo of a nurse starting an IV for a client at her kitchen table",
       },
     ],
     featured: true,
@@ -205,28 +191,20 @@ export const projects: Project[] = [
       "IV therapy is new to a lot of people, and the first questions are always the same: is this safe, who's putting the line in, and which drip do I actually need? A menu of drips with names like Myers Cocktail doesn't answer that on its own.",
       "There's a second side to the business, too. Hydra ThrIVe sets up trackside at diesel and motorsport events with chairs, bags and several lines running at once — a completely different crowd that needed a completely different pitch.",
     ],
-    goalImage: {
-      src: "/placeholders/hydra-thrive-team.svg",
-      alt: "The About Hydra ThrIVe section, with Meghan in teal scrubs",
-    },
     built: [
       {
         title: "A drip finder that asks what's bugging you.",
         description:
           "“Running on fumes,” “last night got away from me,” “my workouts are catching up with me” — pick the closest one, answer a follow-up, and the site recommends a drip with the reason why and a tip from Meghan. And if the answer sounds like a doctor's visit instead of a drip, it says so.",
         image: {
-          src: "/placeholders/hydra-thrive-finder.svg",
-          alt: "The drip finder, asking “What is bugging you most today?” with a list of plain-language answers",
+          src: "/hydra-thrive-finder.jpg",
+          alt: "The drip finder: “What does your body need today?” cards matched to drips, then “What is bugging you most today?” with plain-language answers",
         },
       },
       {
         title: "A trackside page for race day.",
         description:
           "/track is the louder, darker side of the brand — Hydrate. Recover. Perform. — with a trimmed menu written for crews on hot asphalt and a list of upcoming events, so promoters and racers know where to find the tent.",
-        image: {
-          src: "/placeholders/hydra-thrive-track.svg",
-          alt: "The trackside landing page, a dark page headed Hydrate. Recover. Perform.",
-        },
       },
       {
         title: "The nurse comes first.",
@@ -261,11 +239,11 @@ export const projects: Project[] = [
     ],
     showcase: {
       desktop: {
-        src: "/placeholders/hydra-thrive-desktop.svg",
+        src: "/hydra-thrive-desktop.jpg",
         alt: "The Hydra ThrIVe homepage on desktop",
       },
       mobile: {
-        src: "/placeholders/hydra-thrive-mobile.svg",
+        src: "/hydra-thrive-mobile.jpg",
         alt: "The Hydra ThrIVe homepage on a phone",
       },
     },

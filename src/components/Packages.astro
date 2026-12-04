@@ -5,16 +5,19 @@
     2. Choose a package.
     3. Add extras.
   A green summary bar shows the pick and sticks to the bottom of the screen
-  once something is chosen. Prices are not shown (Brian, 2026-12-03); the
-  call to action is the free Google profile audit. Without JavaScript every
+  once something is chosen. Package prices are not shown (Brian, 2026-12-03),
+  only where packages start; the call to action is a free discovery call. Without JavaScript every
   package still shows.
 
   Copy and the business-to-package suggestions are in
   src/data/websites.ts (`packages` and `order`).
 */
 import { packages, order } from "../data/websites";
-import { auditOffer } from "../data/home";
+import { bookingUrl } from "../data/home";
 import Pictogram from "./art/Pictogram.astro";
+
+// The one price shown on the order screen (Brian, 2026-12-03): where packages start.
+const startingPrice = packages[0].price;
 
 const state = {
   packages: packages.map((p) => ({ name: p.name })),
@@ -45,11 +48,6 @@ const state = {
         <p class="text-xs font-bold uppercase tracking-wider text-primary">Our suggestion</p>
         <p class="mt-1.5 font-display text-xl font-bold text-dark" data-suggest-name></p>
         <p class="mt-1.5 text-sm leading-relaxed text-warm-700" data-suggest-pages></p>
-      </div>
-
-      <div class="relative mt-9 pb-16">
-        <img src={order.images[0].src} alt={order.images[0].alt} class="block w-[82%] aspect-[4/3] rounded-[1.25rem] object-cover" loading="lazy" decoding="async" />
-        <img src={order.images[1].src} alt={order.images[1].alt} class="absolute right-0 bottom-0 w-[44%] aspect-square rounded-[1.25rem] border-[6px] border-cream object-cover" loading="lazy" decoding="async" />
       </div>
     </div>
 
@@ -115,16 +113,19 @@ const state = {
       <div class="summary mt-3 flex flex-wrap items-center justify-between gap-5 rounded-[1.25rem] bg-primary-dark p-6 text-white" data-summary>
         <div class="flex-[1_1_260px] min-w-0" aria-live="polite">
           <p class="text-xs font-bold uppercase tracking-wider text-accent-light">Your website</p>
+          <p class="mt-1.5 font-display text-lg font-bold">Website packages start at {startingPrice}.</p>
           <p class="mt-1.5 font-display text-2xl font-extrabold leading-tight" data-sum-title hidden></p>
           <p class="mt-1 text-sm text-white/80" data-sum-sub hidden></p>
           <p class="mt-1.5 text-sm text-white/90" data-sum-adds hidden></p>
-          <p class="mt-1.5 text-[1.0625rem] leading-relaxed text-white/90" data-sum-empty>Pick your business type or a package, then start with a free Google profile audit.</p>
+          <p class="mt-1.5 text-[1.0625rem] leading-relaxed text-white/90" data-sum-empty>Pick your business type or a package, then book a free discovery call and we'll talk it through.</p>
         </div>
         <a
-          href={auditOffer.href}
+          href={bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex items-center justify-center rounded-xl bg-accent px-7 py-4 font-bold text-dark hover:bg-accent-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          {auditOffer.label}
+          Request a Free Discovery Call
         </a>
       </div>
 
@@ -296,7 +297,7 @@ const state = {
       const p = ui.pkg >= 0 ? data.packages[ui.pkg] : null;
       summary.classList.toggle("is-active", !!p);
       show($("[data-sum-title]"), p ? p.name : "");
-      show($("[data-sum-sub]"), p ? "Pay once or monthly. We'll walk you through pricing after your free audit." : "");
+      show($("[data-sum-sub]"), p ? "Pay once or monthly. We'll walk you through pricing on a free discovery call." : "");
       const adds = [...ui.adds].sort().map((i) => data.addons[i]);
       show($("[data-sum-adds]"), adds.length ? `Plus: ${adds.join(", ")}` : "");
       $("[data-sum-empty]").hidden = !!p;
