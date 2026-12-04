@@ -5,6 +5,7 @@
     2. Choose a package.
     3. Add extras.
   A green summary bar shows the pick and sticks to the bottom of the screen
+  (a slim one-row version on phones; the visitor can close it)
   once something is chosen. Package prices are not shown (Brian, 2026-12-03),
   only where packages start; the call to action is a free discovery call. Without JavaScript every
   package still shows.
@@ -110,23 +111,26 @@ const state = {
         <a href="/custom-websites" class="font-semibold text-primary hover:text-primary-dark">custom websites page</a>.
       </p>
 
-      <div class="summary mt-3 flex flex-wrap items-center justify-between gap-5 rounded-[1.25rem] bg-primary-dark p-6 text-white" data-summary>
+      <div class="summary relative mt-3 flex flex-wrap items-center justify-between gap-5 rounded-[1.25rem] bg-primary-dark p-6 text-white" data-summary>
         <div class="flex-[1_1_260px] min-w-0" aria-live="polite">
-          <p class="text-xs font-bold uppercase tracking-wider text-accent-light">Your website</p>
-          <p class="mt-1.5 font-display text-lg font-bold">Website packages start at {startingPrice}.</p>
-          <p class="mt-1.5 font-display text-2xl font-extrabold leading-tight" data-sum-title hidden></p>
-          <p class="mt-1 text-sm text-white/80" data-sum-sub hidden></p>
-          <p class="mt-1.5 text-sm text-white/90" data-sum-adds hidden></p>
+          <p class="text-xs font-bold uppercase tracking-wider text-accent-light" data-full>Your website</p>
+          <p class="mt-1.5 font-display text-lg font-bold" data-full>Website packages start at {startingPrice}.</p>
+          <p class="sum-title mt-1.5 font-display text-2xl font-extrabold leading-tight" data-sum-title hidden></p>
+          <p class="mt-1 text-sm text-white/80" data-sum-sub data-full hidden></p>
+          <p class="mt-1.5 text-sm text-white/90" data-sum-adds data-full hidden></p>
           <p class="mt-1.5 text-[1.0625rem] leading-relaxed text-white/90" data-sum-empty>Pick your business type or a package, then book a free discovery call and we'll talk it through.</p>
         </div>
         <a
           href={bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-xl bg-accent px-7 py-4 font-bold text-dark hover:bg-accent-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          class="sum-cta inline-flex items-center justify-center rounded-xl bg-accent px-7 py-4 font-bold text-dark hover:bg-accent-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Request a Free Discovery Call
         </a>
+        <button type="button" class="sum-close" aria-label="Hide this bar" data-sum-close>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" class="h-4 w-4"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </div>
 
       <p class="mt-2 text-sm leading-relaxed text-warm-700">
@@ -246,6 +250,43 @@ const state = {
     animation: summaryIn 0.45s ease both;
   }
 
+  /* The close button only shows while the bar is stuck to the screen. */
+  .sum-close {
+    display: none;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+  }
+  .sum-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .sum-close:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .summary.is-active .sum-close { display: inline-flex; }
+  .summary.is-active { padding-right: 3.25rem; }
+
+  /*
+    Phones: while stuck, the bar shrinks to one slim row (the pick and the
+    button), so it never covers much of the screen.
+  */
+  @media (max-width: 40rem) {
+    .summary.is-active {
+      flex-wrap: nowrap;
+      gap: 0.75rem;
+      bottom: 0.5rem;
+      padding: 0.75rem 3rem 0.75rem 1rem;
+      border-radius: 1rem;
+    }
+    .summary.is-active [data-full] { display: none; }
+    .summary.is-active .sum-title { margin-top: 0; font-size: 1.0625rem; }
+    .summary.is-active .sum-cta { flex: none; padding: 0.625rem 0.875rem; font-size: 0.875rem; line-height: 1.2; text-align: center; max-width: 9.5rem; }
+    .summary.is-active .sum-close { top: 50%; right: 0.375rem; transform: translateY(-50%); }
+  }
+
   @keyframes summaryIn {
     from { transform: translateY(24px); opacity: 0; }
     to { transform: none; opacity: 1; }
@@ -266,7 +307,8 @@ const state = {
   const root = document.querySelector<HTMLElement>("[data-order]");
   if (root) {
     const data = JSON.parse(root.dataset.state || "{}") as OrderState;
-    const ui = { biz: -1, pkg: -1, adds: new Set<number>() };
+    // `dismissed`: the visitor closed the stuck bar; it stays in its own spot from then on.
+    const ui = { biz: -1, pkg: -1, adds: new Set<number>(), dismissed: false };
 
     const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
     const $$ = <T extends HTMLElement>(sel: string) => Array.from(root.querySelectorAll<T>(sel));
@@ -295,7 +337,7 @@ const state = {
 
       const summary = $("[data-summary]");
       const p = ui.pkg >= 0 ? data.packages[ui.pkg] : null;
-      summary.classList.toggle("is-active", !!p);
+      summary.classList.toggle("is-active", !!p && !ui.dismissed);
       show($("[data-sum-title]"), p ? p.name : "");
       show($("[data-sum-sub]"), p ? "Pay once or monthly. We'll walk you through pricing on a free discovery call." : "");
       const adds = [...ui.adds].sort().map((i) => data.addons[i]);
@@ -304,6 +346,11 @@ const state = {
     }
 
     root.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("[data-sum-close]")) {
+        ui.dismissed = true;
+        render();
+        return;
+      }
       const t = (e.target as HTMLElement).closest<HTMLElement>("[data-biz],[data-choose]");
       if (!t) return;
       if (t.dataset.biz) {
