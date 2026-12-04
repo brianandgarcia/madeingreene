@@ -35,6 +35,7 @@ const collage: {
   hoverSrc?: string;
   href?: string;
   linkLabel?: string;
+  fit?: "cover" | "contain";
 }[] = [
   {
     src: "/echostation-2.jpg",
@@ -53,12 +54,13 @@ const collage: {
     linkLabel: "Read the Echo Station case study",
   },
   {
-    src: "/rebel-fork-tile-2.jpg",
-    alt: "A loaded pizza fresh out of the oven at Rebel Fork Kitchen",
+    src: "/the-funny-farm-full-logo.jpg",
+    alt: "The Funny Farm logo, a Highland cow wearing sunflowers, refreshed by Made in Greene",
     area: "lg:[grid-area:1/74/18/101]", // landscape
     mobile: "none",
-    href: "/work/rebel-fork-kitchen",
-    linkLabel: "Read the Rebel Fork Kitchen case study",
+    fit: "contain", // a logo: show all of it on white rather than cropping
+    href: "/graphic-design",
+    linkLabel: "See our branding and graphic design work",
   },
   {
     src: "/rebel-fork-pizza.jpg",

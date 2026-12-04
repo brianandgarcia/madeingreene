@@ -10,6 +10,8 @@ interface Tile {
   hoverSrc?: string;
   href?: string;
   linkLabel?: string;
+  /** "contain" shows the whole image on white (for logos). Default "cover". */
+  fit?: "cover" | "contain";
 }
 
 interface Props {
@@ -37,7 +39,8 @@ const { tile, index, class: className, mobile = "bottom" } = Astro.props;
       src={tile.src}
       alt={tile.alt}
       class:list={[
-        "absolute inset-0 w-full h-full object-cover",
+        "absolute inset-0 w-full h-full",
+        tile.fit === "contain" ? "object-contain bg-white p-1.5" : "object-cover",
         tile.hoverSrc && "transition-opacity duration-500 ease-out group-hover:opacity-0 group-focus-within:opacity-0",
       ]}
       loading={index < 4 ? "eager" : "lazy"}
