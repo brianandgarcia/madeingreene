@@ -26,13 +26,13 @@ const {
   headerOverlay,
   headerWide,
   ogImage: ogImageProp,
-  ogImageAlt = "Made in Greene — custom websites, integrations and automation.",
+  ogImageAlt = "Made in Greene: web design, development and digital marketing, done right here in Greeneville, beside photos of local client work.",
   ogType = "website",
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://madeingreene.com");
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
-const defaultOg = new URL("/og-image.png", siteUrl).href;
+const defaultOg = new URL("/og-image.jpg", siteUrl).href;
 const ogImage = ogImageProp ? new URL(ogImageProp, siteUrl).href : defaultOg;
 const isDefaultOg = ogImage === defaultOg;
 const pageTitle = `${title} | Made in Greene`;

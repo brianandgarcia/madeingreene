@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // Utility/internal pages kept out of the sitemap and search index.
-const EXCLUDE = ['/estimate/', '/thank-you/', '/quote/', '/vs-godaddy/', '/find-your-fit/', '/og/'];
+const EXCLUDE = ['/estimate/', '/thank-you/', '/quote/', '/vs-godaddy/', '/find-your-fit/'];
 
 // Client proposals live under /proposal/<slug>-<token> and are never indexed.
 const EXCLUDE_PREFIXES = ['/proposal/'];
