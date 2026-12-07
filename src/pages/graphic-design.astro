@@ -1,6 +1,192 @@
 ---
-import ServicePage from "../components/ServicePage.astro";
+/*
+  Graphic Design (/graphic-design).
+  Redesign (Dec 2026), ported from the "Graphic Design: proposed layout" board
+  on the design canvas. The Brand Starter price is hidden (Brian, 2026-12-06).
+  The old page rendered ServicePage with src/data/design.ts.
+*/
+import Layout from "../layouts/Layout.astro";
 import { graphicDesign } from "../data/design";
+const { seo } = graphicDesign;
 ---
 
-<ServicePage content={graphicDesign} />
+<Layout title={seo.title} description={seo.description} headerOverlay="light">
+<div class="cw" style="font-family: 'Figtree', system-ui, sans-serif; color: #3e3a34; background: #f7f6f1; font-size: 1.0625rem; line-height: 1.6">
+<section class="sec" style="padding: 10rem 0 6rem; background: linear-gradient(180deg, #ffffff 0%, #f7f6f1 100%)">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow" style="color: #0c0c0c">Graphic Design</p>
+<h1 class="h1 grad">Logos and branding for Greene County businesses.</h1>
+<p class="lede">A simple, professional brand foundation: your logo, colors and fonts, matched to the way your business actually looks and sounds.</p>
+<div style="margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .75rem">
+<a class="btn btn-dark" href="/contact?interest=brand-starter#contact-form">Ask About Branding <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn btn-line" href="#branding">See What's Included</a>
+</div>
+
+</div>
+<figure style="margin: 0">
+<div class="baf" style="--cut: 50%">
+<img src="/funny-farm-logo-before.jpg" alt="The Funny Farm's old logo: busy leopard print with red lettering">
+<div style="position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut)); background: #fff"><img src="/funny-farm-logo-after.jpg" alt="The Funny Farm's refreshed logo: a clean Highland cow wearing sunflowers"></div>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #174932"></span>
+<span aria-hidden="true" style="position: absolute; top: 50%; left: var(--cut); width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; border-radius: 50%; background: #174932; color: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(12,12,12,.3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
+<span class="tag" style="left: 1rem; background: rgba(12,12,12,.75); color: #fff">Before</span>
+<span class="tag" style="right: 1rem; background: #e6af2e; color: #0c0c0c">After</span>
+<input type="range" min="0" max="100" value="50" data-baf-range aria-label="Drag to compare The Funny Farm logo before and after">
+</div>
+<figcaption style="margin-top: 1rem; font-size: .9375rem; color: #544f47">The Funny Farm logo, refreshed by Made in Greene. Drag to compare.</figcaption>
+</figure>
+</div>
+</section>
+<!-- Project call-outs: each links to its case study -->
+<section style="padding: 3rem 0; background: #f7f6f1">
+<div class="wrap">
+<div class="callouts"><a class="callout" href="/work/echo-station"><img src="/echo-station-mobile.jpg" alt=""><span><strong>Echo Station</strong>Live tap list for all 40 taps</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/rebel-fork-kitchen"><img src="/rebel-fork-kitchen-mobile.jpg" alt=""><span><strong>Rebel Fork Kitchen</strong>Interactive menu, filtered in a tap</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/greeneville-and-co"><img src="/greeneville-and-co-mobile.jpg" alt=""><span><strong>Greeneville &amp; Co.</strong>Live MLS search on their own site</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/the-funny-farm"><img src="/the-funny-farm-tile.jpg" alt=""><span><strong>The Funny Farm</strong>New website and a logo refresh</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/hydra-thrive"><img src="/hydra-thrive-mobile.jpg" alt=""><span><strong>Hydra ThrIVe</strong>A drip finder that picks in two taps</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/hunger-first-greeneville"><img src="/hunger-first-greeneville-mobile.jpg" alt=""><span><strong>Hunger First Greeneville</strong>Built and donated by us</span><i aria-hidden="true">→</i></a></div>
+<p style="margin-top: 1.25rem; text-align: center"><a href="/work" style="font-weight: 700; text-decoration: none">See all our work →</a></p>
+</div>
+</section>
+<!-- The package -->
+<section id="branding" class="sec">
+<div class="wrap split">
+<div style="position: sticky; top: 2rem">
+<p class="eyebrow">Design &amp; Brand</p>
+<h2 class="h2">Start with a brand that fits.</h2>
+<p style="margin-top: 1rem; font-size: 1.125rem">For The Funny Farm in Chuckey, that meant a cleaner logo and a consistent brand look that carries across the website and their marketing.</p>
+</div>
+<article class="card" style="padding: 2.5rem">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap">
+<h3 style="font-size: 1.75rem; font-weight: 700">Brand Starter Package</h3>
+</div>
+<p style="margin-top: .75rem; color: #544f47">New businesses, side businesses, farms, makers and local organizations.</p>
+<ul class="chk" style="margin-top: 1.5rem; padding-top: 1.5rem; box-shadow: inset 0 1px 0 #eee8dd; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem">
+<li>Primary logo design or refinement</li><li>A simple alternate logo or logo variation</li><li>Basic color palette</li><li>Font pairing recommendations</li><li>Brand direction matched to your business style</li><li>Final logo files for web and print</li><li>1 revision round</li>
+</ul>
+<p style="margin-top: 1.5rem; font-size: .875rem; color: #544f47">Full brand systems, multiple logo concepts, advanced illustration, packaging, signage systems and detailed brand guidelines are larger projects.</p>
+<a class="btn btn-dark" href="/contact?interest=brand-starter#contact-form" style="margin-top: 1.75rem">Ask About Branding</a>
+</article>
+</div>
+</section>
+
+<!-- Carried through: website + photo -->
+<section class="sec" style="background: #f2ecdf">
+<div class="wrap">
+<p style="margin: 0 auto; max-width: 40rem; text-align: center; font: 700 2.25rem/1.2 'Fraunces', serif; color: #0c0c0c">A new logo is just the start. We carry it through your website and your social profiles.</p>
+<div style="margin-top: 3.5rem; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch" class="carry">
+<figure style="margin: 0">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><b>funnyfarmtn.com</b></div>
+<img src="/the-funny-farm.jpg" alt="The Funny Farm homepage, carrying the refreshed logo and brand colors" style="width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; display: block"></div>
+<figcaption style="margin-top: .75rem; font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #544f47">The Funny Farm · Website</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column">
+<img src="/the-funny-farm-thumb.jpg" alt="A donkey at The Funny Farm in Chuckey" style="width: 100%; flex: 1; min-height: 16rem; object-fit: cover; border-radius: 1.25rem; display: block">
+<figcaption style="margin-top: .75rem; font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #544f47">The Funny Farm · Chuckey</figcaption>
+</figure>
+</div>
+<p style="margin-top: 2rem; text-align: center"><a href="/work/the-funny-farm" style="font-weight: 700; text-decoration: none">Read the Funny Farm case study →</a></p>
+</div>
+</section>
+<!-- Client reviews -->
+<section class="sec" style="background: radial-gradient(60rem 30rem at 85% 0%, #2c6a2a 0%, rgba(23,73,50,0) 60%), #174932">
+<div class="wrap">
+<p class="eyebrow" style="color: #f0c457">What Clients Say</p>
+<h2 class="h2" style="color: #fff">From Greene County business owners.</h2>
+<div class="revs" style="margin-top: 3rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem"><figure class="card" style="margin: 0; padding: 2.25rem 2.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+<div style="display:flex"><span style="display:inline-grid;place-items:center;height:56px"><img src="/logos/client-ff.png" alt="The Funny Farm" style="height:64px;width:auto;display:block"></span></div>
+<blockquote style="margin: 0; font: 600 1.25rem/1.45 'Fraunces', serif; color: #0c0c0c">“Huge thank you to Made in Greene for the creation and revamp of The Funny Farm's website. He made my life so much easier and the website is fantastic. He is local and not some guy over the phone! He came out multiple times to make sure we were on the same page about our offers. I highly recommend!”</blockquote>
+<figcaption style="margin-top: auto; font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c">Tammy M.</strong>The Funny Farm · Chuckey, TN</figcaption>
+</figure><figure class="card" style="margin: 0; padding: 2.25rem 2.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+<div style="display:flex"><span style="display:inline-grid;place-items:center;height:56px"><img src="/logos/client-rebel.png" alt="Rebel Fork Kitchen" style="height:28px;width:auto;display:block"></span></div>
+<blockquote style="margin: 0; font: 600 1.25rem/1.45 'Fraunces', serif; color: #0c0c0c">“Brian made us at Rebel Fork Kitchen a great website. He was thorough, really captured our vision and was great to work with. We highly recommend.”</blockquote>
+<figcaption style="margin-top: auto; font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c">Rachel Mitchem</strong>Rebel Fork Kitchen · Chuckey, TN</figcaption>
+</figure></div>
+</div>
+</section>
+<section class="sec" style="padding: 6rem 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 3rem">
+<div style="flex: 1 1 18rem"><p class="eyebrow">Questions</p><h2 class="h2" style="font-size: 2.5rem">What people ask before we start.</h2></div>
+<div style="flex: 2 1 34rem; display: flex; flex-direction: column; gap: .75rem"><details class="faq"><summary>Can you work from the logo we already have?<span aria-hidden="true">+</span></summary><p>Yes. The Brand Starter Package covers designing a new primary logo or refining your current one.</p></details><details class="faq"><summary>What files do we get?<span aria-hidden="true">+</span></summary><p>Final logo files for both web and print use.</p></details><details class="faq"><summary>How many revisions are included?<span aria-hidden="true">+</span></summary><p>One revision round. Additional changes are billed hourly.</p></details></div>
+</div>
+</section>
+<section class="sec" style="padding: 6rem 0; background: #0c0c0c; color: #c9c3b8">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-end; justify-content: space-between">
+<div style="max-width: 38rem">
+<h2 style="font-size: 3rem; line-height: 1.05; font-weight: 800; color: #fff">Give your business a look people remember.</h2>
+<p style="margin-top: 1.25rem; font-size: 1.125rem">Tell us about your business and what you have so far. We'll get back to you within one business day.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: .75rem">
+<a class="btn btn-gold" href="/contact?interest=brand-starter#contact-form">Ask About Branding</a>
+<a class="btn btn-ghost" href="/custom-websites">See Custom Websites</a>
+</div>
+</div>
+</section>
+
+<script>
+  // Before/after logo slider: the range input sets --cut on its frame.
+  document.querySelectorAll<HTMLInputElement>("[data-baf-range]").forEach((input) => {
+    const frame = input.parentElement!;
+    input.addEventListener("input", () => frame.style.setProperty("--cut", input.value + "%"));
+  });
+</script>
+</div>
+</Layout>
+
+<script>
+  import "../scripts/tabs";
+</script>
+
+<style is:global>
+.cw a{color:#3d7a1c}.cw a:hover{color:#174932}
+.cw *{box-sizing:border-box}
+.cw h1,.cw h2,.cw h3{font-family:"Fraunces",Georgia,serif;margin:0;color:#0c0c0c}
+.cw p{margin:0}
+.cw .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.cw .grad{background:linear-gradient(100deg,#0f3a26 0%,#174932 35%,#3d7a1c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cw .eyebrow{font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#3d7a1c}
+.cw .h1{margin-top:1.25rem;font-size:3.75rem;line-height:1.03;font-weight:900;letter-spacing:-0.02em;color:#174932}
+.cw .h2{margin-top:.75rem;font-size:3rem;line-height:1.05;font-weight:800}
+.cw .lede{margin-top:1.5rem;font-size:1.25rem;color:#544f47;max-width:34rem}
+.cw .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:0 1.6rem;border-radius:.75rem;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.cw .btn:focus-visible,.cw button:focus-visible,.cw a:focus-visible,.cw summary:focus-visible{outline:3px solid #e6af2e;outline-offset:3px}
+.cw .btn-dark{background:#0c0c0c;color:#fff}.cw .btn-dark:hover{background:#174932;color:#fff}
+.cw .btn-line{background:#fff;color:#0c0c0c;box-shadow:inset 0 0 0 1.5px #d6cfc3}.cw .btn-line:hover{box-shadow:inset 0 0 0 1.5px #0c0c0c;color:#0c0c0c}
+.cw .btn-gold{background:#e6af2e;color:#0c0c0c}.cw .btn-gold:hover{background:#f0c457;color:#0c0c0c}
+.cw .btn-ghost{color:#e4dfd6;box-shadow:inset 0 0 0 1.5px #544f47}.cw .btn-ghost:hover{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.cw .card{background:#fff;border-radius:1.25rem;box-shadow:0 1px 0 rgba(12,12,12,.04),0 18px 40px -24px rgba(12,12,12,.28)}
+.cw .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.cw .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cw .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.cw .sec{padding:7rem 0}
+.cw .chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.cw .chk li{display:flex;gap:.6rem;line-height:1.45}
+.cw .chk li::before{content:"";flex:none;width:1.1rem;height:1.1rem;margin-top:.15rem;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d7a1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.cw .pill{min-height:2.75rem;padding:0 1.15rem;border-radius:999px;border:0;font:600 .9375rem "Figtree",sans-serif;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.cw .price{font:800 2rem/1 "Fraunces",serif;color:#174932;white-space:nowrap}
+.cw .faq{border-radius:1rem;background:#fff;box-shadow:0 10px 24px -20px rgba(12,12,12,.35)}
+.cw .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.25rem 1.5rem;font:700 1.1875rem "Fraunces",serif;color:#0c0c0c;min-height:3.5rem}
+.cw .faq summary::-webkit-details-marker{display:none}
+.cw .faq summary span{flex:none;width:2rem;height:2rem;border-radius:50%;background:#eef5e8;color:#3d7a1c;display:grid;place-items:center;font:600 1.25rem "Figtree";transition:transform .2s}
+.cw .faq[open] summary span{transform:rotate(45deg)}
+.cw .faq p{padding:0 1.5rem 1.4rem;color:#3e3a34}
+.cw .browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(12,12,12,.06),0 30px 60px -30px rgba(23,73,50,.45)}
+.cw .bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;background:#fbfaf7;box-shadow:inset 0 -1px 0 #ece6db}
+.cw .bar i{width:.5rem;height:.5rem;border-radius:50%;background:#e4dfd6;display:block}
+.cw .bar b{margin-left:.6rem;font:500 .72rem "Figtree";color:#544f47;background:#f2ecdf;padding:.15rem .75rem;border-radius:999px}
+.cw .callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.cw .callout{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem .7rem .7rem;background:#fff;border-radius:1rem;text-decoration:none;color:#544f47;font-size:.875rem;line-height:1.35;box-shadow:0 1px 0 rgba(12,12,12,.04),0 12px 26px -20px rgba(12,12,12,.4);transition:transform .2s,box-shadow .2s}.cw .callout:hover{transform:translateY(-2px);color:#544f47;box-shadow:0 1px 0 rgba(12,12,12,.04),0 20px 36px -22px rgba(23,73,50,.5)}.cw .callout img{flex:none;width:3.25rem;height:3.25rem;border-radius:.7rem;object-fit:cover;object-position:50% 0}.cw .callout strong{display:block;color:#0c0c0c;font-size:.9375rem}.cw .callout span{flex:1}.cw .callout i{font-style:normal;color:#3d7a1c;font-weight:700}
+.cw .lgf img{filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}.cw .lgf:hover img{filter:none;opacity:1}
+.cw .baf{position:relative;aspect-ratio:1/1;border-radius:1.5rem;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(23,73,50,.45)}
+.cw .baf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.cw .baf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cw .tag{position:absolute;top:1rem;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px}
+.cw .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;align-items:start}
+@media (max-width:64rem){.cw .carry{grid-template-columns:minmax(0,1fr)!important}.cw .callouts{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .hero-grid{grid-template-columns:minmax(0,1fr)}.cw .g3{grid-template-columns:minmax(0,1fr)}.cw .nav ul{display:none!important}.cw .split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:40rem){.cw .g2,.cw .revs,.cw .callouts{grid-template-columns:minmax(0,1fr)!important}.cw .sec{padding:4.5rem 0}.cw .h1{font-size:2.4rem}.cw .h2{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){.cw *{transition:none!important;animation:none!important}}
+
+.cw .pill,.cw .tab{background:#fff;color:#3e3a34;box-shadow:inset 0 0 0 1.5px #d6cfc3}
+.cw .pill[aria-pressed="true"],.cw .tab[aria-pressed="true"]{background:#0c0c0c;color:#fff;box-shadow:none}
+.cw [data-on="green"] .pill[aria-pressed="true"]{background:#174932}
+.cw .fade{opacity:0;transition:opacity .7s ease,transform 7s ease}
+.cw .fade.is-on{opacity:1;transform:scale(1.06)}
+.cw [hidden]{display:none!important}
+@media (max-width:40rem){.cw section.sec:first-child{padding-top:8rem!important}.cw .quote blockquote{font-size:1.4rem!important}.cw .quote>div:last-child{padding:2rem 1.5rem!important}}
+</style>

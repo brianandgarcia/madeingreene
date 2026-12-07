@@ -1,103 +1,265 @@
 ---
+/*
+  Our Work (/work).
+  Redesign (Dec 2026), ported from the "Our Work: proposed layout" board on the
+  design canvas: filter chips, Echo Station featured, project cards with the
+  client's logo and a phone shot, reviews, free-demo close.
+  Case study pages (/work/[slug]) still read src/data/projects.ts.
+*/
 import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
-import CTA from "../components/CTA.astro";
-import { projects } from "../data/projects";
+
 ---
 
-<Layout
-  title="Our Work — Greene County Websites"
-  description="Recent websites built by Made in Greene for local businesses and organizations in and around Greene County, TN."
->
-  <PageHero
-    eyebrow="Our Work"
-    title="Recent website projects."
-    subtitle="Real websites we've built for local businesses and organizations in and around Greene County. More on the way as new projects launch."
-    image="/rebel-fork-pizza.jpg"
-  />
+<Layout title={"Our Work — Greene County Websites"} description={"Recent websites built by Made in Greene for local businesses and organizations in and around Greene County, TN."} headerOverlay="light">
+<div class="cw" style="font-family: 'Figtree', system-ui, sans-serif; color: #3e3a34; background: #f7f6f1; font-size: 1.0625rem; line-height: 1.6">
+<!-- Hero: title + filter -->
+<div data-tabs>
+<section class="sec" style="padding: 10rem 0 3rem; background: linear-gradient(180deg, #ffffff 0%, #f7f6f1 100%)">
+<div class="wrap">
+<p class="eyebrow" style="color: #0c0c0c">Our Work</p>
+<h1 class="h1 grad" style="max-width: 50rem">Recent website projects.</h1>
+<p class="lede" style="max-width: 42rem">Real websites we've built for local businesses and organizations in and around Greene County. More on the way as new projects launch.</p>
+<div style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .6rem" role="group" aria-label="Filter projects by type">
+<button type="button" class="pill" data-tab="all" aria-pressed="true">All <span style="opacity: .55; margin-left: .25rem">7</span></button><button type="button" class="pill" data-tab="food" aria-pressed="false">Restaurants &amp; taprooms <span style="opacity: .55; margin-left: .25rem">2</span></button><button type="button" class="pill" data-tab="farm" aria-pressed="false">Farms <span style="opacity: .55; margin-left: .25rem">1</span></button><button type="button" class="pill" data-tab="nonprofit" aria-pressed="false">Nonprofits <span style="opacity: .55; margin-left: .25rem">2</span></button><button type="button" class="pill" data-tab="health" aria-pressed="false">Health &amp; wellness <span style="opacity: .55; margin-left: .25rem">1</span></button><button type="button" class="pill" data-tab="realestate" aria-pressed="false">Real estate <span style="opacity: .55; margin-left: .25rem">1</span></button>
+</div>
+</div>
+</section>
 
-  <section class="py-20 md:py-28 bg-cream">
-    <div class="max-w-6xl mx-auto px-6 space-y-20 md:space-y-28">
-      {projects.filter((p) => !p.hidden).map((project, index) => (
-        <article
-          class:list={[
-            "grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center",
-            index % 2 === 1 && "lg:[&>div:first-child]:order-2",
-          ]}
-        >
-          <div>
-            <span class="text-primary font-semibold text-sm uppercase tracking-wider">
-              {project.category}
-            </span>
-            <h2 class="text-2xl md:text-4xl font-bold text-dark mt-3 mb-5">
-              {project.name}
-            </h2>
-            <p class="text-warm-500 leading-relaxed mb-6">
-              {project.description}
-            </p>
-            <ul class="space-y-3">
-              {project.highlights.map((item) => (
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span class="text-sm text-warm-600">{item}</span>
-                </li>
-              ))}
-            </ul>
-            {project.slug && (
-              <a
-                href={`/work/${project.slug}`}
-                class="inline-flex items-center mt-7 px-6 py-3 bg-dark text-white text-sm font-semibold rounded-xl hover:bg-primary transition-colors"
-              >
-                View Case Study
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-            )}
-          </div>
+<!-- Featured project (shown with All) -->
+<section style="padding: 0 0 2rem" data-panel="all">
+<div class="wrap">
+<article class="card feat">
+<div style="position: relative; min-height: 26rem">
+<img src="/echo-station-photo-shoot.jpg" alt="The bar at Echo Station in Greeneville, under its neon Drinks sign" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div class="phone" style="width: 24%; right: 2rem; bottom: 2rem"><img src="/echo-station-mobile.jpg" alt="The Echo Station website on a phone"></div>
+<span style="position: absolute; left: 1.25rem; top: 1.25rem; background: #e6af2e; color: #0c0c0c; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: .35rem .8rem; border-radius: 999px">Featured</span>
+</div>
+<div style="padding: 3rem; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:60px"><img src="/logos/client-echo.png" alt="Echo Station" style="height:30px;width:auto;display:block"></span><p class="eyebrow">Pour-Your-Own Taproom</p></div>
+<h2 style="margin-top: 1rem; font-size: 2.5rem; font-weight: 800">Echo Station</h2>
+<p style="margin-top: 1rem">Greeneville's pour-your-own taproom — 40 taps on the wall, 300 board games on the shelf, and something on most nights. The website keeps its own tap list and event calendar current.</p>
+<div class="stats" style="margin-top: 1.5rem"><div><b>40</b><span>taps, live from Untappd</span></div><div><b>300</b><span>board games on the shelf</span></div><div><b>0</b><span>manual calendar updates: events sync from Google</span></div></div>
+<ul class="chk" style="margin-top: 1.25rem; font-size: .9375rem"><li>Custom on-location photography, not stock</li></ul>
+<div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a class="btn btn-dark" href="/work/echo-station">View Case Study</a>
+<a href="https://echostationtn.com" style="font-weight: 700; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
+</div>
+</section>
 
-          <a
-            href={project.slug ? `/work/${project.slug}` : (project.href ?? project.url ?? "/work")}
-            class:list={[
-              "group grid gap-4",
-              project.images.length > 1 ? "grid-cols-2" : "grid-cols-1",
-            ]}
-          >
-            {project.images.map((image) => (
-              <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-warm-200 border border-warm-200">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                  class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                />
-              </div>
-            ))}
-          </a>
-        </article>
-      ))}
-    </div>
-  </section>
+<!-- Grid -->
+<section style="padding: 2rem 0 6rem">
+<div class="wrap">
+<div class="g2">
 
-  <section class="py-16 bg-warm-100 border-y border-warm-200">
-    <div class="max-w-3xl mx-auto px-6 text-center">
-      <p class="text-warm-500 leading-relaxed">
-        Want to see something specific, or have a project in mind? We're happy to walk you
-        through more examples and talk through what'd work for your business.
-      </p>
-      <a
-        href="/contact"
-        class="inline-flex items-center mt-6 text-primary font-semibold hover:text-primary-dark transition-colors"
-      >
-        Start a Conversation
-        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-        </svg>
-      </a>
-    </div>
-  </section>
+<article class="card proj" data-panel="all realestate">
+<a href="/work/greeneville-and-co" aria-label="View the Greeneville &amp; Co. case study" style="display: block; position: relative; background: #0c0c0c"><img class="shot" src="/greeneville-and-co-desktop.jpg" alt="The Greeneville &amp; Co. website"><span class="phone"><img src="/greeneville-and-co-mobile.jpg" alt=""></span></a>
+<div style="padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; flex: 1">
+<div style="display: flex; align-items: center; gap: .9rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-gco.png" alt="Greeneville &amp; Co. logo" style="height:34px;width:auto;display:block"></span><p class="eyebrow" style="font-size: .75rem">Independent Real Estate Brokerage</p></div>
+<h2 style="margin-top: 1rem; font-size: 1.75rem; font-weight: 700">Greeneville &amp; Co.</h2>
+<p style="margin-top: .75rem; color: #544f47; font-size: 1rem">An independent brokerage on Tusculum Boulevard serving Greene County and the Tri-Cities. The website searches the live MLS natively — every listing, every town guide, on their own domain instead of inside somebody else&#x27;s widget.</p>
+<p style="margin-top: 1rem; display: flex; gap: .55rem; font-size: .9375rem; color: #292524"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .2rem"><path d="M20 6 9 17l-5-5"></path></svg>Live MLS search built into the site, not an IDX iframe</p>
+<div style="margin-top: auto; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a href="/work/greeneville-and-co" style="font-weight: 700; text-decoration: none; color: #0c0c0c">View case study →</a>
+<a href="https://www.greenevilleandco.com" style="font-weight: 600; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
 
-  <CTA />
+<article class="card proj" data-panel="all health">
+<a href="/work/hydra-thrive" aria-label="View the Hydra ThrIVe case study" style="display: block; position: relative; background: #0c0c0c"><img class="shot" src="/hydra-thrive-desktop.jpg" alt="The Hydra ThrIVe website"><span class="phone"><img src="/hydra-thrive-mobile.jpg" alt=""></span></a>
+<div style="padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; flex: 1">
+<div style="display: flex; align-items: center; gap: .9rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-hydra.png" alt="Hydra ThrIVe logo" style="height:37px;width:auto;display:block"></span><p class="eyebrow" style="font-size: .75rem">Mobile IV Hydration &amp; Wellness</p></div>
+<h2 style="margin-top: 1rem; font-size: 1.75rem; font-weight: 700">Hydra ThrIVe</h2>
+<p style="margin-top: .75rem; color: #544f47; font-size: 1rem">A nurse-owned mobile IV service in Greeneville that comes to your home, office, gym — or the drag strip. The website helps people pick the right drip, book it, and find the team trackside.</p>
+<p style="margin-top: 1rem; display: flex; gap: .55rem; font-size: .9375rem; color: #292524"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .2rem"><path d="M20 6 9 17l-5-5"></path></svg>A “choose your path” drip finder that recommends a drip in two taps</p>
+<div style="margin-top: auto; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a href="/work/hydra-thrive" style="font-weight: 700; text-decoration: none; color: #0c0c0c">View case study →</a>
+<a href="https://hydrathrivetn.com" style="font-weight: 600; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
+
+<article class="card proj" data-panel="food" hidden>
+<a href="/work/echo-station" aria-label="View the Echo Station case study" style="display: block; position: relative; background: #0c0c0c"><img class="shot" src="/echo-station-desktop.jpg" alt="The Echo Station website"><span class="phone"><img src="/echo-station-mobile.jpg" alt=""></span></a>
+<div style="padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; flex: 1">
+<div style="display: flex; align-items: center; gap: .9rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-echo.png" alt="Echo Station logo" style="height:28px;width:auto;display:block"></span><p class="eyebrow" style="font-size: .75rem">Pour-Your-Own Taproom</p></div>
+<h2 style="margin-top: 1rem; font-size: 1.75rem; font-weight: 700">Echo Station</h2>
+<p style="margin-top: .75rem; color: #544f47; font-size: 1rem">Greeneville&#x27;s pour-your-own taproom — 40 taps on the wall, 300 board games on the shelf, and something on most nights. The website keeps its own tap list and event calendar current.</p>
+<p style="margin-top: 1rem; display: flex; gap: .55rem; font-size: .9375rem; color: #292524"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .2rem"><path d="M20 6 9 17l-5-5"></path></svg>Live tap list for all 40 taps, pulled straight from Untappd</p>
+<div style="margin-top: auto; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a href="/work/echo-station" style="font-weight: 700; text-decoration: none; color: #0c0c0c">View case study →</a>
+<a href="https://echostationtn.com" style="font-weight: 600; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
+
+<article class="card proj" data-panel="all food">
+<a href="/work/rebel-fork-kitchen" aria-label="View the Rebel Fork Kitchen case study" style="display: block; position: relative; background: #0c0c0c"><img class="shot" src="/rebel-fork-kitchen-desktop.jpg" alt="The Rebel Fork Kitchen website"><span class="phone"><img src="/rebel-fork-kitchen-mobile.jpg" alt=""></span></a>
+<div style="padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; flex: 1">
+<div style="display: flex; align-items: center; gap: .9rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-rebel.png" alt="Rebel Fork Kitchen logo" style="height:27px;width:auto;display:block"></span><p class="eyebrow" style="font-size: .75rem">Family Restaurant &amp; Pizzeria</p></div>
+<h2 style="margin-top: 1rem; font-size: 1.75rem; font-weight: 700">Rebel Fork Kitchen</h2>
+<p style="margin-top: .75rem; color: #544f47; font-size: 1rem">A family-owned kitchen in Chuckey serving hand-tossed pizza, smash burgers, wings and Southern plates. The website carries their story, puts the whole menu behind a filter, and gives people three ways to order.</p>
+<p style="margin-top: 1rem; display: flex; gap: .55rem; font-size: .9375rem; color: #292524"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .2rem"><path d="M20 6 9 17l-5-5"></path></svg>Interactive menu — thirteen categories, filtered in a tap</p>
+<div style="margin-top: auto; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a href="/work/rebel-fork-kitchen" style="font-weight: 700; text-decoration: none; color: #0c0c0c">View case study →</a>
+<a href="https://rebelforkkitchen.com" style="font-weight: 600; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
+
+<article class="card proj" data-panel="all nonprofit">
+<a href="/work/hunger-first-greeneville" aria-label="View the Hunger First Greeneville case study" style="display: block; position: relative; background: #0c0c0c"><img class="shot" src="/hunger-first-greeneville-desktop.jpg" alt="The Hunger First Greeneville website"><span class="phone"><img src="/hunger-first-greeneville-mobile.jpg" alt=""></span></a>
+<div style="padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; flex: 1">
+<div style="display: flex; align-items: center; gap: .9rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-hunger.png" alt="Hunger First Greeneville logo" style="height:35px;width:auto;display:block"></span><p class="eyebrow" style="font-size: .75rem">Nonprofit Food Pantry</p></div>
+<h2 style="margin-top: 1rem; font-size: 1.75rem; font-weight: 700">Hunger First Greeneville</h2>
+<p style="margin-top: .75rem; color: #544f47; font-size: 1rem">A Greene County pantry serving the low-income, no-income, and homeless — groceries, clothing, hygiene and household supplies, no paperwork and no questions. We built their website and donated it.</p>
+<p style="margin-top: 1rem; display: flex; gap: .55rem; font-size: .9375rem; color: #292524"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .2rem"><path d="M20 6 9 17l-5-5"></path></svg>Two front doors: one for people who need help, one for people who want to give</p>
+<div style="margin-top: auto; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a href="/work/hunger-first-greeneville" style="font-weight: 700; text-decoration: none; color: #0c0c0c">View case study →</a>
+<a href="https://hungerfirstgv.org" style="font-weight: 600; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
+
+<article class="card proj" data-panel="all farm">
+<a href="/work/the-funny-farm" aria-label="View the The Funny Farm case study" style="display: block; position: relative; background: #0c0c0c"><img class="shot" src="/the-funny-farm.jpg" alt="The Funny Farm website"></a>
+<div style="padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; flex: 1">
+<div style="display: flex; align-items: center; gap: .9rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-ff.png" alt="The Funny Farm logo" style="height:61px;width:auto;display:block"></span><p class="eyebrow" style="font-size: .75rem">Local Agritourism Farm</p></div>
+<h2 style="margin-top: 1rem; font-size: 1.75rem; font-weight: 700">The Funny Farm</h2>
+<p style="margin-top: .75rem; color: #544f47; font-size: 1rem">An agritourism destination in Chuckey, TN that offers experiences like feeding calves, riding a miniature pony and horse, petting donkeys, playing with goats &amp; chickens, and seeing Scottish Highland cows. Field trips &amp; parties too!</p>
+<p style="margin-top: 1rem; display: flex; gap: .55rem; font-size: .9375rem; color: #292524"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .2rem"><path d="M20 6 9 17l-5-5"></path></svg>Hours, location, and directions front and center</p>
+<div style="margin-top: auto; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a href="/work/the-funny-farm" style="font-weight: 700; text-decoration: none; color: #0c0c0c">View case study →</a>
+<a href="https://funnyfarmtn.com" style="font-weight: 600; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
+
+<article class="card proj" data-panel="all nonprofit">
+<a href="/work/freedomfortate" aria-label="View the FreedomForTate.org case study" style="display: block; position: relative; background: #0c0c0c"><img class="shot" src="/freedom-for-tate.jpg" alt="The FreedomForTate.org website"></a>
+<div style="padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; flex: 1">
+<div style="display: flex; align-items: center; gap: .9rem; flex-wrap: wrap"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-tate.png" alt="FreedomForTate.org logo" style="height:22px;width:auto;display:block"></span><p class="eyebrow" style="font-size: .75rem">Non-profit &amp; Advocacy</p></div>
+<h2 style="margin-top: 1rem; font-size: 1.75rem; font-weight: 700">FreedomForTate.org</h2>
+<p style="margin-top: .75rem; color: #544f47; font-size: 1rem">A donation-friendly advocacy site built to raise awareness and support for a local cause, with clear calls to action and a simple path to get involved.</p>
+<p style="margin-top: 1rem; display: flex; gap: .55rem; font-size: .9375rem; color: #292524"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .2rem"><path d="M20 6 9 17l-5-5"></path></svg>Donation and contact forms front and center</p>
+<div style="margin-top: auto; padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center">
+<a href="/work/freedomfortate" style="font-weight: 700; text-decoration: none; color: #0c0c0c">View case study →</a>
+<a href="https://freedomfortate.org" style="font-weight: 600; text-decoration: none">Visit the site ↗</a>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+</div>
+
+<!-- Client reviews -->
+<section class="sec" style="background: radial-gradient(60rem 30rem at 85% 0%, #2c6a2a 0%, rgba(23,73,50,0) 60%), #174932">
+<div class="wrap">
+<p class="eyebrow" style="color: #f0c457">What Clients Say</p>
+<h2 class="h2" style="color: #fff">From Greene County business owners.</h2>
+<div class="revs" style="margin-top: 3rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem"><figure class="card" style="margin: 0; padding: 2.25rem 2.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+<div style="display:flex"><span style="display:inline-grid;place-items:center;height:56px"><img src="/logos/client-ff.png" alt="The Funny Farm" style="height:64px;width:auto;display:block"></span></div>
+<blockquote style="margin: 0; font: 600 1.25rem/1.45 'Fraunces', serif; color: #0c0c0c">“Huge thank you to Made in Greene for the creation and revamp of The Funny Farm's website. He made my life so much easier and the website is fantastic. He is local and not some guy over the phone! He came out multiple times to make sure we were on the same page about our offers. I highly recommend!”</blockquote>
+<figcaption style="margin-top: auto; font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c">Tammy M.</strong>The Funny Farm · Chuckey, TN</figcaption>
+</figure><figure class="card" style="margin: 0; padding: 2.25rem 2.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+<div style="display:flex"><span style="display:inline-grid;place-items:center;height:56px"><img src="/logos/client-rebel.png" alt="Rebel Fork Kitchen" style="height:28px;width:auto;display:block"></span></div>
+<blockquote style="margin: 0; font: 600 1.25rem/1.45 'Fraunces', serif; color: #0c0c0c">“Brian made us at Rebel Fork Kitchen a great website. He was thorough, really captured our vision and was great to work with. We highly recommend.”</blockquote>
+<figcaption style="margin-top: auto; font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c">Rachel Mitchem</strong>Rebel Fork Kitchen · Chuckey, TN</figcaption>
+</figure></div>
+</div>
+</section>
+
+<section style="padding: 4.5rem 0; background: #f2ecdf; text-align: center">
+<div class="wrap" style="max-width: 44rem">
+<p style="font-size: 1.125rem">Want to see something specific, or have a project in mind? We're happy to walk you through more examples and talk through what'd work for your business.</p>
+<a href="/contact" style="display: inline-block; margin-top: 1.25rem; font-weight: 700; text-decoration: none">Start a Conversation →</a>
+</div>
+</section>
+<section class="sec" style="padding: 6rem 0; background: #0c0c0c; color: #c9c3b8">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-end; justify-content: space-between">
+<div style="max-width: 38rem">
+<h2 style="font-size: 3rem; line-height: 1.05; font-weight: 800; color: #fff">See your new website before you pay a dime.</h2>
+<p style="margin-top: 1.25rem; font-size: 1.125rem">Tell us about your business and we build a demo of your new homepage. You see it before you pay anything, and there's no obligation.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: .75rem">
+<a class="btn btn-gold" href="/free-demo">Get a Free Homepage Demo</a>
+<a class="btn btn-ghost" href="/contact">Start a Conversation</a>
+</div>
+</div>
+</section>
+</div>
 </Layout>
+
+<script>
+  import "../scripts/tabs";
+</script>
+
+<style is:global>
+.cw a{color:#3d7a1c}.cw a:hover{color:#174932}
+.cw *{box-sizing:border-box}
+.cw h1,.cw h2,.cw h3{font-family:"Fraunces",Georgia,serif;margin:0;color:#0c0c0c}
+.cw p{margin:0}
+.cw .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.cw .grad{background:linear-gradient(100deg,#0f3a26 0%,#174932 35%,#3d7a1c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cw .eyebrow{font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#3d7a1c}
+.cw .h1{margin-top:1.25rem;font-size:3.75rem;line-height:1.03;font-weight:900;letter-spacing:-0.02em;color:#174932}
+.cw .h2{margin-top:.75rem;font-size:3rem;line-height:1.05;font-weight:800}
+.cw .lede{margin-top:1.5rem;font-size:1.25rem;color:#544f47;max-width:34rem}
+.cw .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:0 1.6rem;border-radius:.75rem;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.cw .btn:focus-visible,.cw button:focus-visible,.cw a:focus-visible,.cw summary:focus-visible{outline:3px solid #e6af2e;outline-offset:3px}
+.cw .btn-dark{background:#0c0c0c;color:#fff}.cw .btn-dark:hover{background:#174932;color:#fff}
+.cw .btn-line{background:#fff;color:#0c0c0c;box-shadow:inset 0 0 0 1.5px #d6cfc3}.cw .btn-line:hover{box-shadow:inset 0 0 0 1.5px #0c0c0c;color:#0c0c0c}
+.cw .btn-gold{background:#e6af2e;color:#0c0c0c}.cw .btn-gold:hover{background:#f0c457;color:#0c0c0c}
+.cw .btn-ghost{color:#e4dfd6;box-shadow:inset 0 0 0 1.5px #544f47}.cw .btn-ghost:hover{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.cw .card{background:#fff;border-radius:1.25rem;box-shadow:0 1px 0 rgba(12,12,12,.04),0 18px 40px -24px rgba(12,12,12,.28)}
+.cw .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.cw .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cw .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.cw .sec{padding:7rem 0}
+.cw .chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.cw .chk li{display:flex;gap:.6rem;line-height:1.45}
+.cw .chk li::before{content:"";flex:none;width:1.1rem;height:1.1rem;margin-top:.15rem;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d7a1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.cw .pill{min-height:2.75rem;padding:0 1.15rem;border-radius:999px;border:0;font:600 .9375rem "Figtree",sans-serif;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.cw .price{font:800 2rem/1 "Fraunces",serif;color:#174932;white-space:nowrap}
+.cw .faq{border-radius:1rem;background:#fff;box-shadow:0 10px 24px -20px rgba(12,12,12,.35)}
+.cw .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.25rem 1.5rem;font:700 1.1875rem "Fraunces",serif;color:#0c0c0c;min-height:3.5rem}
+.cw .faq summary::-webkit-details-marker{display:none}
+.cw .faq summary span{flex:none;width:2rem;height:2rem;border-radius:50%;background:#eef5e8;color:#3d7a1c;display:grid;place-items:center;font:600 1.25rem "Figtree";transition:transform .2s}
+.cw .faq[open] summary span{transform:rotate(45deg)}
+.cw .faq p{padding:0 1.5rem 1.4rem;color:#3e3a34}
+.cw .browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(12,12,12,.06),0 30px 60px -30px rgba(23,73,50,.45)}
+.cw .bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;background:#fbfaf7;box-shadow:inset 0 -1px 0 #ece6db}
+.cw .bar i{width:.5rem;height:.5rem;border-radius:50%;background:#e4dfd6;display:block}
+.cw .bar b{margin-left:.6rem;font:500 .72rem "Figtree";color:#544f47;background:#f2ecdf;padding:.15rem .75rem;border-radius:999px}
+.cw .callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.cw .callout{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem .7rem .7rem;background:#fff;border-radius:1rem;text-decoration:none;color:#544f47;font-size:.875rem;line-height:1.35;box-shadow:0 1px 0 rgba(12,12,12,.04),0 12px 26px -20px rgba(12,12,12,.4);transition:transform .2s,box-shadow .2s}.cw .callout:hover{transform:translateY(-2px);color:#544f47;box-shadow:0 1px 0 rgba(12,12,12,.04),0 20px 36px -22px rgba(23,73,50,.5)}.cw .callout img{flex:none;width:3.25rem;height:3.25rem;border-radius:.7rem;object-fit:cover;object-position:50% 0}.cw .callout strong{display:block;color:#0c0c0c;font-size:.9375rem}.cw .callout span{flex:1}.cw .callout i{font-style:normal;color:#3d7a1c;font-weight:700}
+.cw .lgf img{filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}.cw .lgf:hover img{filter:none;opacity:1}
+.cw .proj{display:flex;flex-direction:column;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.cw .proj:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(12,12,12,.04),0 30px 60px -28px rgba(23,73,50,.45)}
+.cw .shot{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;display:block;transition:object-position 6s ease}
+.cw .proj:hover .shot{object-position:50% 100%}
+.cw .feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;overflow:hidden}
+.cw .quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cw .phone{position:absolute;right:1.25rem;bottom:1.25rem;width:21%;aspect-ratio:9/19;border-radius:1.1rem;overflow:hidden;background:#0c0c0c;box-shadow:0 0 0 4px #0c0c0c,0 24px 40px -14px rgba(12,12,12,.6);transition:transform .3s}
+.cw .phone img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.cw .proj:hover .phone{transform:translateY(-6px) rotate(-2deg)}
+.cw .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.cw .stats div{background:#f7f6f1;border-radius:.9rem;padding:.9rem 1rem}
+.cw .stats b{display:block;font:800 1.6rem/1 'Fraunces',serif;color:#174932}
+.cw .stats span{font-size:.8125rem;color:#544f47;line-height:1.3;display:block;margin-top:.3rem}
+@media (max-width:64rem){.cw .callouts{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .hero-grid{grid-template-columns:minmax(0,1fr)}.cw .g3{grid-template-columns:minmax(0,1fr)}.cw .nav ul{display:none!important}.cw .feat,.cw .quotes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:40rem){.cw .g2,.cw .revs,.cw .callouts{grid-template-columns:minmax(0,1fr)!important}.cw .sec{padding:4.5rem 0}.cw .h1{font-size:2.4rem}.cw .h2{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){.cw *{transition:none!important;animation:none!important}}
+
+.cw .pill,.cw .tab{background:#fff;color:#3e3a34;box-shadow:inset 0 0 0 1.5px #d6cfc3}
+.cw .pill[aria-pressed="true"],.cw .tab[aria-pressed="true"]{background:#0c0c0c;color:#fff;box-shadow:none}
+.cw [data-on="green"] .pill[aria-pressed="true"]{background:#174932}
+.cw .fade{opacity:0;transition:opacity .7s ease,transform 7s ease}
+.cw .fade.is-on{opacity:1;transform:scale(1.06)}
+.cw [hidden]{display:none!important}
+@media (max-width:40rem){.cw section.sec:first-child{padding-top:8rem!important}.cw .quote blockquote{font-size:1.4rem!important}.cw .quote>div:last-child{padding:2rem 1.5rem!important}}
+</style>

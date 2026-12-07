@@ -1,9 +1,313 @@
 ---
-import ServicePage from "../components/ServicePage.astro";
+/*
+  Digital Marketing (/digital-marketing).
+  Redesign (Dec 2026), ported from the "Digital Marketing: proposed layout"
+  board on the design canvas. Prices are hidden for now (Brian, 2026-12-06).
+  The old page rendered ServicePage with src/data/marketing.ts.
+*/
+import Layout from "../layouts/Layout.astro";
 import CountyLeadsMap from "../components/art/CountyLeadsMap.astro";
 import { digitalMarketing } from "../data/marketing";
+const { seo } = digitalMarketing;
 ---
 
-<ServicePage content={digitalMarketing}>
-  <CountyLeadsMap slot="hero-art" class="max-w-[24rem] sm:max-w-[30rem] lg:max-w-none mx-auto" />
-</ServicePage>
+<Layout title={seo.title} description={seo.description} headerOverlay="light">
+<div class="cw" style="font-family: 'Figtree', system-ui, sans-serif; color: #3e3a34; background: #f7f6f1; font-size: 1.0625rem; line-height: 1.6">
+<section class="sec" style="padding: 10rem 0 6rem; background: linear-gradient(180deg, #ffffff 0%, #f7f6f1 100%)">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow" style="color: #0c0c0c">Digital Marketing</p>
+<h1 class="h1 grad">Get more leads in Greeneville with local SEO and digital marketing.</h1>
+<p class="lede">Local-first marketing for Greene County businesses: a stronger Google Business Profile, the right keywords, targeted Google Ads, and the accounts and tools set up properly.</p>
+<div style="margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .75rem">
+<a class="btn btn-dark" href="/contact?interest=local-seo#contact-form">Ask About Marketing <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn btn-line" href="#google-seo">See the Services</a>
+</div>
+
+</div>
+<figure style="margin: 0; display: flex; justify-content: center"><CountyLeadsMap class="max-w-[24rem] sm:max-w-[30rem] lg:max-w-none mx-auto" /></figure>
+</div>
+</section>
+<!-- Project call-outs: each links to its case study -->
+<section style="padding: 3rem 0; background: #f7f6f1">
+<div class="wrap">
+<div class="callouts"><a class="callout" href="/work/echo-station"><img src="/echo-station-mobile.jpg" alt=""><span><strong>Echo Station</strong>Live tap list for all 40 taps</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/rebel-fork-kitchen"><img src="/rebel-fork-kitchen-mobile.jpg" alt=""><span><strong>Rebel Fork Kitchen</strong>Interactive menu, filtered in a tap</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/greeneville-and-co"><img src="/greeneville-and-co-mobile.jpg" alt=""><span><strong>Greeneville &amp; Co.</strong>Live MLS search on their own site</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/the-funny-farm"><img src="/the-funny-farm-tile.jpg" alt=""><span><strong>The Funny Farm</strong>New website and a logo refresh</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/hydra-thrive"><img src="/hydra-thrive-mobile.jpg" alt=""><span><strong>Hydra ThrIVe</strong>A drip finder that picks in two taps</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/hunger-first-greeneville"><img src="/hunger-first-greeneville-mobile.jpg" alt=""><span><strong>Hunger First Greeneville</strong>Built and donated by us</span><i aria-hidden="true">→</i></a></div>
+<p style="margin-top: 1.25rem; text-align: center"><a href="/work" style="font-weight: 700; text-decoration: none">See all our work →</a></p>
+</div>
+</section>
+<!-- Google SEO & Ads: 6 services grouped by goal, two at a time -->
+<section id="google-seo" class="sec">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: flex-end">
+<div style="max-width: 40rem">
+<p class="eyebrow">Google SEO &amp; Advertising</p>
+<h2 class="h2">Show up when people search nearby.</h2>
+<p style="margin-top: 1rem; font-size: 1.125rem">A stronger Google Business Profile, the right keywords, a website built to rank, and targeted local Google Ads to bring in customers while your rankings grow.</p>
+</div>
+</div>
+<div data-tabs data-on="green">
+<div style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem">
+<span style="font-weight: 700; color: #0c0c0c; margin-right: .25rem">What do you need most?</span>
+<button type="button" class="pill" data-tab="listing" aria-pressed="true">Fix my Google listing</button><button type="button" class="pill" data-tab="seo" aria-pressed="false">Climb local search</button><button type="button" class="pill" data-tab="ads" aria-pressed="false">Get calls now</button>
+</div>
+<div class="g2" style="margin-top: 1.75rem" data-panel="listing">
+
+<article class="card svc">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem">
+<div><p class="eyebrow" style="color: #544f47; font-size: .75rem">One-time</p><h3 style="margin-top: .35rem; font-size: 1.5rem; font-weight: 700">Google Business Profile Audit</h3></div>
+
+</div>
+<p style="margin-top: 1rem; color: #544f47">Businesses that already have a profile and want to know what is holding it back in local search.</p>
+<ul class="chk" style="margin-top: 1.25rem; padding-top: 1.25rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li>Full review of your profile info, categories, services, hours and photos</li><li>Reviews and ratings check, with response recommendations</li><li>Comparison against top local competitors in your area</li><li>Prioritized list of fixes to improve your local Google ranking</li>
+</ul>
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .875rem; color: #544f47">Included with Starter, Business and Growth website packages.</p>
+<a href="/contact?interest=gbp-audit#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+
+<article class="card svc">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem">
+<div><p class="eyebrow" style="color: #544f47; font-size: .75rem">One-time</p><h3 style="margin-top: .35rem; font-size: 1.5rem; font-weight: 700">Google Business Profile Optimization</h3></div>
+
+</div>
+<p style="margin-top: 1rem; color: #544f47">Businesses with a Google profile that isn&#x27;t working as hard as it could.</p>
+
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .875rem; color: #544f47">No profile yet? We can set it up and optimize it together.</p>
+<a href="/contact?interest=gbp-optimization#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+
+</div>
+<div class="g2" style="margin-top: 1.75rem" data-panel="seo" hidden>
+
+<article class="card svc">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem">
+<div><p class="eyebrow" style="color: #544f47; font-size: .75rem">One-time</p><h3 style="margin-top: .35rem; font-size: 1.5rem; font-weight: 700">Local SEO Audit &amp; Strategy</h3></div>
+
+</div>
+<p style="margin-top: 1rem; color: #544f47">Businesses that want the whole picture of where they stand in local search, and a plan for the months ahead.</p>
+<ul class="chk" style="margin-top: 1.25rem; padding-top: 1.25rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li>A local visibility score, with six areas graded</li><li>Every finding, explained in plain English</li><li>How you stack up against the businesses in your map results</li><li>A phased action plan: what to do first, second and third</li>
+</ul>
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .875rem; color: #544f47">Want a quick look first? Our free local search audit covers your score and top three fixes.</p>
+<a href="/contact?interest=seo-audit#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+
+<article class="card svc">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem">
+<div><p class="eyebrow" style="color: #544f47; font-size: .75rem">Monthly</p><h3 style="margin-top: .35rem; font-size: 1.5rem; font-weight: 700">Local SEO Plan</h3></div>
+
+</div>
+<p style="margin-top: 1rem; color: #544f47">Businesses that want to steadily climb local search results and track their progress.</p>
+<ul class="chk" style="margin-top: 1.25rem; padding-top: 1.25rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li>Organic keyword research for your services and service area</li><li>On-page website optimization: page titles, headings, content and meta descriptions</li><li>Google Business Profile management and optimization</li><li>Local directory, competitor and keyword ranking monitoring</li><li>Review strategy and recommendations</li><li>Monthly reporting on keyword rankings and website traffic</li>
+</ul>
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .875rem; color: #544f47">Organic SEO builds over time. New pages and major development are quoted separately.</p>
+<a href="/contact?interest=local-seo#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+
+</div>
+<div class="g2" style="margin-top: 1.75rem" data-panel="ads" hidden>
+
+<article class="card svc">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem">
+<div><p class="eyebrow" style="color: #544f47; font-size: .75rem">Monthly</p><h3 style="margin-top: .35rem; font-size: 1.5rem; font-weight: 700">Google Ads Management</h3></div>
+
+</div>
+<p style="margin-top: 1rem; color: #544f47">Businesses that want calls and leads from Google now, with campaigns run and reported on for them.</p>
+<ul class="chk" style="margin-top: 1.25rem; padding-top: 1.25rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li>Google Search Ads and Local Services Ads management, where eligible</li><li>Keyword and competitor research, campaign setup, ad copy and budget recommendations</li><li>Conversion tracking, ongoing optimization and monthly lead reporting</li>
+</ul>
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .875rem; color: #544f47">Ad spend is paid directly to Google. New landing pages are quoted separately.</p>
+<a href="/contact?interest=google-ads#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+
+<article class="card svc">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem">
+<div><p class="eyebrow" style="color: #544f47; font-size: .75rem">Monthly</p><h3 style="margin-top: .35rem; font-size: 1.5rem; font-weight: 700">Local Growth Plan</h3></div>
+
+</div>
+<p style="margin-top: 1rem; color: #544f47">Businesses that want local SEO and Google Ads working together under one plan.</p>
+<ul class="chk" style="margin-top: 1.25rem; padding-top: 1.25rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li>The Local SEO Plan and Google Ads Management together</li><li>One coordinated strategy across search and ads</li><li>Optimization of your existing landing pages</li><li>Lead quality analysis</li><li>A monthly consultation and combined reporting</li>
+</ul>
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .875rem; color: #544f47">Ad spend is separate. We recommend starting with 90 days. Results are not guaranteed.</p>
+<a href="/contact?interest=local-growth#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- Real photos -->
+<section style="padding: 0 0 1rem">
+<div class="wrap">
+<div class="photo2">
+<figure><img src="/echo-station-photo-shoot.jpg" alt="The bar at Echo Station in Greeneville, under its neon Drinks sign"><figcaption>Echo Station · Greeneville</figcaption></figure>
+<figure><img src="/the-funny-farm-tile.jpg" alt="A Scottish Highland calf at The Funny Farm in Chuckey"><figcaption>The Funny Farm · Chuckey</figcaption></figure>
+</div>
+<p style="margin: 2.5rem auto 0; max-width: 38rem; text-align: center; font: 600 1.5rem/1.4 'Fraunces', serif; color: #0c0c0c">Real photos of your business make your Google profile and social posts stand out. We shoot them ourselves.</p>
+</div>
+</section>
+
+<!-- Basics -->
+<section id="visibility" class="sec">
+<div class="wrap">
+<p class="eyebrow">Marketing &amp; Visibility</p>
+<h2 class="h2">Get the basics set up right.</h2>
+<p style="margin-top: 1rem; font-size: 1.125rem; max-width: 40rem">Customers check your Google listing, your Facebook page and your website before they call. We make sure all three are set up and say the same thing.</p>
+<div class="g3" style="margin-top: 3rem">
+<article class="card svc">
+<h3 style="margin-top: 0; font-size: 1.3rem; font-weight: 700">Digital Presence Setup</h3>
+<p style="margin-top: .6rem; color: #544f47">New businesses that need the basic online accounts and tools set up correctly.</p>
+<ul class="chk" style="margin-top: 1.25rem; font-size: .9375rem"><li>Google Business Profile setup, including Google Reviews</li><li>Domain setup guidance</li><li>Business email setup guidance</li><li>Basic account setup support</li></ul>
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .8125rem; color: #544f47">Domain fees, email subscriptions and third-party platform costs are not included.</p>
+<a href="/contact?interest=digital-presence#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+<article class="card svc">
+<h3 style="margin-top: 0; font-size: 1.3rem; font-weight: 700">Social Media Starter Kit</h3>
+<p style="margin-top: .6rem; color: #544f47">Businesses that need a simple, branded foundation for social media.</p>
+<ul class="chk" style="margin-top: 1.25rem; font-size: .9375rem"><li>Profile setup or cleanup recommendations</li><li>Profile image and cover image design</li><li>Short business bio and about copy</li><li>A suggested first post</li><li>Basic content direction</li><li>Link and QR code guidance</li></ul>
+<p style="margin-top: auto; padding-top: 1.25rem; font-size: .8125rem; color: #544f47">Ongoing posting, engagement, photography and paid ads are not included.</p>
+<a href="/contact?interest=social-starter#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+<article class="card svc">
+<h3 style="margin-top: 0; font-size: 1.3rem; font-weight: 700">Email / SMS Capture Setup</h3>
+<p style="margin-top: .6rem; color: #544f47">Businesses that want a way to collect email addresses and phone numbers from interested customers.</p>
+
+<div style="margin-top: auto"></div>
+<a href="/contact?interest=email-sms#contact-form" style="margin-top: 1rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Website + marketing plans: a 3-step ladder on the dark green band. Prices hidden for now (Brian, 2026-12-06) -->
+<section id="website-marketing" class="sec" style="background: radial-gradient(60rem 30rem at 85% 0%, #2c6a2a 0%, rgba(23,73,50,0) 60%), #174932; color: rgba(255,255,255,.82)">
+<div class="wrap">
+<div style="max-width: 42rem">
+<p class="eyebrow" style="color: #f0c457">Website + Marketing Plans</p>
+<h2 class="h2" style="color: #fff">Your website and marketing on one monthly plan.</h2>
+<p style="margin-top: 1.25rem; font-size: 1.125rem">A 24-month monthly website plan paired with the marketing that fits. Ad spend is separate. Marketing follows its own agreement, and the website payments run for the full 24 months.</p>
+</div>
+<div class="plan-ladder" style="margin-top: 3.5rem; color: #3e3a34">
+<article class="card" style="padding: 2rem 2rem 2rem; display: flex; flex-direction: column">
+<span style="display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #eef5e8; color: #174932; font: 700 1rem 'Fraunces', serif">1</span>
+<h3 style="margin-top: 1rem; font-size: 1.5rem; font-weight: 700">Get Established</h3>
+<p style="margin-top: 1rem; color: #544f47">A Starter Website on a monthly plan, with website management.</p>
+<a href="/contact?interest=website-marketing#contact-form" style="margin-top: 1.25rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+<article class="card" style="padding: 3rem 2rem 2rem; display: flex; flex-direction: column">
+<span style="display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #eef5e8; color: #174932; font: 700 1rem 'Fraunces', serif">2</span>
+<h3 style="margin-top: 1rem; font-size: 1.5rem; font-weight: 700">Get Discovered</h3>
+<p style="margin-top: 1rem; color: #544f47">A Business Website on a monthly plan, plus the Local SEO Plan.</p>
+<a href="/contact?interest=website-marketing#contact-form" style="margin-top: 1.25rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+<article class="card" style="padding: 4rem 2rem 2rem; display: flex; flex-direction: column">
+<span style="display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #e6af2e; color: #0c0c0c; font: 700 1rem 'Fraunces', serif">3</span>
+<h3 style="margin-top: 1rem; font-size: 1.5rem; font-weight: 700">Get More Customers</h3>
+<p style="margin-top: 1rem; color: #544f47">A Growth Website on a monthly plan, plus the Local Growth Plan.</p>
+<a href="/contact?interest=website-marketing#contact-form" style="margin-top: 1.25rem; font-weight: 700; text-decoration: none">Ask about this →</a>
+</article>
+</div>
+</div>
+</section>
+<!-- Client reviews -->
+<section class="sec" style="background: #f2ecdf">
+<div class="wrap">
+<p class="eyebrow" style="color: #3d7a1c">What Clients Say</p>
+<h2 class="h2" style="color: #0c0c0c">From Greene County business owners.</h2>
+<div class="revs" style="margin-top: 3rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem"><figure class="card" style="margin: 0; padding: 2.25rem 2.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+<div style="display:flex"><span style="display:inline-grid;place-items:center;height:56px"><img src="/logos/client-ff.png" alt="The Funny Farm" style="height:64px;width:auto;display:block"></span></div>
+<blockquote style="margin: 0; font: 600 1.25rem/1.45 'Fraunces', serif; color: #0c0c0c">“Huge thank you to Made in Greene for the creation and revamp of The Funny Farm's website. He made my life so much easier and the website is fantastic. He is local and not some guy over the phone! He came out multiple times to make sure we were on the same page about our offers. I highly recommend!”</blockquote>
+<figcaption style="margin-top: auto; font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c">Tammy M.</strong>The Funny Farm · Chuckey, TN</figcaption>
+</figure><figure class="card" style="margin: 0; padding: 2.25rem 2.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+<div style="display:flex"><span style="display:inline-grid;place-items:center;height:56px"><img src="/logos/client-rebel.png" alt="Rebel Fork Kitchen" style="height:28px;width:auto;display:block"></span></div>
+<blockquote style="margin: 0; font: 600 1.25rem/1.45 'Fraunces', serif; color: #0c0c0c">“Brian made us at Rebel Fork Kitchen a great website. He was thorough, really captured our vision and was great to work with. We highly recommend.”</blockquote>
+<figcaption style="margin-top: auto; font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c">Rachel Mitchem</strong>Rebel Fork Kitchen · Chuckey, TN</figcaption>
+</figure></div>
+</div>
+</section>
+<section class="sec" style="padding: 6rem 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 3rem">
+<div style="flex: 1 1 18rem"><p class="eyebrow">Questions</p><h2 class="h2" style="font-size: 2.5rem">What people ask before we start.</h2></div>
+<div style="flex: 2 1 34rem; display: flex; flex-direction: column; gap: .75rem"><details class="faq"><summary>How long does local SEO take?<span aria-hidden="true">+</span></summary><p>Organic SEO builds over time, and rankings typically improve gradually over several months. Google Ads help bring in local traffic in the meantime. For the Local Growth Plan we recommend starting with 90 days.</p></details><details class="faq"><summary>Is the ad budget included?<span aria-hidden="true">+</span></summary><p>No. Ad spend is paid directly to Google, separate from the Google Ads Management or Local Growth Plan fee.</p></details><details class="faq"><summary>Does the Social Media Starter Kit include posting for us?<span aria-hidden="true">+</span></summary><p>No. It sets up the foundation. Ongoing posting, engagement, photography and paid ads are not included.</p></details></div>
+</div>
+</section>
+<section class="sec" style="padding: 6rem 0; background: #0c0c0c; color: #c9c3b8">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-end; justify-content: space-between">
+<div style="max-width: 38rem">
+<h2 style="font-size: 3rem; line-height: 1.05; font-weight: 800; color: #fff">Let's help more neighbors find you.</h2>
+<p style="margin-top: 1.25rem; font-size: 1.125rem">Tell us about your business and where you'd like to be found. We'll get back to you within one business day.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: .75rem">
+<a class="btn btn-gold" href="/contact?interest=local-seo#contact-form">Ask About Marketing</a>
+<a class="btn btn-ghost" href="/custom-websites">See Custom Websites</a>
+</div>
+</div>
+</section>
+</div>
+</Layout>
+
+<script>
+  import "../scripts/tabs";
+</script>
+
+<style is:global>
+.cw a{color:#3d7a1c}.cw a:hover{color:#174932}
+.cw *{box-sizing:border-box}
+.cw h1,.cw h2,.cw h3{font-family:"Fraunces",Georgia,serif;margin:0;color:#0c0c0c}
+.cw p{margin:0}
+.cw .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.cw .grad{background:linear-gradient(100deg,#0f3a26 0%,#174932 35%,#3d7a1c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cw .eyebrow{font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#3d7a1c}
+.cw .h1{margin-top:1.25rem;font-size:3.75rem;line-height:1.03;font-weight:900;letter-spacing:-0.02em;color:#174932}
+.cw .h2{margin-top:.75rem;font-size:3rem;line-height:1.05;font-weight:800}
+.cw .lede{margin-top:1.5rem;font-size:1.25rem;color:#544f47;max-width:34rem}
+.cw .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:0 1.6rem;border-radius:.75rem;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.cw .btn:focus-visible,.cw button:focus-visible,.cw a:focus-visible,.cw summary:focus-visible{outline:3px solid #e6af2e;outline-offset:3px}
+.cw .btn-dark{background:#0c0c0c;color:#fff}.cw .btn-dark:hover{background:#174932;color:#fff}
+.cw .btn-line{background:#fff;color:#0c0c0c;box-shadow:inset 0 0 0 1.5px #d6cfc3}.cw .btn-line:hover{box-shadow:inset 0 0 0 1.5px #0c0c0c;color:#0c0c0c}
+.cw .btn-gold{background:#e6af2e;color:#0c0c0c}.cw .btn-gold:hover{background:#f0c457;color:#0c0c0c}
+.cw .btn-ghost{color:#e4dfd6;box-shadow:inset 0 0 0 1.5px #544f47}.cw .btn-ghost:hover{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.cw .card{background:#fff;border-radius:1.25rem;box-shadow:0 1px 0 rgba(12,12,12,.04),0 18px 40px -24px rgba(12,12,12,.28)}
+.cw .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.cw .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cw .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.cw .sec{padding:7rem 0}
+.cw .chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.cw .chk li{display:flex;gap:.6rem;line-height:1.45}
+.cw .chk li::before{content:"";flex:none;width:1.1rem;height:1.1rem;margin-top:.15rem;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d7a1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.cw .pill{min-height:2.75rem;padding:0 1.15rem;border-radius:999px;border:0;font:600 .9375rem "Figtree",sans-serif;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.cw .price{font:800 2rem/1 "Fraunces",serif;color:#174932;white-space:nowrap}
+.cw .faq{border-radius:1rem;background:#fff;box-shadow:0 10px 24px -20px rgba(12,12,12,.35)}
+.cw .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.25rem 1.5rem;font:700 1.1875rem "Fraunces",serif;color:#0c0c0c;min-height:3.5rem}
+.cw .faq summary::-webkit-details-marker{display:none}
+.cw .faq summary span{flex:none;width:2rem;height:2rem;border-radius:50%;background:#eef5e8;color:#3d7a1c;display:grid;place-items:center;font:600 1.25rem "Figtree";transition:transform .2s}
+.cw .faq[open] summary span{transform:rotate(45deg)}
+.cw .faq p{padding:0 1.5rem 1.4rem;color:#3e3a34}
+.cw .browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(12,12,12,.06),0 30px 60px -30px rgba(23,73,50,.45)}
+.cw .bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;background:#fbfaf7;box-shadow:inset 0 -1px 0 #ece6db}
+.cw .bar i{width:.5rem;height:.5rem;border-radius:50%;background:#e4dfd6;display:block}
+.cw .bar b{margin-left:.6rem;font:500 .72rem "Figtree";color:#544f47;background:#f2ecdf;padding:.15rem .75rem;border-radius:999px}
+.cw .callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.cw .callout{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem .7rem .7rem;background:#fff;border-radius:1rem;text-decoration:none;color:#544f47;font-size:.875rem;line-height:1.35;box-shadow:0 1px 0 rgba(12,12,12,.04),0 12px 26px -20px rgba(12,12,12,.4);transition:transform .2s,box-shadow .2s}.cw .callout:hover{transform:translateY(-2px);color:#544f47;box-shadow:0 1px 0 rgba(12,12,12,.04),0 20px 36px -22px rgba(23,73,50,.5)}.cw .callout img{flex:none;width:3.25rem;height:3.25rem;border-radius:.7rem;object-fit:cover;object-position:50% 0}.cw .callout strong{display:block;color:#0c0c0c;font-size:.9375rem}.cw .callout span{flex:1}.cw .callout i{font-style:normal;color:#3d7a1c;font-weight:700}
+.cw .lgf img{filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}.cw .lgf:hover img{filter:none;opacity:1}
+.cw .svc{display:flex;flex-direction:column;padding:2rem}
+.cw .plan-ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;align-items:end}
+.cw .photo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.cw .photo2 figure{margin:0;position:relative;height:24rem;border-radius:1.25rem;overflow:hidden}
+.cw .photo2 img{width:100%;height:100%;object-fit:cover;display:block}
+.cw .photo2 figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(12,12,12,.72);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px}
+@media (max-width:64rem){.cw .callouts{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .hero-grid{grid-template-columns:minmax(0,1fr)}.cw .g3{grid-template-columns:minmax(0,1fr)}.cw .nav ul{display:none!important}.cw .plan-ladder{grid-template-columns:minmax(0,1fr)}.cw .plan-ladder>*{margin-top:0!important}.cw .photo2 figure{height:14rem}}
+@media (max-width:40rem){.cw .g2,.cw .revs,.cw .callouts{grid-template-columns:minmax(0,1fr)!important}.cw .sec{padding:4.5rem 0}.cw .h1{font-size:2.4rem}.cw .h2{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){.cw *{transition:none!important;animation:none!important}}
+
+.cw .pill,.cw .tab{background:#fff;color:#3e3a34;box-shadow:inset 0 0 0 1.5px #d6cfc3}
+.cw .pill[aria-pressed="true"],.cw .tab[aria-pressed="true"]{background:#0c0c0c;color:#fff;box-shadow:none}
+.cw [data-on="green"] .pill[aria-pressed="true"]{background:#174932}
+.cw .fade{opacity:0;transition:opacity .7s ease,transform 7s ease}
+.cw .fade.is-on{opacity:1;transform:scale(1.06)}
+.cw [hidden]{display:none!important}
+@media (max-width:40rem){.cw section.sec:first-child{padding-top:8rem!important}.cw .quote blockquote{font-size:1.4rem!important}.cw .quote>div:last-child{padding:2rem 1.5rem!important}}
+</style>
