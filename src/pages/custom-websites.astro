@@ -1,203 +1,315 @@
 ---
 /*
-  Custom Websites (/custom-websites), under Services in the nav. The main
-  service page: what's included, care plans, how it works and add-ons.
-  Package cards live on the homepage. Package and add-on prices are not shown
-  on the site (Brian, 2026-12-03); care plans still show theirs.
-  Copy is in src/data/websites.ts.
+  Custom Websites (/custom-websites), under Services in the nav.
+  Redesign (Dec 2026), ported from the "Custom Websites: proposed layout" board
+  on the Made in Greene design canvas. Package and add-on prices stay off this
+  page (Brian, 2026-12-03); care plans show theirs. The old layout is in git
+  history. Hero photos cross-fade every 6s (src/scripts/tabs.ts).
 */
 import Layout from "../layouts/Layout.astro";
-import { seo, header, included, care, terms, addons, faqs, closing } from "../data/websites";
-
-// The Questions section is hidden for now. Set to true to bring it back.
-const showFaqs = false;
+import { seo } from "../data/websites";
 ---
 
 <Layout title={seo.title} description={seo.description} headerOverlay="light">
-  <!-- Hero -->
-  <section class="relative bg-white overflow-hidden">
-    <div class="max-w-6xl mx-auto px-6 pt-36 md:pt-44 pb-16 md:pb-24 grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:items-center">
-      <div>
-      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-primary">{header.eyebrow}</p>
-      <h1 class="mt-5 font-black leading-[1.02] tracking-tight text-balance text-[clamp(2.4rem,4.4vw,4rem)] text-dark max-w-4xl">{header.title}</h1>
-      <p class="mt-6 text-lg md:text-xl text-warm-600 leading-relaxed max-w-2xl">{header.subtitle}</p>
-      <div class="mt-9 flex flex-col sm:flex-row gap-3">
-        <a href={header.primary.href} class="inline-flex items-center justify-center px-7 py-4 bg-dark text-white font-semibold rounded-xl hover:bg-primary-dark transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          {header.primary.label}
-        </a>
-        <a href={header.secondary.href} class="inline-flex items-center justify-center px-7 py-4 border border-warm-300 text-dark font-semibold rounded-xl hover:border-dark transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          {header.secondary.label}
-        </a>
-      </div>
-      </div>
+<div class="cw" style="font-family: 'Figtree', system-ui, sans-serif; color: #3e3a34; background: #f7f6f1; font-size: 1.0625rem; line-height: 1.6">
+<!-- 1. Hero: promise + live client work you can flip through -->
+<section id="top" class="sec" style="padding: 10rem 0 6rem; background: linear-gradient(180deg, #ffffff 0%, #f7f6f1 100%)">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow" style="color: #0c0c0c">Custom Websites</p>
+<h1 class="h1 grad" style="margin-top: 1.25rem; font-size: 4rem; line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; color: #174932">Custom website design for Greene County businesses.</h1>
+<p style="margin-top: 1.5rem; font-size: 1.25rem; color: #544f47; max-width: 34rem">Our websites are custom coded to be responsive, accessible and to perform well. We don't use DIY platforms or WordPress; we use modern tools.</p>
+<div style="margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .75rem">
+<a class="btn btn-dark" href="/free-demo">Get a Free Homepage Demo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn btn-line" href="/#packages">See Website Packages</a>
+</div>
+<p style="margin-top: 1.5rem; font-size: .9375rem; color: #544f47; display: flex; align-items: center; gap: .5rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>See your demo before you pay anything. No obligation.</p>
+</div>
 
-      <!-- Real client screenshots: desktop in a browser frame, phone overlapping it -->
-      <figure class="relative pb-10 pr-6 sm:pr-14">
-        <div class="rounded-xl overflow-hidden bg-white ring-1 ring-warm-200 shadow-[0_24px_50px_-20px_rgba(12,12,12,0.35)]">
-          <div class="flex items-center gap-1.5 px-3 py-2.5 bg-warm-100 border-b border-warm-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-warm-300"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-warm-300"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-warm-300"></span>
-            <span class="ml-3 text-[11px] text-warm-600 truncate">{header.showcase.domain}</span>
-          </div>
-          <div class="aspect-[16/11] overflow-hidden bg-dark">
-            <img src={header.showcase.desktop.src} alt={header.showcase.desktop.alt} class="w-full h-full object-cover object-top" loading="eager" decoding="async" />
-          </div>
-        </div>
-        <div class="absolute right-0 bottom-0 w-[30%] max-w-[10.5rem] rounded-[1.4rem] bg-dark p-1.5 shadow-[0_24px_40px_-14px_rgba(12,12,12,0.5)]">
-          <div class="aspect-[9/17] overflow-hidden rounded-[1.05rem] bg-dark">
-            <img src={header.showcase.mobile.src} alt={header.showcase.mobile.alt} class="w-full h-full object-cover object-top" loading="eager" decoding="async" />
-          </div>
-        </div>
-        <figcaption class="mt-4 text-sm text-warm-600">{header.showcase.caption}</figcaption>
-      </figure>
-    </div>
-  </section>
+<figure style="margin: 0" data-tabs data-auto="6000">
+<div style="position: relative; aspect-ratio: 5 / 6; border-radius: 1.75rem; overflow: hidden; background: #0c0c0c; box-shadow: 0 40px 80px -36px rgba(23,73,50,.55)">
+<img class="fade is-on" data-panel="0" src="/echo-station-photo-shoot.jpg" alt="The bar at Echo Station in Greeneville, under its neon Drinks sign" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="fade" data-panel="1" src="/rebel-fork-pizza.jpg" alt="A fresh pizza at Rebel Fork, a Greene County restaurant" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" loading="lazy"><img class="fade" data-panel="2" src="/the-funny-farm-tile.jpg" alt="A Scottish Highland calf at The Funny Farm in Chuckey" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" loading="lazy">
+<div style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, rgba(12,12,12,0) 0%, rgba(12,12,12,.7) 100%)"></div>
+<span style="position: absolute; left: 1.25rem; top: 1.25rem; display: inline-flex; align-items: center; gap: .45rem; background: rgba(255,255,255,.92); color: #174932; font-size: .8125rem; font-weight: 700; padding: .4rem .8rem; border-radius: 999px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>Shot on location by Made in Greene</span>
+<div style="position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; color: #fff">
+<div data-panel="0" style="display: contents"><div><p style="font: 700 1.5rem/1.2 'Fraunces', serif">Echo Station</p><p style="margin-top: .2rem; font-size: .9375rem; opacity: .85">Pour-your-own taproom · Greeneville</p></div>
+<a href="/work/echo-station" style="flex: none; color: #fff; font-weight: 700; text-decoration: none; font-size: .9375rem; background: rgba(255,255,255,.16); padding: .55rem .95rem; border-radius: 999px; min-height: 2.75rem; display: inline-flex; align-items: center">See their website →</a>
+</div><div data-panel="1" style="display: contents" hidden><div><p style="font: 700 1.5rem/1.2 'Fraunces', serif">Rebel Fork Kitchen</p><p style="margin-top: .2rem; font-size: .9375rem; opacity: .85">Family restaurant · Chuckey</p></div>
+<a href="/work/rebel-fork-kitchen" style="flex: none; color: #fff; font-weight: 700; text-decoration: none; font-size: .9375rem; background: rgba(255,255,255,.16); padding: .55rem .95rem; border-radius: 999px; min-height: 2.75rem; display: inline-flex; align-items: center">See their website →</a>
+</div><div data-panel="2" style="display: contents" hidden><div><p style="font: 700 1.5rem/1.2 'Fraunces', serif">The Funny Farm</p><p style="margin-top: .2rem; font-size: .9375rem; opacity: .85">Agritourism farm · Chuckey</p></div>
+<a href="/work/the-funny-farm" style="flex: none; color: #fff; font-weight: 700; text-decoration: none; font-size: .9375rem; background: rgba(255,255,255,.16); padding: .55rem .95rem; border-radius: 999px; min-height: 2.75rem; display: inline-flex; align-items: center">See their website →</a>
+</div></div>
+</div>
+<div style="margin-top: 1rem; display: flex; gap: .5rem; justify-content: center" role="group" aria-label="Choose a client">
+<button type="button" class="tab" data-tab="0" aria-pressed="true">Echo Station</button><button type="button" class="tab" data-tab="1" aria-pressed="false">Rebel Fork</button><button type="button" class="tab" data-tab="2" aria-pressed="false">The Funny Farm</button>
+</div>
+</figure>
+</div>
+</section>
 
-  <!-- Included in every website -->
-  <section id="included" class="py-24 md:py-36 bg-cream scroll-mt-24">
-    <div class="max-w-6xl mx-auto px-6">
-      <span class="text-primary font-semibold text-sm uppercase tracking-wider">{included.eyebrow}</span>
-      <h2 class="mt-3 text-3xl md:text-5xl font-bold text-dark leading-[1.05] max-w-2xl">{included.title}</h2>
-      <dl class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {included.items.map((item) => (
-          <div class="p-6 rounded-2xl bg-white border border-warm-200">
-            <dt class="font-display text-lg font-bold text-dark">{item.name}</dt>
-            <dd class="mt-2 text-warm-700 leading-relaxed">{item.text}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
+<!-- Project call-outs: each links to its case study -->
+<section style="padding: 0 0 3.5rem; background: #f7f6f1">
+<div class="wrap">
+<div class="callouts"><a class="callout" href="/work/echo-station"><img src="/echo-station-mobile.jpg" alt=""><span><strong>Echo Station</strong>Live tap list for all 40 taps</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/rebel-fork-kitchen"><img src="/rebel-fork-kitchen-mobile.jpg" alt=""><span><strong>Rebel Fork Kitchen</strong>Interactive menu, filtered in a tap</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/greeneville-and-co"><img src="/greeneville-and-co-mobile.jpg" alt=""><span><strong>Greeneville &amp; Co.</strong>Live MLS search on their own site</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/the-funny-farm"><img src="/the-funny-farm-tile.jpg" alt=""><span><strong>The Funny Farm</strong>New website and a logo refresh</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/hydra-thrive"><img src="/hydra-thrive-mobile.jpg" alt=""><span><strong>Hydra ThrIVe</strong>A drip finder that picks in two taps</span><i aria-hidden="true">→</i></a><a class="callout" href="/work/hunger-first-greeneville"><img src="/hunger-first-greeneville-mobile.jpg" alt=""><span><strong>Hunger First Greeneville</strong>Built and donated by us</span><i aria-hidden="true">→</i></a></div>
+<p style="margin-top: 1.25rem; text-align: center"><a href="/work" style="font-weight: 700; text-decoration: none">See all our work →</a></p>
+</div>
+</section>
 
-  <!-- Care plans -->
-  <section id="care-plans" class="py-24 md:py-36 bg-white scroll-mt-24">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="max-w-2xl">
-        <span class="text-primary font-semibold text-sm uppercase tracking-wider">{care.eyebrow}</span>
-        <h2 class="mt-3 text-3xl md:text-5xl font-bold text-dark leading-[1.05]">{care.title}</h2>
-        <p class="mt-5 text-lg text-warm-700 leading-relaxed">{care.body}</p>
-      </div>
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
-        {care.plans.map((plan) => (
-          <article class="flex flex-col rounded-2xl bg-cream border border-warm-200 p-7">
-            <div class="flex items-baseline justify-between gap-4">
-              <h3 class="text-xl font-bold text-dark">{plan.name}</h3>
-              <span class="font-display text-xl font-bold text-primary-dark whitespace-nowrap">{plan.price}</span>
-            </div>
-            {plan.sub && <p class="mt-1 text-sm font-semibold text-primary text-right">{plan.sub}</p>}
-            <ul class="mt-5 space-y-2 text-warm-800">
-              {plan.items.map((item) => (
-                <li class="flex gap-2.5 leading-snug"><span class="text-primary" aria-hidden="true">✓</span>{item}</li>
-              ))}
-            </ul>
-            {plan.note && <p class="mt-auto pt-5 text-sm text-warm-600">{plan.note}</p>}
-          </article>
-        ))}
-      </div>
-      <p class="mt-8 max-w-3xl text-sm text-warm-600 leading-relaxed">{care.note}</p>
-      <a href="/contact?interest=hosting#contact-form" class="mt-6 inline-block font-semibold text-primary hover:text-primary-dark underline underline-offset-4">
-        Ask about a care plan <span aria-hidden="true">→</span>
-      </a>
-    </div>
-  </section>
+<!-- 2. One client voice, right under the work: real Rebel Fork photo + quote -->
+<section style="padding: 0 0 1rem">
+<div class="wrap">
+<figure class="card quote" style="margin: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); align-items: stretch">
+<div style="position: relative; min-height: 20rem">
+<img src="/rebel-fork-tile-2.jpg" alt="Two kids at a table sharing a fresh pizza at Rebel Fork Kitchen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: absolute; left: 1rem; bottom: 1rem; background: rgba(12,12,12,.72); color: #fff; font-size: .8125rem; font-weight: 600; padding: .35rem .75rem; border-radius: 999px">Photographed on location by Made in Greene</span>
+</div>
+<div style="padding: 3rem 3.25rem; display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; background: linear-gradient(135deg, #ffffff 55%, #eef5e8 100%)">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="#3d7a1c" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path></svg>
+<blockquote style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 1.875rem; line-height: 1.3; font-weight: 600; color: #0c0c0c; letter-spacing: -0.01em">Brian made us at Rebel Fork Kitchen a great website. He was thorough, <span style="color: #3d7a1c">really captured our vision</span> and was great to work with. We highly recommend.</blockquote>
+<figcaption style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; box-shadow: inset 0 1px 0 #eee8dd">
+<span style="display: flex; align-items: center; gap: 1rem"><span style="display:inline-grid;place-items:center;height:48px"><img src="/logos/client-rebel.png" alt="Rebel Fork Kitchen" style="height:27px;width:auto;display:block"></span><span style="font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c; font-size: 1.0625rem">Rachel Mitchem</strong>Rebel Fork Kitchen, Chuckey TN</span></span>
+<a href="/work/rebel-fork-kitchen" style="font-weight: 700; text-decoration: none">Read the Rebel Fork case study →</a>
+</figcaption>
+</div>
+</figure>
+</div>
+</section>
 
-  <!-- How it works + add-ons -->
-  <section id="how-it-works" class="py-24 md:py-36 bg-cream scroll-mt-24">
-    <div class="max-w-6xl mx-auto px-6 grid gap-14 lg:grid-cols-2 lg:gap-20">
-      <div>
-        <span class="text-primary font-semibold text-sm uppercase tracking-wider">{terms.eyebrow}</span>
-        <h2 class="mt-3 text-2xl md:text-4xl font-bold text-dark leading-[1.1]">{terms.title}</h2>
-        <dl class="mt-6 border-t border-warm-300">
-          {terms.rows.map((r) => (
-            <div class="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-6 py-4 border-b border-warm-200">
-              <dt class="font-semibold text-dark">{r.label}</dt>
-              <dd class="text-warm-700 leading-relaxed">{r.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div>
-        <span class="text-primary font-semibold text-sm uppercase tracking-wider">{addons.eyebrow}</span>
-        <h2 class="mt-3 text-2xl md:text-4xl font-bold text-dark leading-[1.1]">{addons.title}</h2>
-        <p class="mt-4 text-warm-700 leading-relaxed">{addons.body}</p>
-        <ul class="mt-6 border-t border-warm-300">
-          {addons.list.map((a) => (
-            <li class="flex gap-3 py-3 border-b border-warm-200 text-warm-800">
-              <span class="text-primary" aria-hidden="true">✓</span><span class="flex-1">{a.href
-                ? <a href={a.href} class="underline underline-offset-4 decoration-warm-300 hover:text-primary hover:decoration-primary">{a.label}</a>
-                : a.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
+<!-- 3. Included: 8 items regrouped into 3 ideas -->
+<section id="included" class="sec" style="padding: 7rem 0">
+<div class="wrap">
+<p class="eyebrow">Included in Every Website</p>
+<h2 class="h2" style="margin-top: .75rem; font-size: 3rem; line-height: 1.05; font-weight: 800; max-width: 40rem">What every website includes.</h2>
 
+<div class="made-grid" style="margin-top: 3.5rem">
+<div>
+<h3 style="font-size: 1.75rem; font-weight: 700">Made for your business</h3>
+<dl style="margin: 1.5rem 0 0; display: flex; flex-direction: column; gap: 1.25rem">
+<div style="display: flex; gap: 1rem"><span style="flex: none; width: 2.75rem; height: 2.75rem; border-radius: .8rem; background: #e7efe0; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.6 7.6"></path><circle cx="11" cy="11" r="2"></circle></svg></span><div><dt style="font-weight: 700; color: #0c0c0c">Custom design</dt><dd style="margin: .2rem 0 0">Designed for your business from a blank page. No templates.</dd></div></div>
+<div style="display: flex; gap: 1rem"><span style="flex: none; width: 2.75rem; height: 2.75rem; border-radius: .8rem; background: #e7efe0; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></span><div><dt style="font-weight: 700; color: #0c0c0c">Copy written for you</dt><dd style="margin: .2rem 0 0">We interview you and write the words. You review and approve.</dd></div></div>
+<div style="display: flex; gap: 1rem"><span style="flex: none; width: 2.75rem; height: 2.75rem; border-radius: .8rem; background: #e7efe0; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span><div><dt style="font-weight: 700; color: #0c0c0c">Real local photos</dt><dd style="margin: .2rem 0 0">Photos of your people, place and work, shot on location by us. Starter sites use your photos, or add a session.</dd></div></div>
+</dl>
+</div>
+<div class="mocks" aria-label="Websites we designed and built">
+<div class="mock" style=""><div class="mbar"><i></i><i></i><i></i><b>hungerfirstgv.org</b></div><img src="/hunger-first-greeneville-desktop.jpg" alt="The Hunger First Greeneville website"></div>
+<div class="mock" style="margin-top: 2.5rem"><div class="mbar"><i></i><i></i><i></i><b>funnyfarmtn.com</b></div><img src="/the-funny-farm.jpg" alt="The Funny Farm website"></div>
+<div class="mock" style=""><div class="mbar"><i></i><i></i><i></i><b>greenevilleandco.com</b></div><img src="/greeneville-and-co-desktop.jpg" alt="The Greeneville &amp; Co. website"></div>
+<div class="mock" style="margin-top: 2.5rem"><div class="mbar"><i></i><i></i><i></i><b>hydrathrivetn.com</b></div><img src="/hydra-thrive-desktop.jpg" alt="The Hydra ThrIVe website"></div>
+</div>
+</div>
 
-  <!-- FAQ (hidden for now, see showFaqs) -->
-  {showFaqs && (
-  <section id="faq" class="py-24 md:py-36 bg-cream scroll-mt-24">
-    <div class="max-w-4xl mx-auto px-6">
-      <span class="text-primary font-semibold text-sm uppercase tracking-wider">Questions</span>
-      <h2 class="mt-3 text-3xl md:text-5xl font-bold text-dark leading-[1.05]">What people ask before we start.</h2>
-      <div class="mt-10 border-t border-warm-300">
-        {faqs.map((faq) => (
-          <details class="faq group border-b border-warm-300">
-            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none font-display text-lg md:text-xl font-bold text-dark hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-              {faq.question}
-              <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-warm-300 grid place-items-center text-primary" aria-hidden="true">+</span>
-            </summary>
-            <p class="pb-6 pr-12 text-warm-700 leading-relaxed">{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-  )}
+<div class="two" style="margin-top: 4rem">
+<div class="card" style="padding: 2.25rem">
+<h3 style="font-size: 1.5rem; font-weight: 700">Built to perform</h3>
+<dl style="margin: 1.25rem 0 0; display: flex; flex-direction: column; gap: 1.1rem">
+<div style="display: flex; gap: 1rem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .15rem"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg><div><dt style="font-weight: 700; color: #0c0c0c">Built for phones</dt><dd style="margin: .2rem 0 0">Most of your visitors are on a phone, so that's where we design first.</dd></div></div>
+<div style="display: flex; gap: 1rem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .15rem"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg><div><dt style="font-weight: 700; color: #0c0c0c">Search foundations</dt><dd style="margin: .2rem 0 0">Page titles and descriptions, clean headings, structured data, a sitemap and Search Console.</dd></div></div>
+<div style="display: flex; gap: 1rem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .15rem"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg><div><dt style="font-weight: 700; color: #0c0c0c">Fast and accessible</dt><dd style="margin: .2rem 0 0">Lightweight builds that load fast and work with a keyboard and screen reader.</dd></div></div>
+</dl>
+</div>
+<div class="card" style="padding: 2.25rem; background: #174932">
+<h3 style="font-size: 1.5rem; font-weight: 700; color: #fff">Yours to keep</h3>
+<dl style="margin: 1.25rem 0 0; display: flex; flex-direction: column; gap: 1.1rem; color: rgba(255,255,255,.82)">
+<div style="display: flex; gap: 1rem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0c457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .15rem"><path d="M2 21a8 8 0 0 1 13.3-6"></path><circle cx="10" cy="8" r="5"></circle><path d="m16 19 2 2 4-4"></path></svg><div><dt style="font-weight: 700; color: #fff">Training</dt><dd style="margin: .2rem 0 0">A handoff call or in-person training, depending on your package.</dd></div></div>
+<div style="display: flex; gap: 1rem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0c457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .15rem"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg><div><dt style="font-weight: 700; color: #fff">You own it</dt><dd style="margin: .2rem 0 0">Your domain and content stay in your name. Pay once and the site is yours at launch; on a monthly plan, once the payments are done.</dd></div></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
 
-  <!-- Close -->
-  <section class="py-20 md:py-24 bg-dark text-white border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row lg:items-end gap-8 lg:gap-16">
-      <div class="max-w-2xl">
-        <h2 class="text-3xl md:text-5xl font-bold leading-[1.05]">{closing.title}</h2>
-        <p class="mt-5 text-lg text-warm-300 leading-relaxed">{closing.body}</p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3 lg:ml-auto shrink-0">
-        <a
-          href={closing.primary.href}
-          class="inline-flex items-center justify-center px-7 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary-light hover:text-dark transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          {closing.primary.label}
-        </a>
-        <a
-          href={closing.secondary.href}
-          class="inline-flex items-center justify-center px-7 py-4 border border-warm-600 text-warm-200 font-semibold rounded-xl hover:border-white hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          {closing.secondary.label}
-        </a>
-      </div>
-    </div>
-  </section>
+<!-- 4. How it works: 4 steps + pay once or monthly -->
+<section id="how-it-works" class="sec" style="padding: 7rem 0; background: #f2ecdf">
+<div class="wrap">
+<p class="eyebrow">How It Works</p>
+<h2 class="h2" style="margin-top: .75rem; font-size: 3rem; line-height: 1.05; font-weight: 800">From free demo to launch.</h2>
 
+<ol class="steps" style="list-style: none; margin: 3.5rem 0 0; padding: 0">
+<li><span style="display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #174932; color: #fff; font: 700 1.125rem 'Fraunces', serif">1</span><h3 style="margin-top: 1.25rem; font-size: 1.375rem; font-weight: 700">Free demo</h3><p style="margin-top: .5rem">Tell us about your business and we build a demo of your new homepage. You see it before you pay anything, and there's no obligation.</p></li>
+<li><span style="display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #174932; color: #fff; font: 700 1.125rem 'Fraunces', serif">2</span><h3 style="margin-top: 1.25rem; font-size: 1.375rem; font-weight: 700">We build it</h3><p style="margin-top: .5rem">Most Business Websites launch in about six weeks and a Starter Website in about four. Growth, Ecommerce and add-ons may take longer.</p></li>
+<li><span style="display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #174932; color: #fff; font: 700 1.125rem 'Fraunces', serif">3</span><h3 style="margin-top: 1.25rem; font-size: 1.375rem; font-weight: 700">Launch</h3><p style="margin-top: .5rem">30 days of support. Then run it yourself or pick one of the care plans below.</p></li>
+<li><span style="display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #e6af2e; color: #0c0c0c; font: 700 1.125rem 'Fraunces', serif">4</span><h3 style="margin-top: 1.25rem; font-size: 1.375rem; font-weight: 700">Keep it current</h3><p style="margin-top: .5rem">Monthly plans already include website management. Pay-once sites can add a care plan any time.</p></li>
+</ol>
+
+<div class="two" style="margin-top: 4rem">
+<div class="card" style="padding: 2rem 2.25rem">
+<p class="eyebrow" style="color: #544f47">Option 1</p>
+<h3 style="margin-top: .5rem; font-size: 1.5rem; font-weight: 700">Pay once</h3>
+<p style="margin-top: .6rem">Pay once and own it. The site is yours at launch, and a care plan is optional.</p>
+</div>
+<div class="card" style="padding: 2rem 2.25rem">
+<p class="eyebrow" style="color: #544f47">Option 2</p>
+<h3 style="margin-top: .5rem; font-size: 1.5rem; font-weight: 700">Monthly</h3>
+<p style="margin-top: .6rem">A 12-month managed plan: setup at signing, monthly payments from launch, and the site is yours after the last payment.</p>
+</div>
+</div>
+<p style="margin-top: 1.5rem; font-size: .9375rem; color: #544f47; max-width: 52rem"><strong style="color: #292524">Not included:</strong> domain fees, hosting or platform subscriptions, business email, Shopify, payment processing and third-party apps, billed to you by the provider.</p>
+</div>
+</section>
+
+<!-- 5. Care plans: dark green band like the homepage marketing section -->
+<section id="care-plans" class="sec" style="padding: 7rem 0; background: radial-gradient(60rem 30rem at 85% 0%, #2c6a2a 0%, rgba(23,73,50,0) 60%), #174932; color: rgba(255,255,255,.8)">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: flex-end">
+<div style="max-width: 38rem">
+<p class="eyebrow" style="color: #f0c457">Care Plans</p>
+<h2 class="h2" style="margin-top: .75rem; font-size: 3rem; line-height: 1.05; font-weight: 800; color: #fff">Keep your website secure and current.</h2>
+<p style="margin-top: 1.25rem; font-size: 1.125rem">Optional with a pay-once website. Standalone plans can be cancelled with 30 days' notice. On a monthly website plan, management is already bundled in.</p>
+</div>
+<a class="btn btn-gold" href="/contact?interest=hosting#contact-form">Ask About a Care Plan</a>
+</div>
+
+<div class="plans" style="margin-top: 3.5rem; color: #3e3a34">
+<article class="card" style="padding: 2rem; display: flex; flex-direction: column">
+<h3 style="font-size: 1.375rem; font-weight: 700">Hosting</h3>
+<p style="margin-top: .75rem; font: 800 2.25rem/1 'Fraunces', serif; color: #174932">$25<span style="font-size: 1rem; font-weight: 600; color: #544f47">/mo</span></p>
+<p style="margin-top: .35rem; font-size: .875rem; font-weight: 600; color: #3d7a1c">or $300 a year</p>
+<ul style="list-style: none; margin: 1.5rem 0 0; padding: 1.5rem 0 0; display: flex; flex-direction: column; gap: .7rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>Hosting and technical monitoring, so the site stays up</li>
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>Platform, plugin and security updates as they apply</li>
+</ul>
+<p style="margin-top: auto; padding-top: 1.5rem; font-size: .875rem; color: #544f47">Content updates and changes are billed hourly.</p>
+</article>
+<article class="card" style="padding: 2rem; display: flex; flex-direction: column">
+<h3 style="font-size: 1.375rem; font-weight: 700">Website Management</h3>
+<p style="margin-top: .75rem; font: 800 2.25rem/1 'Fraunces', serif; color: #174932">$99<span style="font-size: 1rem; font-weight: 600; color: #544f47">/mo</span></p>
+<p style="margin-top: .35rem; font-size: .875rem; font-weight: 600; color: #3d7a1c">Everything in Hosting, plus</p>
+<ul style="list-style: none; margin: 1.5rem 0 0; padding: 1.5rem 0 0; display: flex; flex-direction: column; gap: .7rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>Up to 30 minutes of routine content edits each month</li>
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>Seasonal updates and photo or portfolio refreshes using your available images</li>
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>A quarterly website review, plus contact form and broken link checks</li>
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>A 30-minute local photo session after every 12 months of paid service</li>
+</ul>
+</article>
+<article class="card" style="padding: 2rem; display: flex; flex-direction: column">
+<h3 style="font-size: 1.375rem; font-weight: 700">Website Management Plus</h3>
+<p style="margin-top: .75rem; font: 800 2.25rem/1 'Fraunces', serif; color: #174932">$199<span style="font-size: 1rem; font-weight: 600; color: #544f47">/mo</span></p>
+<p style="margin-top: .35rem; font-size: .875rem; font-weight: 600; color: #3d7a1c">Everything in Website Management, plus</p>
+<ul style="list-style: none; margin: 1.5rem 0 0; padding: 1.5rem 0 0; display: flex; flex-direction: column; gap: .7rem; box-shadow: inset 0 1px 0 #eee8dd">
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>Up to 60 minutes of edits each month</li>
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>Two 60-minute local photo sessions a year, at months 6 and 12 (in place of the annual session)</li>
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>A monthly performance review, basic on-page SEO and Google Business Profile health checks</li>
+<li style="display: flex; gap: .6rem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: .3rem"><path d="M20 6 9 17l-5-5"></path></svg>Conversion recommendations and priority support</li>
+</ul>
+</article>
+</div>
+<p style="margin-top: 2rem; font-size: .9375rem; max-width: 52rem">Routine edits and proactive work share the monthly allowance. Unused time and photo sessions don't roll over. New pages, redesigns, advanced development and travel outside our local area are separate.</p>
+</div>
+</section>
+
+<!-- 6. Add-ons: scannable tiles, linked ones go to their service page -->
+<section id="add-ons" class="sec" style="padding: 7rem 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 3rem">
+<div style="flex: 1 1 18rem">
+<p class="eyebrow">Add-ons</p>
+<h2 class="h2" style="margin-top: .75rem; font-size: 2.75rem; line-height: 1.05; font-weight: 800">Add what your business needs.</h2>
+<p style="margin-top: 1rem">Any of these can be added to a package.</p>
+</div>
+<ul class="addons" style="flex: 2 1 36rem; list-style: none; margin: 0; padding: 0">
+<li><div class="addon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Additional pages</div></li>
+<li><div class="addon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Blog, news or projects section, with 2 starter posts</div></li>
+<li><div class="addon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Lead generation landing page</div></li>
+<li><div class="addon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Content management system, so you can edit your own content</div></li>
+<li><div class="addon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Online store (Shopify), up to 10 products</div></li>
+<li><div class="addon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Photography session: 30, 60 or 120 minutes</div></li>
+<li><div class="addon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Conversion tracking setup</div></li>
+<li><a class="addon" href="/integrations"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="flex: 1">Integrations: MLS, Google Calendar, booking tools and more</span><span aria-hidden="true" style="color: #3d7a1c">→</span></a></li>
+<li><a class="addon" href="/digital-marketing"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="flex: 1">Google SEO, social media, email and text sign-ups</span><span aria-hidden="true" style="color: #3d7a1c">→</span></a></li>
+<li><a class="addon" href="/graphic-design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="flex: 1">Logo and brand design</span><span aria-hidden="true" style="color: #3d7a1c">→</span></a></li>
+</ul>
+</div>
+</section>
+
+<!-- Client reviews -->
+<section class="sec" style="background: #f2ecdf">
+<div class="wrap">
+<p class="eyebrow" style="color: #3d7a1c">What Clients Say</p>
+<h2 class="h2" style="color: #0c0c0c">Local, and in person.</h2>
+<div class="revs" style="margin-top: 3rem; max-width: 52rem; display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem"><figure class="card" style="margin: 0; padding: 2.25rem 2.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+<div style="display:flex"><span style="display:inline-grid;place-items:center;height:56px"><img src="/logos/client-ff.png" alt="The Funny Farm" style="height:64px;width:auto;display:block"></span></div>
+<blockquote style="margin: 0; font: 600 1.25rem/1.45 'Fraunces', serif; color: #0c0c0c">“Huge thank you to Made in Greene for the creation and revamp of The Funny Farm's website. He made my life so much easier and the website is fantastic. He is local and not some guy over the phone! He came out multiple times to make sure we were on the same page about our offers. I highly recommend!”</blockquote>
+<figcaption style="margin-top: auto; font-size: .9375rem; color: #544f47"><strong style="display: block; color: #0c0c0c">Tammy M.</strong>The Funny Farm · Chuckey, TN</figcaption>
+</figure></div>
+</div>
+</section>
+
+<!-- 7. Close: the free demo -->
+<section class="sec" style="padding: 6rem 0; background: #0c0c0c; color: #c9c3b8">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-end; justify-content: space-between">
+<div style="max-width: 38rem">
+<h2 class="h2" style="font-size: 3rem; line-height: 1.05; font-weight: 800; color: #fff">See your new website before you pay a dime.</h2>
+<p style="margin-top: 1.25rem; font-size: 1.125rem">Tell us about your business and we build a demo of your new homepage. You see it before you pay anything, and there's no obligation.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: .75rem">
+<a class="btn btn-gold" href="/free-demo">Get a Free Homepage Demo</a>
+<a class="btn" href="/audit" style="color: #e4dfd6; box-shadow: inset 0 0 0 1.5px #544f47">Free Google Profile Audit</a>
+</div>
+</div>
+</section>
+</div>
 </Layout>
 
-<style>
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
+<script>
+  import "../scripts/tabs";
+</script>
 
-  .faq-icon {
-    transition: transform 200ms ease-out;
-  }
+<style is:global>
+.cw a{color:#3d7a1c}.cw a:hover{color:#174932}
+.cw *{box-sizing:border-box}
+.cw h1,.cw h2,.cw h3{font-family:"Fraunces",Georgia,serif;margin:0;color:#0c0c0c}
+.cw p{margin:0}
+.cw .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.cw .grad{background:linear-gradient(100deg,#0f3a26 0%,#174932 35%,#3d7a1c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cw .eyebrow{font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#3d7a1c}
+.cw .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:0 1.6rem;border-radius:.75rem;font-weight:700;font-size:1rem;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.cw .btn:focus-visible,.cw button:focus-visible,.cw a:focus-visible{outline:3px solid #e6af2e;outline-offset:3px}
+.cw .btn-dark{background:#0c0c0c;color:#fff}.cw .btn-dark:hover{background:#174932;color:#fff}
+.cw .btn-line{background:#fff;color:#0c0c0c;box-shadow:inset 0 0 0 1.5px #d6cfc3}.cw .btn-line:hover{box-shadow:inset 0 0 0 1.5px #0c0c0c;color:#0c0c0c}
+.cw .btn-gold{background:#e6af2e;color:#0c0c0c}.cw .btn-gold:hover{background:#f0c457;color:#0c0c0c}
+.cw .card{background:#fff;border-radius:1.25rem;box-shadow:0 1px 0 rgba(12,12,12,.04),0 18px 40px -24px rgba(12,12,12,.28)}
+.cw .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3.5rem;align-items:center}
+.cw .made-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.cw .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cw .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;position:relative}
+.cw .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.cw .addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.5rem}
+.cw .mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:11rem 11rem;gap:.75rem}
+.cw .mosaic img{width:100%;height:100%;object-fit:cover;border-radius:1rem;display:block}
+.cw .stage{perspective:1800px}
+.cw .tilt{transform:rotateY(-9deg) rotateX(4deg) rotateZ(.6deg);transform-origin:70% 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cw .stage:hover .tilt{transform:none}
+.cw .phone{transform:rotate(3deg) translateY(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cw .stage:hover .phone{transform:rotate(0) translateY(-.5rem)}
+@keyframes cwScroll{0%,12%{object-position:50% 0}48%,62%{object-position:50% 100%}100%{object-position:50% 0}}
+.cw .scroll-d{animation:cwScroll 18s ease-in-out infinite}
+.cw .scroll-m{animation:cwScroll 18s ease-in-out 1.5s infinite}
+.cw .mocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem;align-items:start}
+.cw .mock{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(12,12,12,.06),0 26px 50px -28px rgba(23,73,50,.45);transition:transform .3s}
+.cw .mock:hover{transform:translateY(-4px)}
+.cw .mbar{display:flex;align-items:center;gap:.35rem;padding:.45rem .65rem;background:#fbfaf7;box-shadow:inset 0 -1px 0 #ece6db}
+.cw .mbar i{width:.45rem;height:.45rem;border-radius:50%;background:#e4dfd6;display:block}
+.cw .mbar b{margin-left:.5rem;font:500 .68rem "Figtree";color:#544f47;background:#f2ecdf;padding:.1rem .6rem;border-radius:999px}
+.cw .mock img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;display:block;transition:object-position 5s ease}
+.cw .mock:hover img{object-position:50% 100%}
+.cw .tab{min-height:2.75rem;padding:0 1.1rem;border-radius:999px;border:0;font:600 .9375rem "Figtree",sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+.cw .shot{transition:opacity .5s ease}
+.cw .addon{display:flex;align-items:center;gap:.75rem;min-height:3.5rem;padding:.75rem 1.1rem;border-radius:.9rem;background:#fff;color:#292524;text-decoration:none;box-shadow:0 10px 24px -20px rgba(12,12,12,.35)}
+.cw a.addon:hover{color:#174932;transform:translateY(-2px)}
+@media (max-width:64rem){.cw .callouts{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .tilt,.cw .phone{transform:none!important}.cw .quote{grid-template-columns:minmax(0,1fr)!important}.cw .hero-grid,.cw .made-grid{grid-template-columns:minmax(0,1fr)}.cw .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .plans{grid-template-columns:minmax(0,1fr)}.cw .nav ul{display:none!important}}
+.cw .lgf img{filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}.cw .lgf:hover img{filter:none;opacity:1}
+.cw .callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.cw .callout{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem .7rem .7rem;background:#fff;border-radius:1rem;text-decoration:none;color:#544f47;font-size:.875rem;line-height:1.35;box-shadow:0 1px 0 rgba(12,12,12,.04),0 12px 26px -20px rgba(12,12,12,.4);transition:transform .2s,box-shadow .2s}.cw .callout:hover{transform:translateY(-2px);color:#544f47;box-shadow:0 1px 0 rgba(12,12,12,.04),0 20px 36px -22px rgba(23,73,50,.5)}.cw .callout img{flex:none;width:3.25rem;height:3.25rem;border-radius:.7rem;object-fit:cover;object-position:50% 0}.cw .callout strong{display:block;color:#0c0c0c;font-size:.9375rem}.cw .callout span{flex:1}.cw .callout i{font-style:normal;color:#3d7a1c;font-weight:700}
+@media (max-width:40rem){.cw .callouts{grid-template-columns:minmax(0,1fr)!important}.cw .revs{grid-template-columns:minmax(0,1fr)!important}.cw .mocks .mock{margin-top:0!important}.cw .two,.cw .addons,.cw .steps{grid-template-columns:minmax(0,1fr)}.cw .mosaic{grid-template-rows:8rem 8rem}.cw .sec{padding-top:4.5rem!important;padding-bottom:4.5rem!important}.cw .h1{font-size:2.4rem!important}.cw .h2{font-size:2rem!important}}
+@media (prefers-reduced-motion:reduce){.cw .scroll-d,.cw .scroll-m{animation:none;object-position:50% 0}.cw .tilt,.cw .phone{transition:none}.cw .shot,.cw .btn,.cw .addon{transition:none}}
 
-  .faq[open] .faq-icon {
-    transform: rotate(45deg);
-  }
+.cw .sec{padding:7rem 0}
+.cw .h2{margin-top:.75rem;font-size:3rem;line-height:1.05;font-weight:800}
+@media (max-width:40rem){.cw .sec{padding:4.5rem 0}.cw .h2{font-size:2rem}}
 
-  @media (prefers-reduced-motion: reduce) {
-    .faq-icon {
-      transition: none;
-    }
-  }
+.cw .pill,.cw .tab{background:#fff;color:#3e3a34;box-shadow:inset 0 0 0 1.5px #d6cfc3}
+.cw .pill[aria-pressed="true"],.cw .tab[aria-pressed="true"]{background:#0c0c0c;color:#fff;box-shadow:none}
+.cw [data-on="green"] .pill[aria-pressed="true"]{background:#174932}
+.cw .fade{opacity:0;transition:opacity .7s ease,transform 7s ease}
+.cw .fade.is-on{opacity:1;transform:scale(1.06)}
+.cw [hidden]{display:none!important}
+@media (max-width:40rem){.cw section.sec:first-child{padding-top:8rem!important}.cw .quote blockquote{font-size:1.4rem!important}.cw .quote>div:last-child{padding:2rem 1.5rem!important}}
 </style>
