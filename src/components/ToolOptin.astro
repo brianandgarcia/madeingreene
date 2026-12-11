@@ -1,0 +1,127 @@
+---
+/*
+  Small opt-in card for the free tools. Opens once, the first time the page
+  dispatches `window.dispatchEvent(new CustomEvent("mig:tool-used", { detail: { type } }))`
+  (usually after a download). Closing or "No thanks" means it never asks again
+  in that browser. Submissions land in Netlify Forms under `formName`.
+*/
+interface Props {
+  /** Netlify Forms name, e.g. "review-card-optin". */
+  formName: string;
+  title?: string;
+  blurb?: string;
+}
+
+const {
+  formName,
+  title = "Nice work! Want more free tools?",
+  blurb = "Get an occasional email from Made in Greene with free tools and quick marketing tips for local businesses. No spam, unsubscribe anytime.",
+} = Astro.props;
+
+const field =
+  "w-full px-4 py-3 rounded-xl border border-warm-400 bg-warm-50 text-dark placeholder-warm-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors";
+---
+
+<div
+  id="tool-optin"
+  data-form={formName}
+  role="dialog"
+  aria-labelledby="tool-optin-title"
+  hidden
+  class="tool-optin fixed bottom-4 right-4 z-[150] w-[min(380px,calc(100vw-2rem))] rounded-2xl bg-cream p-6 text-dark shadow-2xl ring-1 ring-warm-200"
+>
+  <button type="button" data-optin-close aria-label="Close" class="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-warm-600 hover:bg-warm-200">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <div data-optin-body>
+    <h2 id="tool-optin-title" class="font-display text-2xl font-bold leading-tight pr-8">{title}</h2>
+    <p class="mt-2 text-warm-600 text-[0.95rem] leading-relaxed">{blurb}</p>
+    <form name={formName} method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you/" class="mt-4 grid gap-3" novalidate>
+      <input type="hidden" name="form-name" value={formName} />
+      <input type="hidden" name="type" value="" data-optin-type />
+      <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+      <div>
+        <label for="tool-optin-email" class="block text-sm font-medium mb-1.5">Email</label>
+        <input type="email" id="tool-optin-email" name="email" required autocomplete="email" placeholder="you@example.com" class={field} />
+      </div>
+      <div>
+        <label for="tool-optin-biz" class="block text-sm font-medium mb-1.5">Business name (optional)</label>
+        <input type="text" id="tool-optin-biz" name="business" autocomplete="organization" class={field} />
+      </div>
+      <label class="flex items-start gap-3 text-sm font-medium">
+        <input type="checkbox" name="audit" value="yes" class="mt-0.5 h-5 w-5 accent-primary" />
+        Also send me a free Google profile audit
+      </label>
+      <p data-optin-error role="alert" class="hidden text-sm font-medium text-[#a63d2f]"></p>
+      <button type="submit" class="w-full px-6 py-3.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-colors disabled:opacity-60">Count me in</button>
+      <button type="button" data-optin-no class="min-h-11 text-sm text-warm-600 underline">No thanks</button>
+    </form>
+  </div>
+</div>
+
+<style>
+  .tool-optin { transform: translateY(16px); opacity: 0; transition: transform 0.25s, opacity 0.25s; }
+  .tool-optin.is-open { transform: none; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tool-optin { transition: none; } }
+</style>
+
+<script>
+  const box = document.getElementById("tool-optin")!;
+  const formName = box.dataset.form!;
+  const KEY = `mig-optin-${formName}`;
+  const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const set = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* ignore */ } };
+  const gtag = (...a: unknown[]) => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(...a);
+
+  function open(type: string) {
+    if (get() || !box.hidden) return;
+    box.querySelector<HTMLInputElement>("[data-optin-type]")!.value = type;
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add("is-open"));
+  }
+  function close(mark?: string) {
+    if (mark) set(mark);
+    box.classList.remove("is-open");
+    setTimeout(() => (box.hidden = true), 260);
+  }
+
+  window.addEventListener("mig:tool-used", (e) => {
+    const type = String((e as CustomEvent).detail?.type ?? "");
+    setTimeout(() => open(type), 900);
+  });
+  box.querySelector("[data-optin-close]")!.addEventListener("click", () => close("closed"));
+  box.querySelector("[data-optin-no]")!.addEventListener("click", () => close("no"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close("closed"); });
+
+  const form = box.querySelector("form")!;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = box.querySelector<HTMLElement>("[data-optin-error]")!;
+    const btn = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+    const email = form.querySelector<HTMLInputElement>("[name=email]")!;
+    if (!email.value.trim() || !email.checkValidity()) {
+      err.textContent = "Please enter a valid email.";
+      err.classList.remove("hidden");
+      email.focus();
+      return;
+    }
+    err.classList.add("hidden");
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      if (!res.ok) throw new Error(String(res.status));
+      set("yes");
+      gtag("event", "generate_lead", { form_name: formName });
+      box.querySelector("[data-optin-body]")!.innerHTML =
+        `<h2 class="font-display text-2xl font-bold leading-tight pr-8">You're on the list</h2><p class="mt-2 text-warm-600">Thanks! Watch your inbox for the next free tool from Made in Greene.</p>`;
+      setTimeout(() => close(), 4000);
+    } catch {
+      btn.disabled = false;
+      btn.textContent = "Count me in";
+      err.textContent = "That didn't go through. Please try again in a moment.";
+      err.classList.remove("hidden");
+    }
+  });
+</script>

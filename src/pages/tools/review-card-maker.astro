@@ -1,0 +1,544 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolOptin from "../../components/ToolOptin.astro";
+
+/*
+  Free Google review card maker (Dec 2026).
+  Find the business on Google (reuses /api/directory-audit "suggest") or paste a
+  review link, then make a printable counter card, table tent or hand-out cards.
+  Cards are drawn in the browser; the PDF is built with jsPDF, loaded on demand.
+  Opt-in after the first download lands in Netlify Forms as "review-card-optin".
+*/
+const field =
+  "w-full px-4 py-3 rounded-xl border border-warm-400 bg-warm-50 text-dark placeholder-warm-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors";
+
+const tips = [
+  { t: "Ask in person, then point to the card", d: "A quick \"It'd mean a lot if you left us a review\" at checkout does more than any sign. The card makes it easy to follow through." },
+  { t: "Put it where people wait", d: "By the register, on tables, in to-go bags and with invoices. Anywhere a customer has a free minute and their phone out." },
+  { t: "Don't trade reviews for perks", d: "Google doesn't allow discounts or freebies in exchange for reviews, and can remove them. Just ask, and reply to every review you get." },
+];
+---
+
+<Layout
+  title="Free Google Review Card Maker"
+  description="Make a printable Google review card, table tent or hand-out cards with your logo and a QR code that opens your review form. Free, no sign-up."
+  headerOverlay="light"
+>
+  <section class="relative bg-white text-dark overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(60% 55% at 0% 0%, rgba(61,122,28,0.07), transparent 62%), radial-gradient(50% 50% at 100% 90%, rgba(230,175,46,0.08), transparent 65%);"
+    ></div>
+    <div class="relative max-w-3xl mx-auto px-6 pt-28 lg:pt-36 pb-12 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-primary/10 ring-1 ring-primary/20 text-xs md:text-sm font-semibold uppercase tracking-[0.16em] text-primary-dark">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+        Free tool · Review card maker
+      </span>
+      <h1 class="font-display font-black leading-[0.98] tracking-tight text-balance text-[clamp(2.25rem,5vw,3.75rem)]">
+        Turn happy customers into <span class="text-primary">Google reviews</span>
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-warm-600 leading-relaxed max-w-2xl mx-auto">
+        Make a counter card, table tent or hand-out cards with your logo and a QR code that opens
+        your Google review form. Print it at home or send it to a print shop. Free, no account needed.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream border-t border-warm-200 py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-start">
+      <!-- Settings -->
+      <div class="bg-white rounded-2xl p-5 sm:p-8 border border-warm-200 shadow-sm">
+        <h2 class="font-display text-2xl font-bold">1. Your review link</h2>
+
+        <div id="rc-search-block" class="mt-4">
+          <label for="rc-search" class="block text-sm font-medium text-dark mb-2">Find your business on Google</label>
+          <div class="relative">
+            <input id="rc-search" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rc-suggestions" placeholder="Business name and town" class={field} />
+            <ul id="rc-suggestions" role="listbox" class="hidden absolute z-20 left-0 right-0 mt-1 max-h-72 overflow-auto rounded-xl border border-warm-200 bg-white shadow-lg"></ul>
+          </div>
+          <p class="mt-2 text-sm text-warm-600">We'll build the link that opens your review form. Nothing is saved.</p>
+        </div>
+
+        <div class="mt-5">
+          <label for="rc-link" class="block text-sm font-medium text-dark mb-2"><span id="rc-link-label">Or paste your review link</span></label>
+          <input id="rc-link" type="url" placeholder="https://g.page/r/…/review" autocomplete="off" class={field} />
+          <p id="rc-link-ok" class="hidden mt-2 text-sm font-medium text-primary">
+            Review link ready. <a id="rc-link-test" href="#" target="_blank" rel="noopener" class="underline">Test it</a> to make sure it opens your review form.
+          </p>
+          <p id="rc-link-warn" class="hidden mt-2 rounded-lg bg-accent/15 px-3 py-2 text-sm text-warm-800"></p>
+          <details class="mt-2 text-sm text-warm-600">
+            <summary class="cursor-pointer font-medium text-primary-dark">Where do I find my review link?</summary>
+            <p class="mt-2">Sign in to Google, search for your business name, and choose <b>Ask for reviews</b> (or <b>Get more reviews</b>) on your Business Profile. Copy the link it gives you and paste it here.</p>
+          </details>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-warm-200">
+          <h2 class="font-display text-2xl font-bold">2. What it says</h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <label class="sm:col-span-2"><span class="rc-label">Business name</span><input id="rc-name" type="text" maxlength="48" placeholder="Your business name" class={field} /></label>
+            <label class="sm:col-span-2"><span class="rc-label">Headline</span><input id="rc-head" type="text" maxlength="40" value="Enjoyed your visit?" class={field} /></label>
+            <label class="sm:col-span-2"><span class="rc-label">Message</span><input id="rc-msg" type="text" maxlength="60" value="Leave us a quick Google review" class={field} /></label>
+            <label class="sm:col-span-2"><span class="rc-label">Small print</span><input id="rc-foot" type="text" maxlength="60" value="Open your phone camera and point it at the code" class={field} /></label>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-warm-200">
+          <h2 class="font-display text-2xl font-bold">3. Make it yours</h2>
+
+          <p class="rc-sub">Style</p>
+          <div id="rc-styles" class="rc-seg" role="group" aria-label="Style"></div>
+
+          <p class="rc-sub">Brand color</p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div id="rc-presets" class="flex flex-wrap gap-2.5" role="group" aria-label="Brand color presets"></div>
+            <label class="rc-color"><input type="color" id="rc-color" aria-label="Custom brand color" /><small id="rc-colorv"></small></label>
+          </div>
+
+          <p class="rc-sub">Lettering</p>
+          <div id="rc-fonts" class="rc-seg" role="group" aria-label="Lettering"></div>
+
+          <p class="rc-sub">Logo</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <img id="rc-logo-thumb" alt="" hidden class="h-11 w-11 rounded-lg border border-warm-200 bg-white object-contain" />
+            <span class="rc-btn relative overflow-hidden">
+              Upload logo
+              <input type="file" id="rc-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="absolute inset-0 opacity-0 cursor-pointer" aria-label="Upload logo" />
+            </span>
+            <button type="button" id="rc-logo-x" class="rc-btn" hidden>Remove</button>
+          </div>
+          <p class="mt-2 text-sm text-warm-600">With a logo, the card shows the logo in place of your business name. A PNG with a transparent background looks best.</p>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="lg:sticky lg:top-24 bg-white rounded-2xl p-5 sm:p-8 border border-warm-200 shadow-sm">
+        <div id="rc-formats" class="flex flex-wrap gap-2" role="group" aria-label="Format"></div>
+        <div class="mt-4 rounded-xl bg-warm-100 p-5 sm:p-8 grid place-items-center min-h-[320px]">
+          <img id="rc-out" alt="Preview of your review card" class="max-w-full max-h-[560px] h-auto shadow-xl rounded-sm" />
+        </div>
+        <p id="rc-fmt-note" class="mt-4 text-sm text-warm-600"></p>
+        <p id="rc-sample" class="mt-2 text-sm font-medium text-warm-800">Sample code shown. Add your review link to download.</p>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button type="button" id="rc-pdf" class="px-5 py-3.5 rounded-xl bg-accent text-dark font-semibold hover:bg-accent-light transition-colors disabled:opacity-50">Download PDF to print</button>
+          <button type="button" id="rc-png" class="px-5 py-3.5 rounded-xl bg-primary-dark text-white font-semibold hover:bg-primary transition-colors disabled:opacity-50">Download PNG</button>
+        </div>
+        <p id="rc-saved" class="mt-3 min-h-[1.5em] text-sm text-warm-600" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border-t border-warm-200 py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Getting more reviews out of it</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        {tips.map((x) => (
+          <li class="rounded-2xl border border-warm-200 bg-cream p-6">
+            <p class="font-display text-xl font-bold">{x.t}</p>
+            <p class="mt-2 text-warm-600 leading-relaxed">{x.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-primary-dark text-white py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-between gap-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-balance">Reviews are step one. Is the rest of your Google profile working?</h2>
+        <p class="mt-4 text-white/80 text-lg leading-relaxed">We'll check your Google profile, reviews and listings for free and show you the top three things to fix.</p>
+      </div>
+      <a href="/audit" class="inline-flex px-7 py-4 rounded-xl bg-accent text-dark font-semibold hover:bg-accent-light transition-colors">Get a free Google profile audit</a>
+    </div>
+  </section>
+
+  <ToolOptin formName="review-card-optin" title="Nice card! Want more free tools?" />
+</Layout>
+
+<style is:global>
+  .rc-label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.375rem; }
+  .rc-sub { margin: 1.25rem 0 0.5rem; font-weight: 700; font-size: 0.9375rem; }
+  .rc-chip { min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--color-warm-300); background: var(--color-warm-50); font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
+  .rc-chip[aria-pressed="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: #fff; }
+  .rc-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--color-warm-300); border-radius: 0.75rem; overflow: hidden; }
+  .rc-seg button { min-height: 44px; padding: 0.5rem 1rem; background: var(--color-warm-50); font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
+  .rc-seg button + button { border-left: 1px solid var(--color-warm-300); }
+  .rc-seg button[aria-pressed="true"] { background: var(--color-primary-dark); color: #fff; }
+  .rc-sw { width: 44px; height: 44px; border-radius: 0.75rem; border: 2px solid var(--color-warm-300); cursor: pointer; }
+  .rc-sw[aria-pressed="true"] { border-color: var(--color-dark); box-shadow: inset 0 0 0 3px #fff; }
+  .rc-color { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.25rem 0.6rem; border: 1px solid var(--color-warm-300); border-radius: 0.75rem; background: #fff; cursor: pointer; }
+  .rc-color input { width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
+  .rc-color small { color: var(--color-warm-600); font-size: 0.8125rem; font-family: ui-monospace, monospace; }
+  .rc-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 0.75rem; border: 1px solid var(--color-warm-300); background: var(--color-warm-50); font-weight: 600; cursor: pointer; }
+  #rc-suggestions [aria-selected="true"] { background: var(--color-warm-100); }
+</style>
+
+<script>
+  import { drawQR, contrast, luminance } from "../../lib/qr.ts";
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const store = {
+    get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+  };
+  const gtag = (...a: unknown[]) => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(...a);
+
+  /* ---------- formats (inches) ---------- */
+  type FormatId = "counter" | "tent" | "handout";
+  const FORMATS: Record<FormatId, { name: string; w: number; h: number; note: string }> = {
+    counter: { name: "Counter card", w: 4, h: 6, note: "4 × 6 in. The PDF puts two on a letter page with cut lines. Fits a standard 4 × 6 sign holder or frame." },
+    tent: { name: "Table tent", w: 8.5, h: 5.5, note: "Prints on one letter page. Fold along the dotted line so it stands up with the card on both sides. Card stock works best." },
+    handout: { name: "Hand-out cards", w: 3.5, h: 2, note: "Business card size, ten to a letter page with cut lines. Hand them out at checkout or drop them in bags." },
+  };
+  const PRESETS = ["#174932", "#3d7a1c", "#111111", "#8e1f1b", "#1f3f66", "#b86b12", "#4a1d4f", "#0d5257"];
+  const STYLES: [string, string][] = [["clean", "Clean"], ["bold", "Bold"], ["band", "Band"]];
+  const FONTS: [string, string][] = [["serif", "Classic"], ["sans", "Modern"]];
+  const STAR = "#f4b400";
+  const SAMPLE = "https://madeingreene.com/tools/review-card-maker";
+
+  const saved = (() => { try { return JSON.parse(store.get("mig-rc") || "{}"); } catch { return {}; } })();
+  const S = {
+    format: (saved.format in FORMATS ? saved.format : "counter") as FormatId,
+    style: saved.style || "clean",
+    color: saved.color || "#174932",
+    font: saved.font || "serif",
+    logo: null as HTMLImageElement | null,
+  };
+  const persist = () => store.set("mig-rc", JSON.stringify({ format: S.format, style: S.style, color: S.color, font: S.font }));
+
+  /* ---------- review link ---------- */
+  const linkIn = $<HTMLInputElement>("rc-link");
+  const fixUrl = (u: string) => { u = u.trim(); if (!u) return ""; return /^https?:\/\//i.test(u) ? u : "https://" + u; };
+  const looksLikeReview = (u: string) => /(g\.page\/r\/|search\.google\.com\/local\/writereview|google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)/i.test(u);
+  function reviewLink() { return fixUrl(linkIn.value); }
+  function checkLink() {
+    const u = reviewLink();
+    const ok = $("rc-link-ok"), warn = $("rc-link-warn");
+    ok.classList.toggle("hidden", !u);
+    $<HTMLAnchorElement>("rc-link-test").href = u || "#";
+    const bad = u && !looksLikeReview(u);
+    warn.textContent = bad ? "This doesn't look like a Google review link. Test it to make sure it opens your review form before printing." : "";
+    warn.classList.toggle("hidden", !bad);
+  }
+  linkIn.addEventListener("input", () => { checkLink(); queue(); });
+
+  // Google business search, reusing the directory audit's suggest action.
+  const search = $<HTMLInputElement>("rc-search");
+  const list = $<HTMLUListElement>("rc-suggestions");
+  const sessionToken = crypto.randomUUID();
+  let debounce: number | undefined;
+  let active = -1;
+  let nameAuto = true;
+  function closeList() { list.classList.add("hidden"); search.setAttribute("aria-expanded", "false"); search.removeAttribute("aria-activedescendant"); active = -1; }
+  function choose(li: HTMLElement) {
+    linkIn.value = `https://search.google.com/local/writereview?placeid=${encodeURIComponent(li.dataset.placeId!)}`;
+    search.value = li.dataset.label!;
+    const nameIn = $<HTMLInputElement>("rc-name");
+    if (nameAuto || !nameIn.value.trim()) { nameIn.value = li.dataset.main!; nameAuto = true; }
+    $("rc-link-label").textContent = "Your review link";
+    closeList(); checkLink(); queue();
+    gtag("event", "review_card_business_found");
+  }
+  search.addEventListener("input", () => {
+    window.clearTimeout(debounce);
+    const q = search.value.trim();
+    if (q.length < 3) return closeList();
+    debounce = window.setTimeout(async () => {
+      try {
+        const res = await fetch("/api/directory-audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "suggest", input: q, sessionToken }) });
+        const data = await res.json();
+        if (!res.ok) throw new Error();
+        if (!data.configured) { $("rc-search-block").hidden = true; $("rc-link-label").textContent = "Paste your review link"; return; }
+        list.innerHTML = "";
+        (data.suggestions as { placeId: string; main: string; secondary: string }[]).forEach((s, i) => {
+          const li = document.createElement("li");
+          li.id = `rc-opt-${i}`;
+          li.setAttribute("role", "option");
+          li.dataset.placeId = s.placeId;
+          li.dataset.main = s.main;
+          li.dataset.label = [s.main, s.secondary].filter(Boolean).join(", ");
+          li.className = "px-4 py-3 cursor-pointer hover:bg-warm-100";
+          li.innerHTML = `<span class="font-medium text-dark"></span> <span class="text-warm-500 text-sm"></span>`;
+          li.children[0].textContent = s.main;
+          li.children[1].textContent = s.secondary;
+          li.addEventListener("mousedown", (e) => { e.preventDefault(); choose(li); });
+          list.appendChild(li);
+        });
+        const open = data.suggestions.length > 0;
+        list.classList.toggle("hidden", !open);
+        search.setAttribute("aria-expanded", String(open));
+      } catch { closeList(); }
+    }, 300);
+  });
+  search.addEventListener("keydown", (e) => {
+    const items = [...list.querySelectorAll<HTMLElement>("[role=option]")];
+    if (!items.length || list.classList.contains("hidden")) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      items.forEach((el, i) => el.setAttribute("aria-selected", String(i === active)));
+      search.setAttribute("aria-activedescendant", items[active].id);
+    } else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(items[active]); }
+    else if (e.key === "Escape") closeList();
+  });
+  search.addEventListener("blur", () => window.setTimeout(closeList, 150));
+
+  /* ---------- controls ---------- */
+  $("rc-formats").innerHTML = (Object.keys(FORMATS) as FormatId[]).map((k) => `<button type="button" class="rc-chip" data-fmt="${k}">${FORMATS[k].name}</button>`).join("");
+  $("rc-styles").innerHTML = STYLES.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("");
+  $("rc-fonts").innerHTML = FONTS.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("");
+  $("rc-presets").innerHTML = PRESETS.map((c) => `<button type="button" class="rc-sw" data-c="${c}" aria-label="Color ${c}" style="background:${c}"></button>`).join("");
+
+  function syncUI() {
+    document.querySelectorAll<HTMLElement>("#rc-formats [data-fmt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fmt === S.format)));
+    document.querySelectorAll<HTMLElement>("#rc-styles [data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.style)));
+    document.querySelectorAll<HTMLElement>("#rc-fonts [data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.font)));
+    document.querySelectorAll<HTMLElement>("#rc-presets [data-c]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === S.color)));
+    $<HTMLInputElement>("rc-color").value = S.color;
+    $("rc-colorv").textContent = S.color;
+    $("rc-fmt-note").textContent = FORMATS[S.format].note;
+  }
+  function changed() { syncUI(); persist(); queue(); }
+  $("rc-formats").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-fmt]"); if (b) { S.format = b.dataset.fmt as FormatId; changed(); } });
+  $("rc-styles").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-v]"); if (b) { S.style = b.dataset.v!; changed(); } });
+  $("rc-fonts").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-v]"); if (b) { S.font = b.dataset.v!; changed(); } });
+  $("rc-presets").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-c]"); if (b) { S.color = b.dataset.c!; changed(); } });
+  $("rc-color").addEventListener("input", (e) => { S.color = (e.target as HTMLInputElement).value; changed(); });
+  $("rc-name").addEventListener("input", () => { nameAuto = false; queue(); });
+  ["rc-head", "rc-msg", "rc-foot"].forEach((id) => $(id).addEventListener("input", () => queue()));
+
+  $("rc-logo").addEventListener("change", (e) => {
+    const input = e.target as HTMLInputElement, f = input.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        S.logo = img;
+        const t = $<HTMLImageElement>("rc-logo-thumb"); t.src = String(r.result); t.hidden = false; $("rc-logo-x").hidden = false; queue();
+      };
+      img.src = String(r.result);
+    };
+    r.readAsDataURL(f); input.value = "";
+  });
+  $("rc-logo-x").addEventListener("click", () => { S.logo = null; $("rc-logo-thumb").hidden = true; $("rc-logo-x").hidden = true; queue(); });
+
+  /* ---------- drawing ---------- */
+  const val = (id: string) => $<HTMLInputElement>(id).value.trim();
+  const fontFor = (kind: "head" | "body", px: number) =>
+    kind === "head"
+      ? S.font === "serif" ? `800 ${px}px Fraunces, Georgia, serif` : `800 ${px}px Figtree, Arial, sans-serif`
+      : `600 ${px}px Figtree, Arial, sans-serif`;
+
+  /** Largest size (down to min) at which text fits in maxLines lines of maxW. */
+  function fit(ctx: CanvasRenderingContext2D, text: string, kind: "head" | "body", maxW: number, maxLines: number, start: number, min: number) {
+    for (let size = start; ; size -= Math.max(1, start * 0.04)) {
+      ctx.font = fontFor(kind, size);
+      const words = text.split(/\s+/).filter(Boolean), lines: string[] = [];
+      let line = "";
+      for (const w of words) {
+        const t = line ? line + " " + w : w;
+        if (ctx.measureText(t).width <= maxW || !line) line = t; else { lines.push(line); line = w; }
+      }
+      if (line) lines.push(line);
+      const widest = Math.max(0, ...lines.map((l) => ctx.measureText(l).width));
+      if ((lines.length <= maxLines && widest <= maxW) || size <= min) return { size, lines, lh: size * 1.12 };
+    }
+  }
+
+  function starPath(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5, rad = i % 2 ? r * 0.45 : r;
+      ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    }
+    ctx.closePath();
+  }
+
+  function rrect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  /** Draws one card, W × H pixels. */
+  function drawCard(ctx: CanvasRenderingContext2D, W: number, H: number, link: string) {
+    const brand = S.color, light = luminance(brand) > 0.45;
+    const bold = S.style === "bold", band = S.style === "band";
+    const bg = bold ? brand : "#ffffff";
+    const ink = bold ? (light ? "#141210" : "#ffffff") : "#141210";
+    const headInk = bold ? ink : contrast(brand, "#ffffff") >= 3 ? brand : "#141210";
+    const soft = bold ? (light ? "rgba(20,18,16,.75)" : "rgba(255,255,255,.82)") : "#544f47";
+    const qrInk = contrast(brand, "#ffffff") >= 4.5 ? brand : "#141210";
+    const tiny = S.format === "handout";
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const m = Math.min(W, H);
+    const bandH = band ? m * (tiny ? 0.11 : 0.1) : 0;
+    if (band) { ctx.fillStyle = brand; ctx.fillRect(0, 0, W, bandH * 0.45); ctx.fillRect(0, H - bandH, W, bandH); }
+
+    const portrait = H > W * 1.1;
+    const p = m * (tiny ? 0.09 : 0.08);
+    const name = val("rc-name") || "Your business name";
+    const head = val("rc-head"), msg = val("rc-msg"), foot = tiny ? "" : val("rc-foot");
+
+    // Text column geometry
+    let qrSize: number, qrX: number, qrY: number, colX: number, colW: number, align: CanvasTextAlign;
+    const top = p + (band ? bandH * 0.45 : 0), bottom = H - p - (band ? bandH : 0);
+    if (portrait) {
+      colX = p; colW = W - 2 * p; align = "center";
+      qrSize = 0; qrX = 0; qrY = 0;
+    } else {
+      qrSize = Math.min(bottom - top, W * 0.42); qrX = p; qrY = top + (bottom - top - qrSize) / 2;
+      colX = qrX + qrSize + p * (tiny ? 0.8 : 1) + (bold ? qrSize * 0.08 : 0); colW = W - colX - p; align = "left";
+    }
+
+    // Measure the text blocks, shrinking everything until it fits the card
+    const gap0 = m * (tiny ? 0.035 : 0.04);
+    let blocks: { h: number; draw: (y: number) => void }[] = [];
+    let footFit: { size: number; lines: string[]; lh: number } | null = null;
+    let gap = gap0, blocksH = 0, footH = 0;
+    for (let k = 1; k > 0.5; k *= 0.93) {
+      gap = gap0 * k;
+      blocks = [];
+      const logoH = S.logo ? m * (portrait ? 0.2 : tiny ? 0.24 : 0.2) * k : 0;
+      const nameFit = S.logo ? null : fit(ctx, name, "head", colW, 2, m * (portrait ? 0.075 : tiny ? 0.1 : 0.07) * k, m * 0.03 * k);
+      const starR = m * (tiny ? 0.045 : 0.035) * k;
+      const headFit = head ? fit(ctx, head, "head", colW, 2, m * (portrait ? 0.11 : tiny ? 0.13 : 0.11) * k, m * 0.045 * k) : null;
+      const msgFit = msg ? fit(ctx, msg, "body", colW, 2, m * (portrait ? 0.062 : tiny ? 0.075 : 0.06) * k, m * 0.03 * k) : null;
+      footFit = foot ? fit(ctx, foot, "body", colW, 2, m * 0.034 * Math.max(k, 0.8), m * 0.024) : null;
+
+      if (S.logo) {
+        const lw = Math.min(colW * 0.8, (S.logo.naturalWidth / S.logo.naturalHeight) * logoH), lh = lw * (S.logo.naturalHeight / S.logo.naturalWidth);
+        blocks.push({ h: lh, draw: (y) => {
+          const x = align === "center" ? colX + (colW - lw) / 2 : colX;
+          if (bold) { ctx.fillStyle = "#ffffff"; rrect(ctx, x - m * 0.02, y - m * 0.02, lw + m * 0.04, lh + m * 0.04, m * 0.03); ctx.fill(); }
+          ctx.drawImage(S.logo!, x, y, lw, lh);
+        } });
+      } else if (nameFit) {
+        const f = nameFit;
+        blocks.push({ h: f.lines.length * f.lh, draw: (y) => text(f, "head", ink, y) });
+      }
+      blocks.push({ h: starR * 2, draw: (y) => {
+        const sw = starR * 2.3, total = sw * 5 - (sw - starR * 2), x0 = align === "center" ? colX + (colW - total) / 2 + starR : colX + starR;
+        ctx.fillStyle = STAR;
+        for (let i = 0; i < 5; i++) { starPath(ctx, x0 + i * sw, y + starR, starR); ctx.fill(); }
+      } });
+      if (headFit) { const f = headFit; blocks.push({ h: f.lines.length * f.lh, draw: (y) => text(f, "head", headInk, y) }); }
+      if (msgFit) { const f = msgFit; blocks.push({ h: f.lines.length * f.lh, draw: (y) => text(f, "body", ink, y) }); }
+
+      blocksH = blocks.reduce((s, b) => s + b.h, 0) + gap * (blocks.length - 1);
+      footH = footFit ? footFit.lines.length * footFit.lh : 0;
+      const need = blocksH + (footH ? footH + gap : 0) + (portrait ? gap * 1.5 + m * 0.5 : 0);
+      if (need <= bottom - top) break;
+    }
+
+    function text(f: { size: number; lines: string[]; lh: number }, kind: "head" | "body", color: string, y: number) {
+      ctx.font = fontFor(kind, f.size); ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "alphabetic";
+      const x = align === "center" ? colX + colW / 2 : colX;
+      f.lines.forEach((l, i) => ctx.fillText(l, x, y + f.size * 0.9 + i * f.lh));
+    }
+
+    let y: number;
+    if (portrait) {
+      const avail = bottom - top - blocksH - (footH ? footH + gap : 0) - gap * 2;
+      qrSize = Math.max(m * 0.3, Math.min(W * 0.66, avail));
+      const used = blocksH + gap * 1.5 + qrSize + (footH ? gap + footH : 0);
+      y = top + Math.max(0, (bottom - top - used) / 2);
+      blocks.forEach((b) => { b.draw(y); y += b.h + gap; });
+      y += gap * 0.5;
+      qrX = (W - qrSize) / 2; qrY = y;
+      y += qrSize + gap;
+    } else {
+      y = top + Math.max(0, (bottom - top - blocksH - (footH ? footH + gap : 0)) / 2);
+      blocks.forEach((b) => { b.draw(y); y += b.h + gap; });
+    }
+
+    // QR on a white panel so it always scans
+    const panelPad = qrSize * 0.05;
+    if (bold) { ctx.fillStyle = "#ffffff"; rrect(ctx, qrX - panelPad, qrY - panelPad, qrSize + 2 * panelPad, qrSize + 2 * panelPad, qrSize * 0.06); ctx.fill(); }
+    drawQR(ctx, link, qrX, qrY, qrSize, { fg: qrInk, eye: qrInk, bg: "#ffffff", dot: "rounded", eyeStyle: "rounded", quiet: bold ? 1 : 2 });
+
+    if (footFit) {
+      const f = footFit;
+      ctx.font = fontFor("body", f.size); ctx.fillStyle = soft; ctx.textAlign = align;
+      const x = align === "center" ? colX + colW / 2 : colX;
+      f.lines.forEach((l, i) => ctx.fillText(l, x, y + f.size * 0.9 + i * f.lh));
+    }
+
+    if (band) {
+      ctx.fillStyle = light ? "#141210" : "#ffffff";
+      ctx.font = fontFor("body", bandH * 0.36); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(S.logo ? name : "Thank you for supporting a local business!", W / 2, H - bandH / 2);
+      ctx.textBaseline = "alphabetic";
+    }
+  }
+
+  function cardCanvas(dpi: number, link: string) {
+    const f = FORMATS[S.format], cv = document.createElement("canvas");
+    cv.width = Math.round(f.w * dpi); cv.height = Math.round(f.h * dpi);
+    drawCard(cv.getContext("2d")!, cv.width, cv.height, link);
+    return cv;
+  }
+
+  /* ---------- render ---------- */
+  let timer = 0;
+  function queue() { clearTimeout(timer); timer = window.setTimeout(render, 80); }
+  function render() {
+    const link = reviewLink(), f = FORMATS[S.format];
+    $<HTMLImageElement>("rc-out").src = cardCanvas(900 / Math.max(f.w, f.h), link || SAMPLE).toDataURL("image/png");
+    $("rc-sample").hidden = !!link;
+    $<HTMLButtonElement>("rc-pdf").disabled = $<HTMLButtonElement>("rc-png").disabled = !link;
+  }
+
+  /* ---------- downloads ---------- */
+  const slug = () => (val("rc-name") || "review").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "review";
+  function save(blob: Blob, filename: string, kind: string) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $("rc-saved").textContent = "Downloaded. Scan the printed card with your phone before you put it out.";
+    gtag("event", "review_card_download", { format: S.format, file_type: kind });
+    window.dispatchEvent(new CustomEvent("mig:tool-used", { detail: { type: `${S.format}-${kind}` } }));
+  }
+
+  $("rc-png").addEventListener("click", () => {
+    const link = reviewLink(); if (!link) return;
+    cardCanvas(300, link).toBlob((b) => b && save(b, `${slug()}-${S.format}.png`, "png"), "image/png");
+  });
+
+  $("rc-pdf").addEventListener("click", async () => {
+    const link = reviewLink(); if (!link) return;
+    const btn = $<HTMLButtonElement>("rc-pdf"); btn.disabled = true; btn.textContent = "Making PDF…";
+    try {
+      const { jsPDF } = await import("jspdf");
+      const f = FORMATS[S.format], card = cardCanvas(300, link), img = card.toDataURL("image/png");
+      let doc;
+      const cut = () => { doc!.setDrawColor(170); doc!.setLineWidth(0.006); doc!.setLineDashPattern([0.06, 0.06], 0); };
+      if (S.format === "counter") {
+        doc = new jsPDF({ orientation: "landscape", unit: "in", format: "letter" });
+        cut();
+        for (const x of [1.25, 5.75]) { doc.addImage(img, "PNG", x, 1.25, f.w, f.h, "card", "FAST"); doc.rect(x, 1.25, f.w, f.h); }
+      } else if (S.format === "tent") {
+        doc = new jsPDF({ orientation: "portrait", unit: "in", format: "letter" });
+        const flip = document.createElement("canvas"); flip.width = card.width; flip.height = card.height;
+        const fx = flip.getContext("2d")!; fx.translate(flip.width, flip.height); fx.rotate(Math.PI); fx.drawImage(card, 0, 0);
+        doc.addImage(flip.toDataURL("image/png"), "PNG", 0, 0, 8.5, 5.5, "top", "FAST");
+        doc.addImage(img, "PNG", 0, 5.5, 8.5, 5.5, "bottom", "FAST");
+        cut(); doc.line(0, 5.5, 8.5, 5.5);
+      } else {
+        doc = new jsPDF({ orientation: "portrait", unit: "in", format: "letter" });
+        cut();
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) {
+          const x = 0.75 + c * f.w, y = 0.5 + r * f.h;
+          doc.addImage(img, "PNG", x, y, f.w, f.h, "card", "FAST"); doc.rect(x, y, f.w, f.h);
+        }
+      }
+      save(doc.output("blob"), `${slug()}-${S.format}.pdf`, "pdf");
+    } catch {
+      $("rc-saved").textContent = "Couldn't make the PDF. Try the PNG instead.";
+    } finally {
+      btn.disabled = false; btn.textContent = "Download PDF to print";
+    }
+  });
+
+  /* ---------- start ---------- */
+  syncUI(); checkLink(); render();
+  Promise.all([document.fonts?.load(fontFor("head", 60)), document.fonts?.load(fontFor("body", 30)), document.fonts?.load(`800 60px Figtree`)]).then(render).catch(() => {});
+</script>
