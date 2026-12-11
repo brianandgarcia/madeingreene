@@ -1,0 +1,499 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+/*
+  Free QR code generator (Dec 2026).
+  Everything runs in the visitor's browser: no API, no tracking of what they encode.
+  After the first download a small opt-in card appears once; sign-ups land in
+  Netlify Forms as "qr-optin". The site-wide audit pop-up is hidden on this page
+  (see DemoPopup.astro) so visitors only get one ask.
+*/
+const field =
+  "w-full px-4 py-3 rounded-xl border border-warm-400 bg-warm-50 text-dark placeholder-warm-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors";
+
+const tips = [
+  { t: "Scan it with two phones", d: "Open the camera on an iPhone and an Android and make sure both land on the right page." },
+  { t: "Print it at least 1 inch wide", d: "Go bigger for signs people scan from across a room: about 1 inch of code for every 10 inches away." },
+  { t: "Keep it dark on light", d: "Dark dots on a light background scan most reliably. Light-on-dark codes fail on some phones." },
+];
+---
+
+<Layout
+  title="Free QR Code Generator"
+  description="Make a free, branded QR code for your website, menu, Wi-Fi, Google reviews or contact card. Add your colors and logo and download a PNG or SVG. No sign-up."
+  headerOverlay="light"
+>
+  <section class="relative bg-white text-dark overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(60% 55% at 0% 0%, rgba(61,122,28,0.07), transparent 62%), radial-gradient(50% 50% at 100% 90%, rgba(230,175,46,0.08), transparent 65%);"
+    ></div>
+    <div class="relative max-w-3xl mx-auto px-6 pt-28 lg:pt-36 pb-12 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-primary/10 ring-1 ring-primary/20 text-xs md:text-sm font-semibold uppercase tracking-[0.16em] text-primary-dark">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+        Free tool · QR code generator
+      </span>
+      <h1 class="font-display font-black leading-[0.98] tracking-tight text-balance text-[clamp(2.25rem,5vw,3.75rem)]">
+        A QR code that looks like <span class="text-primary">your business</span>
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-warm-600 leading-relaxed max-w-2xl mx-auto">
+        Point customers to your menu, Wi-Fi, reviews or contact card. Add your colors and logo, then
+        download it for print or the web. Free, no account needed.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream border-t border-warm-200 py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start">
+      <!-- Settings -->
+      <div class="order-2 lg:order-1 bg-white rounded-2xl p-5 sm:p-8 border border-warm-200 shadow-sm">
+        <h2 class="font-display text-2xl font-bold">What should it open?</h2>
+        <div id="qr-kinds" class="mt-4 flex flex-wrap gap-2" role="group" aria-label="QR code type"></div>
+        <form id="qr-fields" class="mt-5 grid gap-4 sm:grid-cols-2" onsubmit="return false"></form>
+
+        <div class="mt-8 pt-8 border-t border-warm-200">
+          <h2 class="font-display text-2xl font-bold">Brand it</h2>
+
+          <p class="qr-sub">Quick colors</p>
+          <div id="qr-presets" class="flex flex-wrap gap-2.5" role="group" aria-label="Color presets"></div>
+
+          <p class="qr-sub">Custom colors</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <label class="qr-color"><input type="color" id="qr-fg" /><span><b>Dots</b><small id="qr-fgv"></small></span></label>
+            <label class="qr-color"><input type="color" id="qr-eye" /><span><b>Corners</b><small id="qr-eyev"></small></span></label>
+            <label class="qr-color"><input type="color" id="qr-bg" /><span><b>Background</b><small id="qr-bgv"></small></span></label>
+          </div>
+
+          <p class="qr-sub">Dot style</p>
+          <div id="qr-dots" class="qr-seg" role="group" aria-label="Dot style"></div>
+
+          <p class="qr-sub">Corner style</p>
+          <div id="qr-eyes" class="qr-seg" role="group" aria-label="Corner style"></div>
+
+          <p class="qr-sub">Logo in the middle</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <img id="qr-logo-thumb" alt="" hidden class="h-11 w-11 rounded-lg border border-warm-200 bg-white object-contain" />
+            <span class="qr-btn relative overflow-hidden">
+              Upload logo
+              <input type="file" id="qr-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="absolute inset-0 opacity-0 cursor-pointer" aria-label="Upload logo" />
+            </span>
+            <button type="button" id="qr-logo-x" class="qr-btn" hidden>Remove</button>
+          </div>
+          <p class="mt-2 text-sm text-warm-600">A PNG with a transparent background works best. Extra error correction switches on so it still scans.</p>
+
+          <p class="qr-sub">Frame</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <div id="qr-frames" class="qr-seg" role="group" aria-label="Frame"></div>
+            <input type="text" id="qr-label" value="Scan me" maxlength="22" aria-label="Frame text" class={`${field} flex-1 min-w-[10rem]`} />
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="order-1 lg:order-2 lg:sticky lg:top-24 bg-white rounded-2xl p-5 sm:p-8 border border-warm-200 shadow-sm">
+        <div class="rounded-xl bg-warm-100 p-5 sm:p-8 grid place-items-center">
+          <img id="qr-out" alt="Your QR code preview" class="w-full max-w-[420px] h-auto drop-shadow-lg" />
+        </div>
+        <p id="qr-opens" class="mt-4 text-sm font-semibold text-dark break-words"></p>
+        <p id="qr-warn" hidden class="mt-3 rounded-lg bg-accent/15 px-3 py-2.5 text-sm text-warm-800"></p>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <select id="qr-size" aria-label="Image size" class={`${field} col-span-2`}>
+            <option value="1024">Web and social (1024 px)</option>
+            <option value="2400" selected>Print (2400 px, sharp up to 8 in)</option>
+          </select>
+          <button type="button" id="qr-png" class="px-5 py-3.5 rounded-xl bg-accent text-dark font-semibold hover:bg-accent-light transition-colors disabled:opacity-50">Download PNG</button>
+          <button type="button" id="qr-svg" class="px-5 py-3.5 rounded-xl bg-primary-dark text-white font-semibold hover:bg-primary transition-colors disabled:opacity-50">Download SVG</button>
+        </div>
+        <p id="qr-saved" class="mt-3 min-h-[1.5em] text-sm text-warm-600" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border-t border-warm-200 py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Test it before you print a thousand</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        {tips.map((x) => (
+          <li class="rounded-2xl border border-warm-200 bg-cream p-6">
+            <p class="font-display text-xl font-bold">{x.t}</p>
+            <p class="mt-2 text-warm-600 leading-relaxed">{x.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-primary-dark text-white py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-between gap-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-balance">Is your Google listing sending customers your way?</h2>
+        <p class="mt-4 text-white/80 text-lg leading-relaxed">We'll check your Google profile, reviews and listings for free and show you the top three things to fix.</p>
+      </div>
+      <a href="/audit" class="inline-flex px-7 py-4 rounded-xl bg-accent text-dark font-semibold hover:bg-accent-light transition-colors">Get a free Google profile audit</a>
+    </div>
+  </section>
+
+  <!-- Opt-in, shown once after the first download -->
+  <div id="qr-optin" role="dialog" aria-labelledby="qr-optin-title" hidden class="qr-optin fixed bottom-4 right-4 z-[150] w-[min(380px,calc(100vw-2rem))] rounded-2xl bg-cream p-6 text-dark shadow-2xl ring-1 ring-warm-200">
+    <button type="button" id="qr-optin-x" aria-label="Close" class="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-warm-600 hover:bg-warm-200">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <div id="qr-optin-body">
+      <h2 id="qr-optin-title" class="font-display text-2xl font-bold leading-tight pr-8">Nice code! Want more free tools?</h2>
+      <p class="mt-2 text-warm-600 text-[0.95rem] leading-relaxed">Get an occasional email from Made in Greene with free tools and quick marketing tips for local businesses. No spam, unsubscribe anytime.</p>
+      <form id="qr-optin-form" name="qr-optin" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you/" class="mt-4 grid gap-3" novalidate>
+        <input type="hidden" name="form-name" value="qr-optin" />
+        <input type="hidden" name="qr_type" id="qr-optin-kind" value="" />
+        <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+        <div>
+          <label for="qr-optin-email" class="block text-sm font-medium mb-1.5">Email</label>
+          <input type="email" id="qr-optin-email" name="email" required autocomplete="email" placeholder="you@example.com" class={field} />
+        </div>
+        <div>
+          <label for="qr-optin-biz" class="block text-sm font-medium mb-1.5">Business name (optional)</label>
+          <input type="text" id="qr-optin-biz" name="business" autocomplete="organization" class={field} />
+        </div>
+        <label class="flex items-start gap-3 text-sm font-medium">
+          <input type="checkbox" name="audit" value="yes" class="mt-0.5 h-5 w-5 accent-primary" />
+          Also send me a free Google profile audit
+        </label>
+        <p id="qr-optin-err" role="alert" class="hidden text-sm font-medium text-[#a63d2f]"></p>
+        <button type="submit" class="w-full px-6 py-3.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-colors disabled:opacity-60">Count me in</button>
+        <button type="button" id="qr-optin-no" class="min-h-11 text-sm text-warm-600 underline">No thanks</button>
+      </form>
+    </div>
+  </div>
+</Layout>
+
+<style is:global>
+  .qr-sub { margin: 1.25rem 0 0.5rem; font-weight: 700; font-size: 0.9375rem; }
+  .qr-chip { min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--color-warm-300); background: var(--color-warm-50); font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
+  .qr-chip[aria-pressed="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: #fff; }
+  .qr-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--color-warm-300); border-radius: 0.75rem; overflow: hidden; }
+  .qr-seg button { min-height: 44px; padding: 0.5rem 1rem; background: var(--color-warm-50); font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
+  .qr-seg button + button { border-left: 1px solid var(--color-warm-300); }
+  .qr-seg button[aria-pressed="true"] { background: var(--color-primary-dark); color: #fff; }
+  .qr-sw { position: relative; width: 44px; height: 44px; border-radius: 0.75rem; border: 2px solid var(--color-warm-300); overflow: hidden; cursor: pointer; }
+  .qr-sw i { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .qr-sw[aria-pressed="true"] { border-color: var(--color-dark); box-shadow: inset 0 0 0 2px #fff; }
+  .qr-color { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.35rem 0.6rem; border: 1px solid var(--color-warm-300); border-radius: 0.75rem; background: #fff; cursor: pointer; }
+  .qr-color input { width: 34px; height: 34px; flex: none; border: 0; padding: 0; background: none; cursor: pointer; }
+  .qr-color b { display: block; font-size: 0.875rem; font-weight: 600; }
+  .qr-color small { color: var(--color-warm-600); font-size: 0.8125rem; font-family: ui-monospace, monospace; }
+  .qr-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 0.75rem; border: 1px solid var(--color-warm-300); background: var(--color-warm-50); font-weight: 600; cursor: pointer; }
+  .qr-field-label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.375rem; }
+  .qr-optin { transform: translateY(16px); opacity: 0; transition: transform 0.25s, opacity 0.25s; }
+  .qr-optin.is-open { transform: none; opacity: 1; }
+  :focus-visible { outline-color: var(--color-primary); }
+  @media (prefers-reduced-motion: reduce) { .qr-optin { transition: none; } }
+</style>
+
+<script>
+  import qrcode from "qrcode-generator";
+
+  const FIELD =
+    "w-full px-4 py-3 rounded-xl border border-warm-400 bg-warm-50 text-dark placeholder-warm-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors";
+
+  type Field = { k: string; l: string; t?: string; v?: string; ph?: string; full?: boolean; sel?: [string, string][] };
+  type Kind = { id: string; name: string; fields: Field[]; hint?: string };
+  type Shape =
+    | { t: "r" | "rr" | "ring"; x: number; y: number; w: number; h: number; r?: number; f: string; sw?: number }
+    | { t: "c"; x: number; y: number; r: number; f: string }
+    | { t: "img"; x: number; y: number; w: number; h: number }
+    | { t: "txt"; x: number; y: number; s: string; size: number; f: string };
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+  const store = {
+    get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+  };
+  const gtag = (...a: unknown[]) => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(...a);
+
+  /* ---------- what the code opens ---------- */
+  const KINDS: Kind[] = [
+    { id: "web", name: "Website", fields: [{ k: "url", l: "Web address", t: "url", v: "", ph: "https://yourbusiness.com/menu", full: true }] },
+    { id: "review", name: "Google reviews", fields: [{ k: "url", l: "Your review link", t: "url", ph: "https://g.page/r/…/review", full: true }], hint: "In your Google Business Profile, choose Ask for reviews and copy the link." },
+    { id: "wifi", name: "Wi-Fi", fields: [{ k: "ssid", l: "Network name", v: "Guest Wi-Fi" }, { k: "pw", l: "Password" }, { k: "sec", l: "Security", sel: [["WPA", "WPA / WPA2"], ["WEP", "WEP"], ["nopass", "No password"]] }], hint: "Customers scan it and join. Nobody has to ask for the password." },
+    { id: "vcard", name: "Contact card", fields: [{ k: "name", l: "Full name" }, { k: "org", l: "Business" }, { k: "tel", l: "Phone", t: "tel" }, { k: "email", l: "Email", t: "email" }, { k: "url", l: "Website", t: "url", full: true }], hint: "Great on business cards. It saves you straight into their contacts." },
+    { id: "tel", name: "Phone call", fields: [{ k: "tel", l: "Phone number", t: "tel", ph: "(423) 555-0100", full: true }] },
+    { id: "email", name: "Email", fields: [{ k: "to", l: "Email address", t: "email" }, { k: "subj", l: "Subject (optional)" }] },
+    { id: "sms", name: "Text message", fields: [{ k: "tel", l: "Phone number", t: "tel" }, { k: "msg", l: "Message (optional)" }] },
+  ];
+  const vals: Record<string, Record<string, string>> = {};
+  KINDS.forEach((k) => { vals[k.id] = {}; k.fields.forEach((f) => (vals[k.id][f.k] = f.sel ? f.sel[0][0] : f.v || "")); });
+  vals.web.url = "https://madeingreene.com";
+  const savedKind = store.get("mig-qr-kind");
+  let kind = KINDS.some((k) => k.id === savedKind) ? savedKind! : "web";
+
+  const wifiEsc = (s: string) => s.replace(/([\\;,:"])/g, "\\$1");
+  const vcEsc = (s: string) => s.replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
+  const fixUrl = (u = "") => { u = u.trim(); if (!u) return ""; return /^[a-z][a-z0-9+.-]*:/i.test(u) ? u : "https://" + u; };
+  const digits = (s = "") => s.replace(/[^\d+]/g, "");
+
+  function payload(): string {
+    const v = vals[kind];
+    switch (kind) {
+      case "web": case "review": return fixUrl(v.url);
+      case "wifi": if (!v.ssid.trim()) return ""; return `WIFI:T:${v.sec};S:${wifiEsc(v.ssid)};${v.sec === "nopass" ? "" : "P:" + wifiEsc(v.pw) + ";"};`;
+      case "vcard": {
+        if (!(v.name || v.org || v.tel || v.email)) return "";
+        const parts = v.name.trim().split(/\s+/), last = parts.length > 1 ? parts.pop()! : "", first = parts.join(" ");
+        return ["BEGIN:VCARD", "VERSION:3.0", `N:${vcEsc(last)};${vcEsc(first)};;;`, `FN:${vcEsc(v.name || v.org)}`, v.org && `ORG:${vcEsc(v.org)}`, v.tel && `TEL;TYPE=WORK,VOICE:${digits(v.tel)}`, v.email && `EMAIL:${v.email.trim()}`, v.url && `URL:${fixUrl(v.url)}`, "END:VCARD"].filter(Boolean).join("\n");
+      }
+      case "tel": return v.tel.trim() ? "tel:" + digits(v.tel) : "";
+      case "email": return v.to.trim() ? "mailto:" + v.to.trim() + (v.subj ? "?subject=" + encodeURIComponent(v.subj) : "") : "";
+      case "sms": return v.tel.trim() ? `SMSTO:${digits(v.tel)}:${v.msg}` : "";
+    }
+    return "";
+  }
+  function describe(): string {
+    const v = vals[kind];
+    const d: Record<string, () => string> = {
+      web: () => "Opens " + fixUrl(v.url), review: () => "Opens your Google review form", wifi: () => `Joins the Wi-Fi network “${v.ssid}”`,
+      vcard: () => "Saves the contact for " + (v.name || v.org), tel: () => "Calls " + v.tel, email: () => "Starts an email to " + v.to, sms: () => "Starts a text to " + v.tel,
+    };
+    return d[kind]();
+  }
+
+  function drawKinds() {
+    $("qr-kinds").innerHTML = KINDS.map((k) => `<button type="button" class="qr-chip" data-k="${k.id}" aria-pressed="${k.id === kind}">${k.name}</button>`).join("");
+    const K = KINDS.find((k) => k.id === kind)!;
+    $("qr-fields").innerHTML =
+      K.fields.map((f) => `<label class="${f.full ? "sm:col-span-2" : ""}"><span class="qr-field-label">${f.l}</span>${
+        f.sel
+          ? `<select data-f="${f.k}" class="${FIELD}">${f.sel.map((o) => `<option value="${o[0]}"${vals[kind][f.k] === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select>`
+          : `<input type="${f.t || "text"}" data-f="${f.k}" value="${esc(vals[kind][f.k])}" placeholder="${esc(f.ph || "")}" autocomplete="off" class="${FIELD}">`
+      }</label>`).join("") + (K.hint ? `<p class="sm:col-span-2 -mt-1 text-sm text-warm-600">${K.hint}</p>` : "");
+  }
+  $("qr-kinds").addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-k]"); if (!b) return;
+    kind = b.dataset.k!; store.set("mig-qr-kind", kind); drawKinds(); queue();
+  });
+  $("qr-fields").addEventListener("input", (e) => {
+    const el = e.target as HTMLInputElement, f = el.dataset.f; if (!f) return;
+    vals[kind][f] = el.value; queue();
+  });
+
+  /* ---------- style ---------- */
+  const PRESETS = [
+    { n: "Made in Greene", fg: "#174932", eye: "#3d7a1c", bg: "#ffffff" },
+    { n: "Classic black", fg: "#111111", eye: "#111111", bg: "#ffffff" },
+    { n: "Barn red", fg: "#8e1f1b", eye: "#5a1210", bg: "#ffffff" },
+    { n: "Smoky blue", fg: "#1f3f66", eye: "#c0532b", bg: "#ffffff" },
+    { n: "Harvest", fg: "#3b2a1a", eye: "#b86b12", bg: "#fff8ea" },
+    { n: "Plum", fg: "#4a1d4f", eye: "#4a1d4f", bg: "#ffffff" },
+    { n: "Teal", fg: "#0d5257", eye: "#0d5257", bg: "#f1fbfa" },
+  ];
+  const S = { fg: "#174932", eye: "#3d7a1c", bg: "#ffffff", dot: "rounded", eyeS: "rounded", frame: "label", preset: 0, logo: null as HTMLImageElement | null, logoSrc: "" };
+  try { Object.assign(S, JSON.parse(store.get("mig-qr-style") || "{}"), { logo: null, logoSrc: "" }); } catch { /* ignore */ }
+  const saveStyle = () => { const { logo, logoSrc, ...rest } = S; store.set("mig-qr-style", JSON.stringify(rest)); };
+
+  $("qr-presets").innerHTML = PRESETS.map((p, i) => `<button type="button" class="qr-sw" data-p="${i}" title="${p.n}" aria-label="${p.n}" style="background:${p.bg}"><i style="background:${p.fg}"></i></button>`).join("");
+  const SEGS: Record<string, { key: "dot" | "eyeS" | "frame"; opts: [string, string][] }> = {
+    "qr-dots": { key: "dot", opts: [["square", "Square"], ["rounded", "Rounded"], ["dots", "Dots"]] },
+    "qr-eyes": { key: "eyeS", opts: [["square", "Square"], ["rounded", "Rounded"], ["circle", "Circle"]] },
+    "qr-frames": { key: "frame", opts: [["none", "None"], ["label", "Label"], ["box", "Box"]] },
+  };
+  for (const id in SEGS) {
+    $(id).innerHTML = SEGS[id].opts.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join("");
+    $(id).addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-v]"); if (!b) return;
+      S[SEGS[id].key] = b.dataset.v!; changed();
+    });
+  }
+  function syncUI() {
+    $<HTMLInputElement>("qr-fg").value = S.fg; $<HTMLInputElement>("qr-eye").value = S.eye; $<HTMLInputElement>("qr-bg").value = S.bg;
+    $("qr-fgv").textContent = S.fg; $("qr-eyev").textContent = S.eye; $("qr-bgv").textContent = S.bg;
+    document.querySelectorAll<HTMLElement>("#qr-presets .qr-sw").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.p! === S.preset)));
+    for (const id in SEGS) $(id).querySelectorAll<HTMLElement>("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S[SEGS[id].key])));
+    $<HTMLInputElement>("qr-label").disabled = S.frame === "none";
+  }
+  function changed() { syncUI(); saveStyle(); queue(); }
+  $("qr-presets").addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-p]"); if (!b) return;
+    const p = PRESETS[+b.dataset.p!]; Object.assign(S, { fg: p.fg, eye: p.eye, bg: p.bg, preset: +b.dataset.p! }); changed();
+  });
+  ([["qr-fg", "fg"], ["qr-eye", "eye"], ["qr-bg", "bg"]] as const).forEach(([el, k]) =>
+    $(el).addEventListener("input", (e) => { S[k] = (e.target as HTMLInputElement).value; S.preset = -1; changed(); }),
+  );
+  $("qr-label").addEventListener("input", () => queue());
+
+  $("qr-logo").addEventListener("change", (e) => {
+    const input = e.target as HTMLInputElement, f = input.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        S.logo = img; S.logoSrc = String(r.result);
+        const t = $<HTMLImageElement>("qr-logo-thumb"); t.src = S.logoSrc; t.hidden = false; $("qr-logo-x").hidden = false; queue();
+      };
+      img.src = String(r.result);
+    };
+    r.readAsDataURL(f); input.value = "";
+  });
+  $("qr-logo-x").addEventListener("click", () => {
+    S.logo = null; S.logoSrc = ""; $("qr-logo-thumb").hidden = true; $("qr-logo-x").hidden = true; queue();
+  });
+
+  /* ---------- geometry: one list of shapes, drawn to canvas (PNG) or SVG ---------- */
+  (qrcode as unknown as { stringToBytes: (s: string) => number[] }).stringToBytes = (s: string) => Array.from(new TextEncoder().encode(s));
+  const lum = (h: string) => {
+    const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const contrast = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+  function shapes(text: string) {
+    const qr = qrcode(0, S.logo ? "H" : "M"); qr.addData(text, "Byte"); qr.make();
+    const N = qr.getModuleCount(), framed = S.frame !== "none", q = framed ? 3 : 4, SZ = 1000;
+    const P = framed ? 56 : 0, L = framed ? 190 : 0, W = SZ + 2 * P, H = SZ + P + L;
+    const c = SZ / (N + 2 * q), ox = P + q * c, oy = P + q * c, out: Shape[] = [];
+    const labelInk = lum(S.eye) > 0.4 ? "#111111" : "#ffffff";
+    if (S.frame === "label") out.push({ t: "rr", x: 0, y: 0, w: W, h: H, r: 56, f: S.eye }, { t: "rr", x: P, y: P, w: SZ, h: SZ, r: 28, f: S.bg });
+    else if (S.frame === "box") out.push({ t: "rr", x: 0, y: 0, w: W, h: H, r: 56, f: S.bg }, { t: "ring", x: 14, y: 14, w: W - 28, h: H - 28, r: 44, f: S.eye, sw: 16 });
+    else out.push({ t: "r", x: 0, y: 0, w: W, h: H, f: S.bg });
+
+    let k0 = -1, k1 = -1;
+    if (S.logo) { let k = Math.round(N * 0.24); if ((N - k) % 2) k++; k0 = (N - k) / 2; k1 = k0 + k; }
+    const inFinder = (r: number, col: number) => (r < 7 && col < 7) || (r < 7 && col >= N - 7) || (r >= N - 7 && col < 7);
+    for (let r = 0; r < N; r++) for (let col = 0; col < N; col++) {
+      if (!qr.isDark(r, col) || inFinder(r, col)) continue;
+      if (r >= k0 && r < k1 && col >= k0 && col < k1) continue;
+      const x = ox + col * c, y = oy + r * c;
+      if (S.dot === "square") out.push({ t: "r", x, y, w: c + 0.5, h: c + 0.5, f: S.fg });
+      else if (S.dot === "dots") out.push({ t: "c", x: x + c / 2, y: y + c / 2, r: c * 0.44, f: S.fg });
+      else out.push({ t: "rr", x: x + c * 0.04, y: y + c * 0.04, w: c * 0.92, h: c * 0.92, r: c * 0.32, f: S.fg });
+    }
+    for (const [r, col] of [[0, 0], [0, N - 7], [N - 7, 0]]) {
+      const x = ox + col * c, y = oy + r * c, cx = x + 3.5 * c, cy = y + 3.5 * c;
+      if (S.eyeS === "circle") out.push({ t: "c", x: cx, y: cy, r: 3.5 * c, f: S.eye }, { t: "c", x: cx, y: cy, r: 2.5 * c, f: S.bg }, { t: "c", x: cx, y: cy, r: 1.5 * c, f: S.eye });
+      else {
+        const rr = S.eyeS === "rounded";
+        out.push({ t: "rr", x, y, w: 7 * c, h: 7 * c, r: rr ? 2 * c : 0, f: S.eye }, { t: "rr", x: x + c, y: y + c, w: 5 * c, h: 5 * c, r: rr ? 1.4 * c : 0, f: S.bg }, { t: "rr", x: x + 2 * c, y: y + 2 * c, w: 3 * c, h: 3 * c, r: rr ? 0.9 * c : 0, f: S.eye });
+      }
+    }
+    if (S.logo) {
+      const pad = c * 0.6, b = ox + k0 * c + pad, bs = (k1 - k0) * c - 2 * pad;
+      const iw = S.logo.naturalWidth || 1, ih = S.logo.naturalHeight || 1, s = Math.min(bs / iw, bs / ih);
+      out.push({ t: "img", x: b + (bs - iw * s) / 2, y: b + (bs - ih * s) / 2, w: iw * s, h: ih * s });
+    }
+    const txt = ($<HTMLInputElement>("qr-label").value || "").trim();
+    if (framed && txt) out.push({ t: "txt", x: W / 2, y: SZ + P + (H - SZ - P) / 2 + (S.frame === "label" ? 30 : 18), s: txt, size: 84, f: S.frame === "label" ? labelInk : S.eye });
+    return { W, H, out };
+  }
+  type Geo = ReturnType<typeof shapes>;
+
+  function rrPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+    r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  const FONT = (n: number) => `700 ${n}px Figtree, Arial, sans-serif`;
+  function toCanvas(g: Geo, px: number) {
+    const k = px / Math.max(g.W, g.H), cv = document.createElement("canvas");
+    cv.width = Math.round(g.W * k); cv.height = Math.round(g.H * k);
+    const ctx = cv.getContext("2d")!; ctx.scale(k, k);
+    for (const s of g.out) {
+      if ("f" in s) ctx.fillStyle = s.f;
+      if (s.t === "r") ctx.fillRect(s.x, s.y, s.w, s.h);
+      else if (s.t === "rr") { rrPath(ctx, s.x, s.y, s.w, s.h, s.r || 0); ctx.fill(); }
+      else if (s.t === "ring") { rrPath(ctx, s.x, s.y, s.w, s.h, s.r || 0); ctx.lineWidth = s.sw || 1; ctx.strokeStyle = s.f; ctx.stroke(); }
+      else if (s.t === "c") { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
+      else if (s.t === "img" && S.logo) ctx.drawImage(S.logo, s.x, s.y, s.w, s.h);
+      else if (s.t === "txt") {
+        let z = s.size; ctx.font = FONT(z); ctx.textAlign = "center";
+        while (ctx.measureText(s.s).width > g.W * 0.86 && z > 30) { z -= 4; ctx.font = FONT(z); }
+        ctx.fillText(s.s, s.x, s.y);
+      }
+    }
+    return cv;
+  }
+  function toSVG(g: Geo) {
+    const n = (v: number) => +v.toFixed(2);
+    const body = g.out.map((s) => {
+      switch (s.t) {
+        case "r": return `<rect x="${n(s.x)}" y="${n(s.y)}" width="${n(s.w)}" height="${n(s.h)}" fill="${s.f}"/>`;
+        case "rr": return `<rect x="${n(s.x)}" y="${n(s.y)}" width="${n(s.w)}" height="${n(s.h)}" rx="${n(s.r || 0)}" fill="${s.f}"/>`;
+        case "ring": return `<rect x="${n(s.x)}" y="${n(s.y)}" width="${n(s.w)}" height="${n(s.h)}" rx="${n(s.r || 0)}" fill="none" stroke="${s.f}" stroke-width="${s.sw}"/>`;
+        case "c": return `<circle cx="${n(s.x)}" cy="${n(s.y)}" r="${n(s.r)}" fill="${s.f}"/>`;
+        case "img": return `<image href="${S.logoSrc}" x="${n(s.x)}" y="${n(s.y)}" width="${n(s.w)}" height="${n(s.h)}"/>`;
+        case "txt": return `<text x="${n(s.x)}" y="${n(s.y)}" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="700" font-size="${s.size}"${s.s.length > 14 ? ` textLength="${n(g.W * 0.86)}"` : ""} fill="${s.f}">${esc(s.s)}</text>`;
+      }
+    }).join("");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.W} ${g.H}" width="${g.W}" height="${g.H}">${body}</svg>`;
+  }
+
+  /* ---------- render ---------- */
+  let geo: Geo | null = null, timer = 0;
+  function queue() { clearTimeout(timer); timer = window.setTimeout(render, 90); }
+  function setDl(on: boolean) { $<HTMLButtonElement>("qr-png").disabled = $<HTMLButtonElement>("qr-svg").disabled = !on; }
+  function render() {
+    const text = payload(), warn = $("qr-warn");
+    if (!text) { geo = null; $("qr-out").removeAttribute("src"); $("qr-opens").textContent = "Fill in the details to see your code."; warn.hidden = true; setDl(false); return; }
+    try { geo = shapes(text); }
+    catch { geo = null; $("qr-opens").textContent = "That's too much for one QR code. Try a shorter link or message."; setDl(false); return; }
+    $<HTMLImageElement>("qr-out").src = toCanvas(geo, 1024).toDataURL("image/png");
+    $("qr-opens").textContent = describe();
+    let msg = "";
+    if (Math.min(contrast(S.fg, S.bg), contrast(S.eye, S.bg)) < 3) msg = "These colors are close together, so some phones may not scan it. Pick a darker code color or a lighter background.";
+    else if (lum(S.fg) > lum(S.bg)) msg = "Light dots on a dark background don't scan on every phone. Test it on a few before printing.";
+    warn.textContent = msg; warn.hidden = !msg; setDl(true);
+  }
+
+  /* ---------- downloads ---------- */
+  function deliver(blob: Blob, ext: string) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `qr-code-${kind}.${ext}`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $("qr-saved").textContent = "Downloaded. Scan it once more from the printout before handing it out.";
+    gtag("event", "qr_download", { qr_type: kind, file_type: ext });
+    used();
+  }
+  $("qr-png").addEventListener("click", () => {
+    if (!geo) return;
+    toCanvas(geo, +$<HTMLSelectElement>("qr-size").value).toBlob((b) => b && deliver(b, "png"), "image/png");
+  });
+  $("qr-svg").addEventListener("click", () => { if (geo) deliver(new Blob([toSVG(geo)], { type: "image/svg+xml" }), "svg"); });
+
+  /* ---------- opt-in, once, after the first download ---------- */
+  const optin = $("qr-optin");
+  function used() {
+    store.set("mig-qr-uses", String(+(store.get("mig-qr-uses") || 0) + 1));
+    if (!store.get("mig-qr-optin")) setTimeout(openOptin, 900);
+  }
+  function openOptin() {
+    if (!optin.hidden) return;
+    $<HTMLInputElement>("qr-optin-kind").value = kind;
+    optin.hidden = false; requestAnimationFrame(() => optin.classList.add("is-open"));
+  }
+  function closeOptin(mark?: string) {
+    if (mark) store.set("mig-qr-optin", mark);
+    optin.classList.remove("is-open"); setTimeout(() => (optin.hidden = true), 260);
+  }
+  $("qr-optin-x").addEventListener("click", () => closeOptin("closed"));
+  $("qr-optin-no").addEventListener("click", () => closeOptin("no"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !optin.hidden) closeOptin("closed"); });
+  $<HTMLFormElement>("qr-optin-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement, err = $("qr-optin-err"), btn = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+    const email = $<HTMLInputElement>("qr-optin-email");
+    if (!email.value.trim() || !email.checkValidity()) { err.textContent = "Please enter a valid email."; err.classList.remove("hidden"); email.focus(); return; }
+    err.classList.add("hidden"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      if (!res.ok) throw new Error(String(res.status));
+      store.set("mig-qr-optin", "yes");
+      gtag("event", "generate_lead", { form_name: "qr-optin" });
+      $("qr-optin-body").innerHTML = `<h2 class="font-display text-2xl font-bold leading-tight pr-8">You're on the list</h2><p class="mt-2 text-warm-600">Thanks! Watch your inbox for the next free tool from Made in Greene.</p>`;
+      setTimeout(() => closeOptin(), 4000);
+    } catch {
+      btn.disabled = false; btn.textContent = "Count me in";
+      err.textContent = "That didn't go through. Please try again in a moment."; err.classList.remove("hidden");
+    }
+  });
+
+  /* ---------- start ---------- */
+  drawKinds(); syncUI(); render();
+  document.fonts?.load(FONT(84)).then(render).catch(() => {});
+</script>
